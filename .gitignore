@@ -1,0 +1,21 @@
+# сборка
+backend/target/
+backend/src/main/resources/static/
+frontend/node_modules/
+frontend/dist/
+frontend/.wrangler/
+# локальные данные и логи
+backend/data/
+server.log
+*.log
+# секреты и данные с ограниченной лицензией
+tools/.dgis_key
+.env
+.env.*
+!.env.example
+backend/src/main/resources/places-2gis.json
+tools/cache/
+# IDE
+.idea/
+.vscode/
+*.iml

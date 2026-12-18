@@ -1,0 +1,14 @@
+# Профиль прода: за HTTPS-прокси (Cloudflare/Render). Включается SPRING_PROFILES_ACTIVE=prod.
+server:
+  forward-headers-strategy: framework
+  servlet:
+    session:
+      cookie:
+        secure: true
+spring:
+  jpa:
+    hibernate:
+      ddl-auto: update
+logging:
+  level:
+    root: INFO

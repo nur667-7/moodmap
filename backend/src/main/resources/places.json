@@ -1,0 +1,567 @@
+{
+ "districts": [
+  {
+   "id": "medeu",
+   "name": "Медеуский",
+   "lat": 43.157,
+   "lng": 77.059
+  },
+  {
+   "id": "center",
+   "name": "Центр",
+   "lat": 43.2385,
+   "lng": 76.945
+  },
+  {
+   "id": "bostandyk",
+   "name": "Бостандык",
+   "lat": 43.22,
+   "lng": 76.93
+  },
+  {
+   "id": "almaly",
+   "name": "Алмалинский",
+   "lat": 43.257,
+   "lng": 76.93
+  },
+  {
+   "id": "auezov",
+   "name": "Ауэзовский",
+   "lat": 43.23,
+   "lng": 76.86
+  }
+ ],
+ "places": [
+  {
+   "slug": "park-gorkogo",
+   "name": "Парк Горького",
+   "description": "Большой городской парк с аллеями, прудом и аттракционами.",
+   "address": "пр. Достык / ул. Тимирязева",
+   "district": "center",
+   "lat": 43.2597,
+   "lng": 76.9577,
+   "category": "park",
+   "avgCheckKzt": 0,
+   "noiseLevel": 2,
+   "typicalDurationMin": 90,
+   "outdoor": true,
+   "bestTimes": [
+    "morning",
+    "day",
+    "evening"
+   ],
+   "moods": {
+    "QUIET": 0.5,
+    "CONNECTED": 1,
+    "ADVENTUROUS": 0.5
+   },
+   "opens": "06:00",
+   "closes": "23:00",
+   "dgisQuery": "Парк Горького Алматы"
+  },
+  {
+   "slug": "park-28",
+   "name": "Парк 28 гвардейцев-панфиловцев",
+   "description": "Тенистый парк с Вознесенским собором и фонтанами.",
+   "address": "ул. Гоголя",
+   "district": "almaly",
+   "lat": 43.2589,
+   "lng": 76.9553,
+   "category": "park",
+   "avgCheckKzt": 0,
+   "noiseLevel": 1,
+   "typicalDurationMin": 60,
+   "outdoor": true,
+   "bestTimes": [
+    "morning",
+    "day"
+   ],
+   "moods": {
+    "QUIET": 1,
+    "INSPIRED": 0.5
+   },
+   "opens": null,
+   "closes": null,
+   "dgisQuery": "Парк 28 гвардейцев-панфиловцев Алматы"
+  },
+  {
+   "slug": "zelenyi-bazar",
+   "name": "Зелёный базар",
+   "description": "Старейший рынок города: специи, сухофрукты, восточные сладости.",
+   "address": "ул. Жибек Жолы, 53",
+   "district": "almaly",
+   "lat": 43.2623,
+   "lng": 76.957,
+   "category": "market",
+   "avgCheckKzt": 3000,
+   "noiseLevel": 3,
+   "typicalDurationMin": 60,
+   "outdoor": false,
+   "bestTimes": [
+    "morning",
+    "day"
+   ],
+   "moods": {
+    "INSPIRED": 0.5,
+    "ADVENTUROUS": 1,
+    "CONNECTED": 0.5
+   },
+   "opens": "07:00",
+   "closes": "19:00",
+   "dgisQuery": "Зелёный базар Алматы"
+  },
+  {
+   "slug": "kok-tobe",
+   "name": "Кок-Тобе",
+   "description": "Гора над городом: обзорная площадка, канатная дорога, закат.",
+   "address": "Кок-Тобе",
+   "district": "medeu",
+   "lat": 43.233,
+   "lng": 76.9728,
+   "category": "viewpoint",
+   "avgCheckKzt": 2500,
+   "noiseLevel": 2,
+   "typicalDurationMin": 120,
+   "outdoor": true,
+   "bestTimes": [
+    "evening",
+    "day"
+   ],
+   "moods": {
+    "INSPIRED": 1,
+    "CONNECTED": 1,
+    "ADVENTUROUS": 0.5
+   },
+   "opens": "10:00",
+   "closes": "00:00",
+   "dgisQuery": "Кок-Тобе Алматы"
+  },
+  {
+   "slug": "respubliki",
+   "name": "Площадь Республики",
+   "description": "Парадная площадь с монументом Независимости.",
+   "address": "пр. Достык",
+   "district": "center",
+   "lat": 43.2381,
+   "lng": 76.9455,
+   "category": "walk",
+   "avgCheckKzt": 0,
+   "noiseLevel": 2,
+   "typicalDurationMin": 30,
+   "outdoor": true,
+   "bestTimes": [
+    "day",
+    "evening"
+   ],
+   "moods": {
+    "INSPIRED": 0.5,
+    "CONNECTED": 0.5
+   },
+   "opens": null,
+   "closes": null,
+   "dgisQuery": "Площадь Республики Алматы"
+  },
+  {
+   "slug": "museum-kasteev",
+   "name": "Музей искусств им. Кастеева",
+   "description": "Главная коллекция казахского искусства в Алматы.",
+   "address": "ул. Satpayev, 30А",
+   "district": "almaly",
+   "lat": 43.2578,
+   "lng": 76.9406,
+   "category": "museum",
+   "avgCheckKzt": 1500,
+   "noiseLevel": 1,
+   "typicalDurationMin": 90,
+   "outdoor": false,
+   "bestTimes": [
+    "day"
+   ],
+   "moods": {
+    "QUIET": 1,
+    "INSPIRED": 1
+   },
+   "opens": "10:00",
+   "closes": "18:30",
+   "dgisQuery": "Музей искусств им. Кастеева Алматы"
+  },
+  {
+   "slug": "museum-rk",
+   "name": "Центральный государственный музей РК",
+   "description": "Крупнейший музей страны: история, золото, этнография.",
+   "address": "мкр Самал-1, 44",
+   "district": "bostandyk",
+   "lat": 43.2293,
+   "lng": 76.9549,
+   "category": "museum",
+   "avgCheckKzt": 2000,
+   "noiseLevel": 1,
+   "typicalDurationMin": 120,
+   "outdoor": false,
+   "bestTimes": [
+    "day"
+   ],
+   "moods": {
+    "QUIET": 1,
+    "INSPIRED": 1
+   },
+   "opens": "10:00",
+   "closes": "18:00",
+   "dgisQuery": "Центральный государственный музей РК Алматы"
+  },
+  {
+   "slug": "arbat",
+   "name": "Арбат (ул. Жибек Жолы)",
+   "description": "Пешеходная улица: уличные художники, кофейни, музыка.",
+   "address": "ул. Жибек Жолы",
+   "district": "almaly",
+   "lat": 43.2606,
+   "lng": 76.9444,
+   "category": "walk",
+   "avgCheckKzt": 0,
+   "noiseLevel": 3,
+   "typicalDurationMin": 60,
+   "outdoor": true,
+   "bestTimes": [
+    "day",
+    "evening"
+   ],
+   "moods": {
+    "CONNECTED": 1,
+    "INSPIRED": 0.5,
+    "ADVENTUROUS": 0.5
+   },
+   "opens": null,
+   "closes": null,
+   "dgisQuery": "Арбат (ул. Жибек Жолы) Алматы"
+  },
+  {
+   "slug": "botsad",
+   "name": "Ботанический сад",
+   "description": "Тихий сад с оранжереей, вдали от суеты.",
+   "address": "ул. Тимирязева, 46",
+   "district": "bostandyk",
+   "lat": 43.2241,
+   "lng": 76.9168,
+   "category": "park",
+   "avgCheckKzt": 500,
+   "noiseLevel": 1,
+   "typicalDurationMin": 90,
+   "outdoor": true,
+   "bestTimes": [
+    "morning",
+    "day"
+   ],
+   "moods": {
+    "QUIET": 1,
+    "INSPIRED": 1
+   },
+   "opens": "09:00",
+   "closes": "20:00",
+   "dgisQuery": "Ботанический сад Алматы"
+  },
+  {
+   "slug": "president-park",
+   "name": "Парк Первого Президента",
+   "description": "Большой современный парк со скейтплощадкой и велодорожками.",
+   "address": "мкр Орбита",
+   "district": "auezov",
+   "lat": 43.2062,
+   "lng": 76.9231,
+   "category": "park",
+   "avgCheckKzt": 0,
+   "noiseLevel": 2,
+   "typicalDurationMin": 90,
+   "outdoor": true,
+   "bestTimes": [
+    "morning",
+    "day",
+    "evening"
+   ],
+   "moods": {
+    "QUIET": 0.5,
+    "ADVENTUROUS": 1,
+    "CONNECTED": 0.5
+   },
+   "opens": null,
+   "closes": null,
+   "dgisQuery": "Парк Первого Президента Алматы"
+  },
+  {
+   "slug": "medeu",
+   "name": "Каток Медеу",
+   "description": "Высокогорный каток и плотина, дорога в горы.",
+   "address": "ущ. Медеу",
+   "district": "medeu",
+   "lat": 43.1572,
+   "lng": 77.0588,
+   "category": "viewpoint",
+   "avgCheckKzt": 3500,
+   "noiseLevel": 2,
+   "typicalDurationMin": 180,
+   "outdoor": true,
+   "bestTimes": [
+    "morning",
+    "day"
+   ],
+   "moods": {
+    "ADVENTUROUS": 1,
+    "INSPIRED": 1,
+    "QUIET": 0.5
+   },
+   "opens": "09:00",
+   "closes": "20:00",
+   "dgisQuery": "Каток Медеу Алматы"
+  },
+  {
+   "slug": "shymbulak",
+   "name": "Шымбулак",
+   "description": "Горнолыжный курорт: канатные дороги и виды на город.",
+   "address": "ущ. Шымбулак",
+   "district": "medeu",
+   "lat": 43.1275,
+   "lng": 77.082,
+   "category": "viewpoint",
+   "avgCheckKzt": 12000,
+   "noiseLevel": 2,
+   "typicalDurationMin": 240,
+   "outdoor": true,
+   "bestTimes": [
+    "morning",
+    "day"
+   ],
+   "moods": {
+    "ADVENTUROUS": 1,
+    "INSPIRED": 1
+   },
+   "opens": "09:00",
+   "closes": "17:00",
+   "dgisQuery": "Шымбулак Алматы"
+  },
+  {
+   "slug": "bao",
+   "name": "Большое Алматинское озеро",
+   "description": "Бирюзовое озеро в горах, час езды от центра.",
+   "address": "БАО",
+   "district": "medeu",
+   "lat": 43.051,
+   "lng": 76.989,
+   "category": "viewpoint",
+   "avgCheckKzt": 0,
+   "noiseLevel": 1,
+   "typicalDurationMin": 240,
+   "outdoor": true,
+   "bestTimes": [
+    "morning",
+    "day"
+   ],
+   "moods": {
+    "QUIET": 1,
+    "INSPIRED": 1,
+    "ADVENTUROUS": 1
+   },
+   "opens": null,
+   "closes": null,
+   "dgisQuery": "Большое Алматинское озеро Алматы"
+  },
+  {
+   "slug": "coffee-boom",
+   "name": "Coffee BOOM",
+   "description": "Сеть кофеен: работают допоздна, удобно для встреч.",
+   "address": "ул. Желтоксан",
+   "district": "almaly",
+   "lat": 43.2551,
+   "lng": 76.941,
+   "category": "cafe",
+   "avgCheckKzt": 2500,
+   "noiseLevel": 2,
+   "typicalDurationMin": 45,
+   "outdoor": false,
+   "bestTimes": [
+    "morning",
+    "day",
+    "evening"
+   ],
+   "moods": {
+    "QUIET": 0.5,
+    "CONNECTED": 1
+   },
+   "opens": "08:00",
+   "closes": "23:00",
+   "dgisQuery": "Coffee BOOM Алматы"
+  },
+  {
+   "slug": "kinoteatr-arman",
+   "name": "Кинотеатр «Арман»",
+   "description": "Кино в центре города после работы.",
+   "address": "пр. Абая / Сейфуллина",
+   "district": "almaly",
+   "lat": 43.2444,
+   "lng": 76.934,
+   "category": "cinema",
+   "avgCheckKzt": 2500,
+   "noiseLevel": 2,
+   "typicalDurationMin": 150,
+   "outdoor": false,
+   "bestTimes": [
+    "evening",
+    "night"
+   ],
+   "moods": {
+    "CONNECTED": 1,
+    "INSPIRED": 0.5
+   },
+   "opens": "10:00",
+   "closes": "01:00",
+   "dgisQuery": "Кинотеатр Арман Алматы"
+  },
+  {
+   "slug": "opera",
+   "name": "Театр оперы и балета им. Абая",
+   "description": "Классика в здании 1941 года.",
+   "address": "ул. Кабанбай батыра, 110",
+   "district": "almaly",
+   "lat": 43.252,
+   "lng": 76.946,
+   "category": "theatre",
+   "avgCheckKzt": 6000,
+   "noiseLevel": 1,
+   "typicalDurationMin": 180,
+   "outdoor": false,
+   "bestTimes": [
+    "evening"
+   ],
+   "moods": {
+    "INSPIRED": 1,
+    "CONNECTED": 0.5,
+    "QUIET": 0.5
+   },
+   "opens": "10:00",
+   "closes": "21:00",
+   "dgisQuery": "Театр оперы и балета им. Абая Алматы"
+  },
+  {
+   "slug": "esentai",
+   "name": "Парк Есентай",
+   "description": "Прогулочный парк вдоль Есентайской реки.",
+   "address": "пр. Аль-Фараби",
+   "district": "bostandyk",
+   "lat": 43.218,
+   "lng": 76.929,
+   "category": "park",
+   "avgCheckKzt": 0,
+   "noiseLevel": 1,
+   "typicalDurationMin": 60,
+   "outdoor": true,
+   "bestTimes": [
+    "morning",
+    "evening"
+   ],
+   "moods": {
+    "QUIET": 1,
+    "CONNECTED": 0.5
+   },
+   "opens": null,
+   "closes": null,
+   "dgisQuery": "Парк Есентай Алматы"
+  },
+  {
+   "slug": "tulpar-kids",
+   "name": "Парк «Сад Первого Президента»",
+   "description": "Зелёная зона с фонтанами для семейных вечерних прогулок.",
+   "address": "мкр Коктем",
+   "district": "bostandyk",
+   "lat": 43.2385,
+   "lng": 76.9015,
+   "category": "park",
+   "avgCheckKzt": 0,
+   "noiseLevel": 1,
+   "typicalDurationMin": 60,
+   "outdoor": true,
+   "bestTimes": [
+    "evening"
+   ],
+   "moods": {
+    "QUIET": 1,
+    "CONNECTED": 0.5
+   },
+   "opens": null,
+   "closes": null,
+   "dgisQuery": "Парк «Сад Первого Президента» Алматы"
+  },
+  {
+   "slug": "bar-pit",
+   "name": "Бар на крыше Dostyk Plaza",
+   "description": "Вид на город и вечерние коктейли.",
+   "address": "пр. Достык, 111",
+   "district": "bostandyk",
+   "lat": 43.2342,
+   "lng": 76.9565,
+   "category": "bar",
+   "avgCheckKzt": 8000,
+   "noiseLevel": 3,
+   "typicalDurationMin": 120,
+   "outdoor": false,
+   "bestTimes": [
+    "evening",
+    "night"
+   ],
+   "moods": {
+    "CONNECTED": 1,
+    "ADVENTUROUS": 0.5
+   },
+   "opens": "12:00",
+   "closes": "02:00",
+   "dgisQuery": "Dostyk Plaza Алматы"
+  },
+  {
+   "slug": "rinok-barakholka",
+   "name": "Барахолка (блошиный рынок)",
+   "description": "Антиквариат, винил, советские вещи.",
+   "address": "ул. Рыскулова",
+   "district": "auezov",
+   "lat": 43.279,
+   "lng": 76.873,
+   "category": "market",
+   "avgCheckKzt": 2000,
+   "noiseLevel": 3,
+   "typicalDurationMin": 90,
+   "outdoor": true,
+   "bestTimes": [
+    "morning",
+    "day"
+   ],
+   "moods": {
+    "ADVENTUROUS": 1,
+    "INSPIRED": 1
+   },
+   "opens": "08:00",
+   "closes": "16:00",
+   "dgisQuery": "Барахолка Алматы"
+  },
+  {
+   "slug": "panfilov-steps",
+   "name": "Лестница в горы (Алма-Арасан)",
+   "description": "Пешая тропа из города, свежий воздух.",
+   "address": "ущ. Алма-Арасан",
+   "district": "medeu",
+   "lat": 43.146,
+   "lng": 76.989,
+   "category": "viewpoint",
+   "avgCheckKzt": 0,
+   "noiseLevel": 1,
+   "typicalDurationMin": 180,
+   "outdoor": true,
+   "bestTimes": [
+    "morning"
+   ],
+   "moods": {
+    "ADVENTUROUS": 1,
+    "QUIET": 1
+   },
+   "opens": null,
+   "closes": null,
+   "dgisQuery": "Лестница в горы (Алма-Арасан) Алматы"
+  }
+ ]
+}

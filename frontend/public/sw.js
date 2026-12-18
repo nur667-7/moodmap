@@ -1,5 +1,5 @@
 // MoodMap service worker: оболочка приложения и каталог доступны офлайн.
-const VERSION = "mm-v3";
+const VERSION = "mm-v4";
 const SHELL = ["/", "/manifest.webmanifest", "/favicon.svg", "/icon-192.png"];
 const DATA = ["/api/places", "/api/moods", "/api/districts"];
 
@@ -30,4 +30,19 @@ self.addEventListener("fetch", (e) => {
     })));
   }
   // остальное /api (аккаунт, визиты) — только сеть, личные данные не кэшируем
+});
+
+// Web Push: показ уведомления и переход по клику
+self.addEventListener("push", (e) => {
+  let d = { title: "MoodMap", body: "", url: "/" };
+  try { d = { ...d, ...e.data.json() }; } catch { /* пустое уведомление */ }
+  e.waitUntil(self.registration.showNotification(d.title, { body: d.body, icon: "/icon-192.png", badge: "/icon-192.png", data: { url: d.url }, lang: "ru" }));
+});
+self.addEventListener("notificationclick", (e) => {
+  e.notification.close();
+  const url = (e.notification.data && e.notification.data.url) || "/";
+  e.waitUntil(self.clients.matchAll({ type: "window", includeUncontrolled: true }).then((ws) => {
+    const w = ws.find((c) => new URL(c.url).origin === location.origin);
+    return w ? w.focus().then(() => w.navigate(url)) : self.clients.openWindow(url);
+  }));
 });

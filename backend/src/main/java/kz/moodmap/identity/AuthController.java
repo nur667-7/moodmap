@@ -24,7 +24,7 @@ import org.springframework.web.bind.annotation.*;
 @RestController
 @RequestMapping("/api")
 public class AuthController {
-    public record UserDto(Long id, String name, String email) {}
+    public record UserDto(Long id, String name, String email, boolean admin) {}
     /** Редакция политики конфиденциальности; меняется вместе с текстом /privacy. */
     public static final String POLICY_VERSION = "2026-12-18";
 
@@ -42,15 +42,31 @@ public class AuthController {
     private final CurrentUser current;
     private final EngagementService engagement;
     private final LoginThrottle throttle;
+    private final kz.moodmap.community.CommunityService community;
+    private final PasswordReset passwordReset;
+    private final kz.moodmap.notify.Push push;
 
     public AuthController(UserRepo users, PasswordEncoder encoder, AuthenticationManager auth,
-                          SecurityContextRepository contextRepo, CurrentUser current, EngagementService engagement, LoginThrottle throttle) {
+                          SecurityContextRepository contextRepo, CurrentUser current, EngagementService engagement, LoginThrottle throttle,
+                          kz.moodmap.community.CommunityService community, PasswordReset passwordReset,
+                          kz.moodmap.notify.Push push) {
+        this.push = push;
+        this.community = community;
+        this.passwordReset = passwordReset;
         this.throttle = throttle;
         this.engagement = engagement;
         this.users = users; this.encoder = encoder; this.auth = auth; this.contextRepo = contextRepo; this.current = current;
     }
 
-    static UserDto dto(AppUser u) { return new UserDto(u.id, u.name, u.email); }
+    UserDto dto(AppUser u) { return new UserDto(u.id, u.name, u.email, current.isAdmin(u)); }
+
+    /** Текущая сессия для фронта: гостю — {user: null} с кодом 200, без ошибки в консоли браузера. */
+    @GetMapping("/session")
+    java.util.Map<String, Object> session() {
+        java.util.Map<String, Object> m = new java.util.HashMap<>();
+        m.put("user", current.find().map(this::dto).orElse(null));
+        return m;
+    }
 
     @GetMapping("/me")
     UserDto me() { return dto(current.get()); }
@@ -101,7 +117,11 @@ public class AuthController {
     @DeleteMapping("/me")
     @ResponseStatus(HttpStatus.NO_CONTENT)
     void delete(HttpServletRequest req) {
-        engagement.purge(current.get());
+        AppUser u = current.get();
+        community.purge(u.id);
+        passwordReset.purge(u.id);
+        push.purge(u.id);
+        engagement.purge(u);
         logout(req);
     }
 

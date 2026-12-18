@@ -171,7 +171,7 @@ public class EngagementService {
         conds.forEach((code, ok) -> {
             if (ok && !have.contains(code) && !achievements.existsByUserIdAndCode(user.id, code)) {
                 achievements.save(new UserAchievement(user.id, code));
-                out.add(new Named(code, ACHIEVEMENTS.get(code)));
+                out.add(new Named(code, kz.moodmap.shared.I18n.t("ach." + code)));
             }
         });
         return out;
@@ -203,7 +203,7 @@ public class EngagementService {
         return new Progress(user.xp, lvl, Levels.xpFor(lvl), Levels.xpFor(lvl + 1), new StreakView(cur, sr.longest),
                 visits.findByUserIdOrderByCreatedAtDesc(user.id).stream().map(v -> new Visited(v.slug, v.createdAt)).toList(),
                 achievements.findByUserId(user.id).stream()
-                        .map(a -> new Achievement(a.code, ACHIEVEMENTS.getOrDefault(a.code, a.code), a.earnedAt)).toList());
+                        .map(a -> new Achievement(a.code, kz.moodmap.shared.I18n.t("ach." + a.code), a.earnedAt)).toList());
     }
 
     public List<QuestDto> quests(Long userId) {
@@ -212,7 +212,7 @@ public class EngagementService {
 
     private QuestDto dto(UserQuest q) {
         Quests t = Quests.valueOf(q.code);
-        String title = t.takesParam() ? t.title.formatted(label(t, q.param)) : t.title;
+        String title = t.takesParam() ? kz.moodmap.shared.I18n.t("quest." + t.name(), label(t, q.param)) : kz.moodmap.shared.I18n.t("quest." + t.name());
         return new QuestDto(q.code, title, Math.min(q.progress, q.target), q.target, q.xp, q.completedAt != null);
     }
 
@@ -239,6 +239,15 @@ public class EngagementService {
             created.add(quests.save(q));
         }
         return created;
+    }
+
+    /** Текущая серия, если на этой неделе визитов ещё не было (иначе 0). */
+    @Transactional(readOnly = true)
+    public int streakAtRisk(Long userId) {
+        StreakRow sr = streaks.findById(userId).orElse(null);
+        if (sr == null || sr.lastWeek == null) return 0;
+        LocalDate week = StreakCalculator.weekStart(LocalDate.now(clock));
+        return week.minusWeeks(1).equals(sr.lastWeek) ? sr.current : 0;
     }
 
     // ---------- выгрузка своих данных (право субъекта на доступ к своим данным) ----------

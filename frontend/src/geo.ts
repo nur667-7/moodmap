@@ -1,3 +1,4 @@
+import { t } from "./i18n";
 import { useEffect } from "react";
 
 export type Loc = { lat: number; lng: number; accuracyM?: number; source: "gps" | "map" | "address" | "district" | "default"; label: string };
@@ -57,3 +58,7 @@ export function useRoute(set: (path: string) => void) {
     return () => { removeEventListener("popstate", on); removeEventListener("mm:navigate", on); };
   }, [set]);
 }
+
+/** Подпись точки на текущем языке: для стандартных источников — перевод, для адреса и района — как есть. */
+export const locLabel = (l: Loc) =>
+  l.source === "default" ? t("Центр Алматы") : l.source === "gps" ? t("Моё местоположение") : l.source === "map" ? t("Точка на карте") : l.label;

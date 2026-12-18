@@ -37,11 +37,13 @@ public class DiscoveryController {
     private final CurrentUser current;
     private final RouteClient routes;
     private final WeatherClient weather;
+    private final IsochroneClient isochrones;
     private final EngagementService engagement;
 
     public DiscoveryController(PlaceCatalog catalog, RecommendationService recommendations,
                                CurrentUser current, EngagementService engagement, RouteClient routes,
-                               WeatherClient weather) {
+                               WeatherClient weather, IsochroneClient isochrones) {
+        this.isochrones = isochrones;
         this.weather = weather;
         this.routes = routes;
         this.current = current;
@@ -51,7 +53,7 @@ public class DiscoveryController {
     }
 
     @GetMapping("/moods")
-    Map<String, String> moods() { return Moods.NAMES; }
+    Map<String, String> moods() { return Moods.localized(); }
 
     /** Погода и закат для главной; 204, если Open-Meteo недоступен. */
     @GetMapping("/weather")
@@ -78,6 +80,16 @@ public class DiscoveryController {
                             @RequestParam @DecimalMin("76.0") @DecimalMax("78.0") double lng) {
         Place p = place(slug);
         RouteClient.Route r = routes.walk(lat, lng, p.lat(), p.lng());
+        if (r == null) throw new ResponseStatusException(HttpStatus.SERVICE_UNAVAILABLE);
+        return r;
+    }
+
+    /** Зона, достижимая пешком за N минут (5–30); 503, если сервис недоступен. */
+    @GetMapping("/isochrone")
+    List<double[]> isochrone(@RequestParam @DecimalMin("42.5") @DecimalMax("44.0") double lat,
+                             @RequestParam @DecimalMin("76.0") @DecimalMax("78.0") double lng,
+                             @RequestParam(defaultValue = "15") @Min(5) @jakarta.validation.constraints.Max(30) int minutes) {
+        List<double[]> r = isochrones.walk(lat, lng, minutes);
         if (r == null) throw new ResponseStatusException(HttpStatus.SERVICE_UNAVAILABLE);
         return r;
     }

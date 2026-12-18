@@ -1,3 +1,4 @@
+import { t } from "./i18n";
 // Собственный набор линейных иконок 24×24, один штрих 1.6.
 const P: Record<string, string> = {
   home: "M4 11 12 4l8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z",
@@ -58,3 +59,6 @@ export const CATEGORY_NAME: Record<string, string> = {
   park: "Парк", cafe: "Кофейня", museum: "Музей", theatre: "Театр", viewpoint: "Виды", market: "Рынок",
   walk: "Прогулка", cinema: "Кино", bar: "Бар", gallery: "Галерея", library: "Библиотека", bookshop: "Книжный",
 };
+
+/** Название категории на текущем языке. */
+export const catName = (c: string) => t(CATEGORY_NAME[c] ?? "Место");

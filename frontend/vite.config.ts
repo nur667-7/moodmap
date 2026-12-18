@@ -11,7 +11,9 @@ function sitemap(site: string | undefined, outDir: string): Plugin {
     name: "moodmap-sitemap",
     apply: "build",
     // абсолютные URL для canonical и Open Graph; без SITE_URL остаются относительными
-    transformIndexHtml: (html) => html.replaceAll("__SITE__", (site ?? "").replace(/\/$/, "")),
+    transformIndexHtml: (html) => site
+      ? html.replaceAll("__SITE__", site.replace(/\/$/, ""))
+      : html.replace(/\s*<link rel="canonical"[^>]*>/, "").replace(/\s*<meta property="og:(url|image)"[^>]*>/g, "").replaceAll("__SITE__", ""),
     closeBundle() {
       if (!site) return;
       const base = site.replace(/\/$/, "");

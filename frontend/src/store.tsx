@@ -1,12 +1,15 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
-import { api, errText, type District, type Place, type Progress, type Quest, type Result, type User, type Weather } from "./api";
+import { api, errText, setApiLang, type District, type Place, type Progress, type Quest, type Result, type User, type Weather } from "./api";
 import { type Loc, loadLoc, navigate, saveLoc } from "./geo";
+import { setI18nLang, plural, t } from "./i18n";
 
 export type Filters = {
   mood: string | null; time: number; budget: number | null;
   openNow: boolean; outdoor: boolean; sort: "match" | "near" | "cheap" | "rating";
 };
 export type Theme = "system" | "light" | "dark";
+export type Lang = "ru" | "kk" | "en";
+const initialLang = (): Lang => { const q = new URLSearchParams(location.search).get("lang"); if (q === "ru" || q === "kk" || q === "en") { localStorage.setItem("moodmap.lang", q); return q; } const s = localStorage.getItem("moodmap.lang"); if (s === "ru" || s === "kk" || s === "en") return s; const n = navigator.language.slice(0, 2); return n === "kk" ? "kk" : n === "en" ? "en" : "ru"; };
 type Toast = { id: number; text: string };
 
 type Store = {
@@ -20,6 +23,7 @@ type Store = {
   afterAuth: (u: User) => Promise<void>; logout: () => Promise<void>; refreshProgress: () => Promise<void>;
   go: (path: string) => void;
   theme: Theme; setTheme: (t: Theme) => void;
+  lang: Lang; setLang: (l: Lang) => void;
   recent: string[]; pushRecent: (slug: string) => void;
   toasts: Toast[]; toast: (text: string) => void;
   palette: boolean; setPalette: (v: boolean) => void;
@@ -45,6 +49,13 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   const [result, setResult] = useState<Result | null>(null);
   const [searching, setSearching] = useState(false);
   const [theme, setThemeState] = useState<Theme>(() => ls<Theme>("moodmap.theme", "system"));
+  const [lang, setLangState] = useState<Lang>(() => { const l = initialLang(); setApiLang(l); setI18nLang(l); return l; });
+  const setLang = (l: Lang) => {
+    localStorage.setItem("moodmap.lang", l); setApiLang(l); setI18nLang(l); setLangState(l);
+    // справочники и подбор зависят от языка
+    api.moods().then(setMoods).catch(() => {}); setResult(null);
+    if (user) refreshProgress().catch(() => {});
+  };
   const [recent, setRecent] = useState<string[]>(() => ls<string[]>("moodmap.recent", []));
   const [toasts, setToasts] = useState<Toast[]>([]);
   const [palette, setPalette] = useState(false);
@@ -88,10 +99,10 @@ export function StoreProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     Promise.all([api.moods().then(setMoods), api.districts().then(setDistricts), api.places().then(setPlaces)])
-      .catch(() => setError("Сервер недоступен. Проверьте подключение и обновите страницу."))
+      .catch(() => setError(t("Сервер недоступен. Проверьте подключение и обновите страницу.")))
       .finally(() => setLoading(false));
     api.weather().then(setWeather).catch(() => {});
-    api.me().then(async (u) => { setUser(u); await loadUserData(); }).catch(() => setUser(null));
+    api.session().then(async ({ user: u }) => { setUser(u); if (u) await loadUserData(); }).catch(() => setUser(null));
   }, [loadUserData]);
 
   const afterAuth = async (u: User) => {
@@ -100,20 +111,20 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     sessionStorage.removeItem("moodmap.pending");
     if (pending?.startsWith("save:")) await api.save(pending.slice(5)).catch(() => {});
     await loadUserData();
-    toast(`Вы вошли как ${u.name}`);
+    toast(t("Вы вошли как {name}", { name: u.name }));
     go(pending?.startsWith("save:") ? "/place/" + pending.slice(5) : "/");
   };
 
   const logout = async () => {
     await api.logout().catch(() => {});
-    setUser(null); setSaved([]); setProgress(null); setQuests([]); go("/"); toast("Вы вышли из аккаунта");
+    setUser(null); setSaved([]); setProgress(null); setQuests([]); go("/"); toast(t("Вы вышли из аккаунта"));
   };
 
   const toggleSaved = async (slug: string) => {
-    if (!user) { sessionStorage.setItem("moodmap.pending", "save:" + slug); toast("Войдите, чтобы сохранять места"); go("/login"); return; }
+    if (!user) { sessionStorage.setItem("moodmap.pending", "save:" + slug); toast(t("Войдите, чтобы сохранять места")); go("/login"); return; }
     const has = saved.includes(slug);
     setSaved(has ? saved.filter((s) => s !== slug) : [slug, ...saved]);
-    try { await (has ? api.unsave(slug) : api.save(slug)); toast(has ? "Удалено из сохранённого" : "Добавлено в сохранённое"); }
+    try { await (has ? api.unsave(slug) : api.save(slug)); toast(has ? t("Удалено из сохранённого") : t("Добавлено в сохранённое")); }
     catch (e) { setSaved(saved); toast(errText(e)); }
   };
 
@@ -128,10 +139,10 @@ export function StoreProvider({ children }: { children: ReactNode }) {
 
   const value = useMemo<Store>(() => ({
     user, moods, districts, places, saved, progress, quests, loc, setLoc, filters, setFilters, result, searching, search,
-    toggleSaved, afterAuth, logout, refreshProgress, go, theme, setTheme, recent, pushRecent, toasts, toast,
+    toggleSaved, afterAuth, logout, refreshProgress, go, theme, setTheme, lang, setLang, recent, pushRecent, toasts, toast,
     palette, setPalette, locOpen, setLocOpen, loading, error, weather,
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  }), [user, moods, districts, places, saved, progress, quests, loc, filters, result, searching, theme, recent, toasts, palette, locOpen, loading, error, weather]);
+  }), [user, moods, districts, places, saved, progress, quests, loc, filters, result, searching, theme, lang, recent, toasts, palette, locOpen, loading, error, weather]);
 
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
 }

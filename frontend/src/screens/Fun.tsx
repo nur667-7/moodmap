@@ -2,12 +2,14 @@ import { useEffect, useMemo, useState } from "react";
 import { MapContainer, Marker, Polyline, TileLayer, useMap } from "react-leaflet";
 import L from "leaflet";
 import { dgis, type Place } from "../api";
-import { CATEGORY_NAME, Icon } from "../icons";
+import { catName, Icon } from "../icons";
+import { locLabel } from "../geo";
 import { useStore } from "../store";
 import { Btn, Empty, Glyph } from "../ui";
 import { almatyNow, distanceM, fmtDist, fmtRating, minutesOpen, walkMin } from "../util";
 
 import { badWeather } from "./Widgets";
+import { plural, t } from "../i18n";
 const hhmm = (m: number) => `${String(Math.floor(m / 60) % 24).padStart(2, "0")}:${String(Math.round(m) % 60).padStart(2, "0")}`;
 
 // ---------- «Вечер за 2 часа» ----------
@@ -29,6 +31,14 @@ function buildPlan(places: Place[], start: { lat: number; lng: number }, bad: bo
     const w = walkMin(pick.d), stay = Math.min(pick.p.typicalDurationMin, out.length === 1 ? 40 : 35);
     out.push({ p: pick.p, walkMin: w, arrive: t + w, stay });
     t += w + stay; at = pick.p;
+  }
+  // обещание «за 2 часа»: если вышло дольше, сокращаем остановки (не меньше 20 минут каждая)
+  const t0 = almatyNow() + 5, total = out.length ? out[out.length - 1].arrive + out[out.length - 1].stay - t0 : 0;
+  if (total > 120) {
+    const walk = out.reduce((s, x) => s + x.walkMin, 0);
+    const k = Math.max(0, 120 - walk) / out.reduce((s, x) => s + x.stay, 0);
+    let tt = t0;
+    for (const s of out) { s.stay = Math.max(20, Math.round(s.stay * k)); s.arrive = tt + s.walkMin; tt = s.arrive + s.stay; }
   }
   return out;
 }
@@ -52,41 +62,41 @@ export function Plan() {
 
   return (
     <div className="page">
-      <header className="page-head"><p className="eyebrow">Пеший маршрут</p><h1>Вечер за 2 часа</h1>
-        <p className="muted">{bad ? "Из-за погоды маршрут составлен из мест в помещении." : "Прогулка, кафе и культурная или видовая точка."} Пешком от точки «{loc.label}».</p></header>
+      <header className="page-head"><p className="eyebrow">{t("Пеший маршрут")}</p><h1>{t("Вечер за 2 часа")}</h1>
+        <p className="muted">{bad ? t("Из-за погоды маршрут составлен из мест в помещении.") : t("Прогулка, кафе и культурная или видовая точка.")} {t("Пешком от точки «")}{locLabel(loc)}».</p></header>
       {plan.length === 0 ? (
-        <Empty icon="route" title="Маршрут не составлен" text="Рядом недостаточно открытых мест. Выберите другую точку отсчёта."
-          action={<Btn onClick={() => setLocOpen(true)}>Сменить точку</Btn>} />
+        <Empty icon="route" title={t("Маршрут не составлен")} text={t("Рядом недостаточно открытых мест. Выберите другую точку отсчёта.")}
+          action={<Btn onClick={() => setLocOpen(true)}>{t("Сменить точку")}</Btn>} />
       ) : (
         <div className="plan-grid">
           <div>
-            <div className="plan-sum"><div><b>{(Math.round(total / 6) / 10).toString().replace(".", ",")} ч</b><small>всего</small></div><div><b>{fmtDist(km)}</b><small>пешком, по прямой</small></div><div><b>{plan.length}</b><small>остановки</small></div></div>
+            <div className="plan-sum"><div><b>{(Math.round(total / 6) / 10).toString().replace(".", ",")} {t("ч")}</b><small>{t("всего")}</small></div><div><b>{fmtDist(km)}</b><small>{t("пешком, по прямой")}</small></div><div><b>{plan.length}</b><small>{t("остановки")}</small></div></div>
             <ol className="timeline">
-              <li className="tl-start"><span className="tl-time">{hhmm(almatyNow() + 5)}</span><div><b>Старт</b><small>{loc.label}</small></div></li>
+              <li className="tl-start"><span className="tl-time">{hhmm(almatyNow() + 5)}</span><div><b>{t("Старт")}</b><small>{locLabel(loc)}</small></div></li>
               {plan.map((s, i) => (
                 <li key={s.p.slug}>
                   <span className="tl-time">{hhmm(s.arrive)}</span>
                   <div className="tl-card">
-                    <small className="tl-walk"><Icon name="walk" size={14} /> ≈ {s.walkMin} мин пешком</small>
+                    <small className="tl-walk"><Icon name="walk" size={14} /> ≈ {s.walkMin} {t("мин пешком")}</small>
                     <button className="tl-place" onClick={() => go("/place/" + s.p.slug)}>
                       <Glyph p={s.p} size="md" />
                       <span><i className="rank">{i + 1}</i><b>{s.p.name}</b>
-                        <small>{CATEGORY_NAME[s.p.category]} · ~{s.stay} мин{fmtRating(s.p) ? " · " + fmtRating(s.p) : ""}</small></span>
+                        <small>{catName(s.p.category)} · ~{s.stay} {t("мин")}{fmtRating(s.p) ? " · " + fmtRating(s.p) : ""}</small></span>
                     </button>
-                    <a className="text-link small" href={dgis(s.p)} target="_blank" rel="noreferrer">Открыть в 2GIS</a>
+                    <a className="text-link small" href={dgis(s.p)} target="_blank" rel="noreferrer">{t("Открыть в 2GIS")}</a>
                   </div>
                 </li>))}
             </ol>
-            <div className="two"><Btn icon="compass" onClick={() => setSeed((s) => (s + 7919) % 233280)}>Другой вариант</Btn><Btn kind="ghost" icon="pin" onClick={() => setLocOpen(true)}>Сменить старт</Btn></div>
-            <p className="muted small" style={{ marginTop: 12 }}>Время пешком оценено по прямой (≈15 мин/км). Учитываются часы работы на момент прибытия.</p>
+            <div className="two"><Btn icon="compass" onClick={() => setSeed((s) => (s + 7919) % 233280)}>{t("Другой вариант")}</Btn><Btn kind="ghost" icon="pin" onClick={() => setLocOpen(true)}>{t("Сменить старт")}</Btn></div>
+            <p className="muted small" style={{ marginTop: 12 }}>{t("Время пешком оценено по прямой (≈15 мин/км). Учитываются часы работы на момент прибытия.")}</p>
           </div>
           <div className="plan-map">
             <MapContainer center={[loc.lat, loc.lng]} zoom={14} className="map">
               <TileLayer attribution="&copy; OpenStreetMap" url="https://tile.openstreetmap.org/{z}/{x}/{y}.png" />
               <Fit pts={pts} />
               <Polyline positions={pts} pathOptions={{ color: "#a44b37", weight: 3, dashArray: "6 8" }} />
-              <Marker position={[loc.lat, loc.lng]} icon={meIcon} />
-              {plan.map((s, i) => <Marker key={s.p.slug} position={[s.p.lat, s.p.lng]} icon={num(i + 1)} />)}
+              <Marker position={[loc.lat, loc.lng]} icon={meIcon} interactive={false} keyboard={false} />
+              {plan.map((s, i) => <Marker key={s.p.slug} position={[s.p.lat, s.p.lng]} icon={num(i + 1)} title={s.p.name} alt={s.p.name} interactive={false} keyboard={false} />)}
             </MapContainer>
           </div>
         </div>

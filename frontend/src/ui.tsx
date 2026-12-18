@@ -1,9 +1,10 @@
 import { useEffect, useMemo, useRef, useState, type FormEvent, type ReactNode } from "react";
 import type { Place } from "./api";
-import { ALMATY, type Loc, inAlmaty, locateExact, navigate, searchAddress } from "./geo";
-import { CATEGORY_ICON, CATEGORY_NAME, Icon, type IconName } from "./icons";
+import { ALMATY, type Loc, inAlmaty, locLabel, locateExact, navigate, searchAddress } from "./geo";
+import { CATEGORY_ICON, catName, Icon, type IconName } from "./icons";
 import { useStore } from "./store";
 import { openStatus } from "./util";
+import { plural, t } from "./i18n";
 
 /** Ссылка внутри приложения: обычный <a href> (открывается в новой вкладке, индексируется), переход без перезагрузки. */
 export function Link({ to, children, ...p }: React.AnchorHTMLAttributes<HTMLAnchorElement> & { to: string }) {
@@ -68,10 +69,10 @@ function MapThumb({ p }: { p: Place }) {
 export function Glyph({ p, size = "md" }: { p: Place; size?: "sm" | "md" | "lg" }) {
   const h = TINT[p.category] ?? 150;
   return (
-    <div className={"glyph media " + size} style={{ ["--h" as string]: h }} role="img" aria-label={(CATEGORY_NAME[p.category] ?? "Место") + ": " + p.name}>
-      {p.photoUrl ? <img className="ph" src={p.photoUrl} alt="" loading="lazy" decoding="async" referrerPolicy="no-referrer" /> : <MapThumb p={p} />}
+    <div className={"glyph media " + size} style={{ ["--h" as string]: h }} role="img" aria-label={catName(p.category) + ": " + p.name}>
+      {p.photoUrl ? <img className="ph" src={p.photoUrl} alt="" loading="lazy" decoding="async" referrerPolicy="no-referrer" onError={(e) => { e.currentTarget.style.visibility = "hidden"; }} /> : <MapThumb p={p} />}
       <span className="cat"><Icon name={CATEGORY_ICON[p.category] ?? "pin"} size={size === "lg" ? 18 : 13} /></span>
-      {p.logoUrl && <img className="logo-badge" src={p.logoUrl} alt="" loading="lazy" referrerPolicy="no-referrer" />}
+      {p.logoUrl && <img className="logo-badge" src={p.logoUrl} alt="" loading="lazy" referrerPolicy="no-referrer" onError={(e) => { e.currentTarget.style.display = "none"; }} />}
     </div>
   );
 }
@@ -92,7 +93,7 @@ export function Toasts() {
 
 // ---------- оболочка ----------
 const NAV: [string, string, IconName][] = [
-  ["/", "Главная", "home"], ["/explore", "Обзор", "compass"], ["/plan", "Вечер за 2 часа", "route"], ["/collections", "Подборки", "grid"], ["/saved", "Сохранённое", "bookmark"],
+  ["/", t("Главная"), "home"], ["/explore", t("Обзор"), "compass"], ["/plan", t("Вечер за 2 часа"), "route"], ["/collections", t("Подборки"), "grid"], ["/saved", t("Сохранённое"), "bookmark"],
 ];
 
 export function Sidebar({ route }: { route: string }) {
@@ -101,30 +102,31 @@ export function Sidebar({ route }: { route: string }) {
   return (
     <aside className="side">
       <Link className="logo" to="/"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden><rect width="26" height="26" rx="7" fill="var(--accent)" /><path d="M6 19V8.5L13 6l7 2.5V19M13 6v13" fill="none" stroke="#fff" strokeWidth="1.5" strokeLinejoin="round" /></svg>moodmap</Link>
-      <nav aria-label="Основная навигация">
-        {NAV.map(([p, t, i]) => (
-          <button key={p} className={active(p) ? "on" : ""} aria-current={active(p) ? "page" : undefined} onClick={() => go(p)}><Icon name={i} />{t}</button>
+      <nav aria-label={t("Основная навигация")}>
+        {NAV.map(([p, label, i]) => (
+          <button key={p} className={active(p) ? "on" : ""} aria-current={active(p) ? "page" : undefined} onClick={() => go(p)}><Icon name={i} />{t(label)}</button>
         ))}
       </nav>
       <div className="grow" />
       <button className={"me-card" + (route.startsWith("/me") ? " on" : "")} onClick={() => go(user ? "/me" : "/login")}>
         <span className="avatar">{user ? user.name.slice(0, 1).toUpperCase() : <Icon name="user" size={18} />}</span>
-        <span className="me-text"><b>{user ? user.name : "Войти"}</b>
-          <small>{user ? (progress ? `Уровень ${progress.level} · ${progress.xp} XP` : "Профиль") : "Сохранённые места и прогресс"}</small></span>
+        <span className="me-text"><b>{user ? user.name : t("Войти")}</b>
+          <small>{user ? (progress ? t("Уровень {n} · {xp} XP", { n: progress.level, xp: progress.xp }) : t("Профиль")) : t("Сохранённые места и прогресс")}</small></span>
       </button>
-      <button className={"side-link" + (route.startsWith("/settings") ? " on" : "")} onClick={() => go("/settings")}><Icon name="settings" />Настройки</button>
+      {user?.admin && <button className={"side-link" + (route.startsWith("/admin") ? " on" : "")} onClick={() => go("/admin")}><Icon name="grid" />{t("Панель управления")}</button>}
+      <button className={"side-link" + (route.startsWith("/settings") ? " on" : "")} onClick={() => go("/settings")}><Icon name="settings" />{t("Настройки")}</button>
     </aside>
   );
 }
 
 export function MobileTabs({ route }: { route: string }) {
   const { go } = useStore();
-  const tabs: [string, string, IconName][] = [...NAV.slice(0, 3), NAV[4], ["/me", "Профиль", "user"]];
+  const tabs: [string, string, IconName][] = [NAV[0], NAV[1], ["/plan", "Маршрут", "route"], NAV[4], ["/me", "Профиль", "user"]];
   return (
-    <nav className="tabs" aria-label="Основная навигация">
-      {tabs.map(([p, t, i]) => {
+    <nav className="tabs" aria-label={t("Основная навигация")}>
+      {tabs.map(([p, label, i]) => {
         const on = p === "/" ? route === "/" : route.startsWith(p);
-        return <button key={p} className={on ? "on" : ""} aria-current={on ? "page" : undefined} onClick={() => go(p)}><Icon name={i} size={22} />{t}</button>;
+        return <button key={p} className={on ? "on" : ""} aria-current={on ? "page" : undefined} onClick={() => go(p)}><Icon name={i} size={22} />{t(label)}</button>;
       })}
     </nav>
   );
@@ -135,14 +137,14 @@ export function Topbar() {
   const dark = document.documentElement.dataset.theme === "dark";
   return (
     <div className="topbar">
-      <button className="search-btn" onClick={() => setPalette(true)} aria-label="Поиск по местам">
-        <Icon name="search" size={18} /><span>Поиск мест и разделов</span><kbd>Ctrl K</kbd>
+      <button className="search-btn" onClick={() => setPalette(true)} aria-label={t("Поиск по местам")}>
+        <Icon name="search" size={18} /><span>{t("Поиск мест и разделов")}</span><kbd>Ctrl K</kbd>
       </button>
-      <button className="loc-btn" onClick={() => setLocOpen(true)} aria-label="Изменить местоположение">
+      <button className="loc-btn" onClick={() => setLocOpen(true)} title={t("Изменить местоположение")}>
         <Icon name={loc.source === "gps" ? "crosshair" : "pin"} size={18} />
-        <span>{loc.label}{loc.accuracyM ? ` · ±${loc.accuracyM} м` : ""}</span>
+        <span>{locLabel(loc)}{loc.accuracyM ? " · ±" + loc.accuracyM + " " + t("м") : ""}</span>
       </button>
-      <button className="icon-btn" aria-label={dark ? "Светлая тема" : "Тёмная тема"} onClick={() => setTheme(dark ? "light" : theme === "system" || theme === "light" ? "dark" : "light")}>
+      <button className="icon-btn" aria-label={dark ? t("Светлая тема") : t("Тёмная тема")} onClick={() => setTheme(dark ? "light" : theme === "system" || theme === "light" ? "dark" : "light")}>
         <Icon name={dark ? "sun" : "moon"} />
       </button>
     </div>
@@ -161,47 +163,47 @@ export function LocationDialog() {
 
   useEffect(() => { const d = ref.current; if (!d) return; if (locOpen && !d.open) d.showModal(); if (!locOpen && d.open) d.close(); }, [locOpen]);
 
-  const choose = (l: Loc) => { setLoc(l); setLocOpen(false); toast("Точка отсчёта: " + l.label); };
+  const choose = (l: Loc) => { setLoc(l); setLocOpen(false); toast(t("Точка отсчёта: ") + locLabel(l)); };
 
   const exact = async () => {
     setBusy(true); setMsg(""); setLive(null);
     try {
       const l = await locateExact(setLive);
-      if (!inAlmaty(l.lat, l.lng)) { setMsg("Вы находитесь за пределами Алматы. Выберите точку в городе."); return; }
+      if (!inAlmaty(l.lat, l.lng)) { setMsg(t("Вы находитесь за пределами Алматы. Выберите точку в городе.")); return; }
       choose(l);
     } catch (e) {
       setMsg((e as GeolocationPositionError)?.code === 1
-        ? "Доступ к геолокации запрещён. Разрешите его в настройках браузера или выберите точку вручную."
-        : "Не удалось определить местоположение. Выберите точку вручную.");
+        ? t("Доступ к геолокации запрещён. Разрешите его в настройках браузера или выберите точку вручную.")
+        : t("Не удалось определить местоположение. Выберите точку вручную."));
     } finally { setBusy(false); }
   };
   const find = async (e: FormEvent) => {
     e.preventDefault(); if (!q.trim()) return; setMsg("");
-    try { const r = await searchAddress(q.trim()); setFound(r); if (!r.length) setMsg("Адрес не найден"); }
-    catch { setMsg("Поиск адреса временно недоступен. Укажите точку на карте."); }
+    try { const r = await searchAddress(q.trim()); setFound(r); if (!r.length) setMsg(t("Адрес не найден")); }
+    catch { setMsg(t("Поиск адреса временно недоступен. Укажите точку на карте.")); }
   };
 
   return (
     <dialog ref={ref} className="dialog" onClose={() => setLocOpen(false)} onClick={(e) => { if (e.target === ref.current) setLocOpen(false); }}>
       <div className="dlg-body">
-        <div className="dlg-head"><h2>Точка отсчёта</h2><button className="icon-btn" aria-label="Закрыть" onClick={() => setLocOpen(false)}><Icon name="close" /></button></div>
-        <div className="loc-now"><Icon name="pin" /><div><b>{loc.label}</b>
-          <small>{loc.accuracyM ? `Точность ±${loc.accuracyM} м · ` : ""}{loc.lat.toFixed(5)}, {loc.lng.toFixed(5)}</small></div></div>
-        <Btn icon="crosshair" onClick={exact} disabled={busy}>{busy ? (live ? `Уточняем… ±${live} м` : "Определяем…") : "Определить по GPS"}</Btn>
+        <div className="dlg-head"><h2>{t("Точка отсчёта")}</h2><button className="icon-btn" aria-label={t("Закрыть")} onClick={() => setLocOpen(false)}><Icon name="close" /></button></div>
+        <div className="loc-now"><Icon name="pin" /><div><b>{locLabel(loc)}</b>
+          <small>{loc.accuracyM ? t("Точность ±{n} м", { n: loc.accuracyM }) + " · " : ""}{loc.lat.toFixed(5)}, {loc.lng.toFixed(5)}</small></div></div>
+        <Btn icon="crosshair" onClick={exact} disabled={busy}>{busy ? (live ? t("Уточняем… ±{n} м", { n: live }) : t("Определяем…")) : t("Определить по GPS")}</Btn>
         <form onSubmit={find} className="search-row">
-          <input aria-label="Адрес" placeholder="Адрес, например «Абая 52»" value={q} onChange={(e) => setQ(e.target.value)} />
-          <Btn kind="ghost" type="submit">Найти</Btn>
+          <input aria-label={t("Адрес")} placeholder={t("Адрес, например «Абая 52»")} value={q} onChange={(e) => setQ(e.target.value)} />
+          <Btn kind="ghost" type="submit">{t("Найти")}</Btn>
         </form>
         {found.map((r) => <button key={r.lat + "," + r.lng} className="list-opt" onClick={() => choose(r)}><Icon name="pin" size={16} />{r.label}</button>)}
         <div className="two">
-          <Btn kind="ghost" icon="map" onClick={() => { setLocOpen(false); go("/explore?pick=1"); }}>Указать на карте</Btn>
-          <Btn kind="ghost" onClick={() => choose(ALMATY)}>Центр города</Btn>
+          <Btn kind="ghost" icon="map" onClick={() => { setLocOpen(false); go("/explore?pick=1"); }}>{t("Указать на карте")}</Btn>
+          <Btn kind="ghost" onClick={() => choose(ALMATY)}>{t("Центр города")}</Btn>
         </div>
-        <h3>Район</h3>
+        <h3>{t("Район")}</h3>
         <div className="chips">{districts.map((d) => (
           <button key={d.id} className="chip" onClick={() => choose({ lat: d.lat, lng: d.lng, source: "district", label: d.name })}>{d.name}</button>))}</div>
         {msg && <p className="note" role="status">{msg}</p>}
-        <p className="muted small">Координаты хранятся только в вашем браузере. Сервер получает их при подборе и не сохраняет.</p>
+        <p className="muted small">{t("Координаты хранятся только в вашем браузере. Сервер получает их при подборе и не сохраняет.")}</p>
       </div>
     </dialog>
   );
@@ -217,14 +219,14 @@ export function Palette() {
 
   const items = useMemo(() => {
     const cmds = [
-      { t: "Главная", s: "Раздел", run: () => go("/") }, { t: "Обзор мест", s: "Раздел", run: () => go("/explore") },
-      { t: "Подборки", s: "Раздел", run: () => go("/collections") }, { t: "Сохранённое", s: "Раздел", run: () => go("/saved") },
-      { t: "Профиль", s: "Раздел", run: () => go("/me") }, { t: "Настройки", s: "Раздел", run: () => go("/settings") },
-      { t: "Переключить тему", s: "Действие", run: () => setTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark") },
+      { t: t("Главная"), s: t("Раздел"), run: () => go("/") }, { t: t("Обзор мест"), s: t("Раздел"), run: () => go("/explore") },
+      { t: t("Подборки"), s: t("Раздел"), run: () => go("/collections") }, { t: t("Сохранённое"), s: t("Раздел"), run: () => go("/saved") },
+      { t: t("Профиль"), s: t("Раздел"), run: () => go("/me") }, { t: t("Настройки"), s: t("Раздел"), run: () => go("/settings") },
+      { t: t("Переключить тему"), s: t("Действие"), run: () => setTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark") },
     ];
     const n = q.trim().toLowerCase();
-    const pl = places.filter((p) => !n || (p.name + " " + p.address + " " + (CATEGORY_NAME[p.category] ?? "")).toLowerCase().includes(n))
-      .slice(0, 8).map((p) => ({ t: p.name, s: CATEGORY_NAME[p.category] ?? "Место", run: () => go("/place/" + p.slug) }));
+    const pl = places.filter((p) => !n || (p.name + " " + p.address + " " + catName(p.category)).toLowerCase().includes(n))
+      .slice(0, 8).map((p) => ({ t: p.name, s: catName(p.category), run: () => go("/place/" + p.slug) }));
     return [...pl, ...cmds.filter((c) => !n || c.t.toLowerCase().includes(n))];
   }, [q, places, go, setTheme, theme]);
 
@@ -232,7 +234,7 @@ export function Palette() {
   return (
     <dialog ref={ref} className="dialog palette" onClose={() => setPalette(false)} onClick={(e) => { if (e.target === ref.current) setPalette(false); }}>
       <div className="dlg-body tight">
-        <div className="pal-input"><Icon name="search" /><input autoFocus aria-label="Поиск" placeholder="Найти место или раздел" value={q}
+        <div className="pal-input"><Icon name="search" /><input autoFocus aria-label={t("Поиск")} placeholder={t("Найти место или раздел")} value={q}
           onChange={(e) => { setQ(e.target.value); setI(0); }}
           onKeyDown={(e) => {
             if (e.key === "ArrowDown") { e.preventDefault(); setI((x) => Math.min(x + 1, items.length - 1)); }
@@ -243,7 +245,7 @@ export function Palette() {
           {items.map((it, k) => (
             <li key={it.t + k} role="option" aria-selected={k === i} className={k === i ? "on" : ""} onMouseEnter={() => setI(k)} onClick={() => run(k)}>
               <span>{it.t}</span><small>{it.s}</small></li>))}
-          {!items.length && <li className="muted">Ничего не найдено</li>}
+          {!items.length && <li className="muted">{t("Ничего не найдено")}</li>}
         </ul>
       </div>
     </dialog>

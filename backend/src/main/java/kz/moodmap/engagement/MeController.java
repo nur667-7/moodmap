@@ -21,8 +21,11 @@ public class MeController {
 
     private final EngagementService svc;
     private final CurrentUser current;
+    private final kz.moodmap.community.CommunityService community;
 
-    public MeController(EngagementService svc, CurrentUser current) { this.svc = svc; this.current = current; }
+    public MeController(EngagementService svc, CurrentUser current, kz.moodmap.community.CommunityService community) {
+        this.svc = svc; this.current = current; this.community = community;
+    }
 
     @GetMapping("/me/saved") List<String> saved() { return svc.saved(current.get().id); }
 
@@ -38,7 +41,12 @@ public class MeController {
     org.springframework.http.ResponseEntity<java.util.Map<String, Object>> export() {
         return org.springframework.http.ResponseEntity.ok()
                 .header("Content-Disposition", "attachment; filename=\"moodmap-my-data.json\"")
-                .body(svc.export(current.get()));
+                .body(withReviews(svc.export(current.get())));
+    }
+
+    private java.util.Map<String, Object> withReviews(java.util.Map<String, Object> m) {
+        m.put("reviews", community.export(current.get().id));
+        return m;
     }
 
     @GetMapping("/me/quests") List<EngagementService.QuestDto> quests() { return svc.quests(current.get().id); }

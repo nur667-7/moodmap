@@ -1,4 +1,5 @@
 import type { Place } from "./api";
+import { getLang, plural, t } from "./i18n";
 
 const ALMATY_TZ = "Asia/Almaty";
 
@@ -15,7 +16,7 @@ export function dayPart(min = almatyNow()) {
   const h = Math.floor(min / 60);
   return h >= 5 && h < 12 ? "morning" : h >= 12 && h < 17 ? "day" : h >= 17 && h < 22 ? "evening" : "night";
 }
-export const greeting = () => ({ morning: "Доброе утро", day: "Добрый день", evening: "Добрый вечер", night: "Доброй ночи" })[dayPart()];
+export const greeting = () => ({ morning: t("Доброе утро"), day: t("Добрый день"), evening: t("Добрый вечер"), night: t("Доброй ночи") })[dayPart()];
 
 const toMin = (s: string) => +s.slice(0, 2) * 60 + +s.slice(3, 5);
 
@@ -38,7 +39,7 @@ function nextOpen(w: Week, now: number, day: number): string | null {
   for (let k = 0; k < 7; k++) {
     const d = (day + k) % 7;
     const starts = (w[DAYS[d]] ?? []).map(([f]) => f).filter((f) => k > 0 || toMin(f) > now).sort();
-    if (starts.length) return k === 0 ? `в ${starts[0]}` : k === 1 ? `завтра в ${starts[0]}` : `${DAY_RU[d]} в ${starts[0]}`;
+    if (starts.length) return k === 0 ? t("в {time}", { time: starts[0] }) : k === 1 ? t("завтра в {time}", { time: starts[0] }) : t("{day} в {time}", { day: t(DAY_RU[d]), time: starts[0] });
   }
   return null;
 }
@@ -57,17 +58,23 @@ const hhmm = (min: number) => `${String(Math.floor(min / 60) % 24).padStart(2, "
 export function openStatus(p: Place): { state: "open" | "closed" | "unknown"; text: string } {
   const { min: now, day } = almatyClock();
   const m = minutesOpen(p, now);
-  if (m === null) return { state: "unknown", text: "Часы не указаны" };
+  if (m === null) return { state: "unknown", text: t("Часы не указаны") };
   if (m === 0) {
-    const nx = p.dgis?.schedule ? nextOpen(p.dgis.schedule, now, day) : p.opens ? `в ${p.opens}` : null;
-    return { state: "closed", text: nx ? `Закрыто · откроется ${nx}` : "Закрыто" };
+    const nx = p.dgis?.schedule ? nextOpen(p.dgis.schedule, now, day) : p.opens ? t("в {time}", { time: p.opens }) : null;
+    return { state: "closed", text: nx ? t("Закрыто · откроется {when}", { when: nx }) : t("Закрыто") };
   }
-  if (m >= 1440) return { state: "open", text: "Круглосуточно" };
+  if (m >= 1440) return { state: "open", text: t("Круглосуточно") };
   const close = (now + m) % 1440;
-  return { state: "open", text: close === 0 ? "Открыто до полуночи" : `Открыто до ${hhmm(close)}${m <= 60 ? " · скоро закроется" : ""}` };
+  return { state: "open", text: close === 0 ? t("Открыто до полуночи") : t("Открыто до {time}", { time: hhmm(close) }) + (m <= 60 ? " · " + t("скоро закроется") : "") };
 }
-export const fmtRating = (p: Place) => p.dgis?.rating
-  ? `Рейтинг ${p.dgis.rating.toFixed(1).replace(".", ",")}${p.dgis.reviewCount ? ` · ${p.dgis.reviewCount >= 1000 ? Math.round(p.dgis.reviewCount / 1000) + " тыс." : p.dgis.reviewCount} оценок` : ""}` : null;
+export const fmtRating = (p: Place) => {
+  if (!p.dgis?.rating) return null;
+  const r = num1(p.dgis.rating), n = p.dgis.reviewCount;
+  if (!n) return t("Рейтинг {r}", { r });
+  return t("Рейтинг {r} · {n} оценок", { r, n: n >= 1000 ? t("{k} тыс.", { k: Math.round(n / 1000) }) : n });
+};
+/** Одна цифра после запятой; для английского — точка. */
+export const num1 = (x: number) => { const s = x.toFixed(1); return getLang() === "en" ? s : s.replace(".", ","); };
 
 export const distanceM = (a: { lat: number; lng: number }, b: { lat: number; lng: number }) => {
   const r = 6371000, rad = Math.PI / 180;
@@ -75,12 +82,12 @@ export const distanceM = (a: { lat: number; lng: number }, b: { lat: number; lng
   const x = Math.sin(dLat / 2) ** 2 + Math.cos(a.lat * rad) * Math.cos(b.lat * rad) * Math.sin(dLng / 2) ** 2;
   return 2 * r * Math.asin(Math.sqrt(x));
 };
-export const fmtDist = (m: number) => (m < 1000 ? `${Math.round(m / 10) * 10} м` : `${(m / 1000).toFixed(1).replace(".", ",")} км`);
+export const fmtDist = (m: number) => (m < 1000 ? `${Math.round(m / 10) * 10} ${t("м")}` : `${num1(m / 1000)} ${t("км")}`);
 export const walkMin = (m: number) => Math.max(1, Math.round((m / 1000) * 15));
 /** Пешком имеет смысл показывать до ~4 км, дальше это уже поездка. */
-export const walkText = (m: number) => (m > 4000 ? "лучше на транспорте" : `≈ ${walkMin(m)} мин пешком`);
-export const fmtMoney = (k: number) => (k === 0 ? "Бесплатно" : `≈ ${k.toLocaleString("ru")} ₸`);
-export const fmtDuration = (min: number) => (min >= 120 ? `${Math.round(min / 60)} ч` : `${Math.round(min * 0.5)}–${min} мин`);
+export const walkText = (m: number) => (m > 4000 ? t("лучше на транспорте") : t("≈ {n} мин пешком", { n: walkMin(m) }));
+export const fmtMoney = (k: number) => (k === 0 ? t("Бесплатно") : `≈ ${k.toLocaleString("ru")} ₸`);
+export const fmtDuration = (min: number) => (min >= 120 ? `${Math.round(min / 60)} ${t("ч")}` : `${Math.round(min * 0.5)}–${min} ${t("мин")}`);
 export const NOISE = ["Тихо", "Умеренно", "Шумно"];
 
 export type Collection = { id: string; title: string; text: string; match: (p: Place) => boolean };
@@ -95,9 +102,22 @@ export const COLLECTIONS: Collection[] = [
 export const weekStart = (d: Date) => { const x = new Date(d); x.setHours(0, 0, 0, 0); x.setDate(x.getDate() - ((x.getDay() + 6) % 7)); return x; };
 
 const ABOUT: Record<string, string> = {
-  park: "Городской парк.", museum: "Музей: экспозиции и выставки.", gallery: "Галерея: выставки современного искусства.",
-  viewpoint: "Обзорная точка с видом на город или горы.", theatre: "Театр: спектакли и концерты.", cinema: "Кинотеатр.",
-  library: "Библиотека: читальные залы.", bookshop: "Книжный магазин.", cafe: "Кофейня.", market: "Рынок.",
+  park: t("Городской парк."), museum: t("Музей: экспозиции и выставки."), gallery: t("Галерея: выставки современного искусства."),
+  viewpoint: t("Обзорная точка с видом на город или горы."), theatre: t("Театр: спектакли и концерты."), cinema: t("Кинотеатр."),
+  library: t("Библиотека: читальные залы."), bookshop: t("Книжный магазин."), cafe: t("Кофейня."), market: t("Рынок."),
 };
 /** Описание из источника, иначе нейтральная строка по категории (без выдуманных деталей). */
-export const describe = (p: Place) => p.description ?? ABOUT[p.category] ?? "";
+export const describe = (p: Place) => p.description ?? (ABOUT[p.category] ? t(ABOUT[p.category]) : "");
+
+/** Часы на сегодня одной строкой: «09:00–18:00» + примечание «перерыв 15:00–15:30» вместо списка интервалов. */
+export function todayHours(p: Place): { main: string; note: string } {
+  const day = p.dgis?.schedule ? p.dgis.schedule[DAYS[almatyClock().day]] : null;
+  if (p.dgis?.schedule) {
+    if (!day || !day.length) return { main: t("выходной"), note: t("сегодня") };
+    if (day.length === 1) return day[0][0] === "00:00" && day[0][1] === "24:00" ? { main: "24/7", note: t("сегодня") } : { main: `${day[0][0]}–${day[0][1]}`, note: t("сегодня") };
+    const breaks = day.slice(1).map((iv, k) => `${day[k][1]}–${iv[0]}`).join(", ");
+    return { main: `${day[0][0]}–${day[day.length - 1][1]}`, note: t("перерыв {t}", { t: breaks }) };
+  }
+  if (!p.opens || !p.closes) return { main: t("нет данных"), note: t("не указаны") };
+  return { main: p.opens === p.closes ? "24/7" : `${p.opens}–${p.closes}`, note: t("ежедневно") };
+}

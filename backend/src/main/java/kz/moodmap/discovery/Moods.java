@@ -14,5 +14,12 @@ public final class Moods {
         NAMES.put("ADVENTUROUS", "Приключение");
     }
 
-    public static String label(String code) { return NAMES.getOrDefault(code, code); }
+    public static String label(String code) { return NAMES.containsKey(code) ? kz.moodmap.shared.I18n.t("mood." + code) : code; }
+
+    /** Коды настроений с названиями на языке запроса. */
+    public static Map<String, String> localized() {
+        Map<String, String> m = new LinkedHashMap<>();
+        NAMES.keySet().forEach(k -> m.put(k, label(k)));
+        return m;
+    }
 }

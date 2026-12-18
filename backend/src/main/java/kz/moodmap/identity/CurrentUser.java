@@ -11,8 +11,22 @@ import kz.moodmap.shared.ApiException;
 @Component
 public class CurrentUser {
     private final UserRepo users;
+    private final java.util.Set<String> admins;
 
-    public CurrentUser(UserRepo users) { this.users = users; }
+    /** Администраторы задаются списком email в ADMIN_EMAILS (через запятую). */
+    public CurrentUser(UserRepo users, @org.springframework.beans.factory.annotation.Value("${ADMIN_EMAILS:}") String adminEmails) {
+        this.users = users;
+        this.admins = java.util.Arrays.stream(adminEmails.split(",")).map(String::trim).map(String::toLowerCase)
+                .filter(s -> !s.isEmpty()).collect(java.util.stream.Collectors.toSet());
+    }
+
+    public boolean isAdmin(AppUser u) { return u != null && admins.contains(u.email); }
+
+    public AppUser admin() {
+        AppUser u = get();
+        if (!isAdmin(u)) throw new ApiException(HttpStatus.FORBIDDEN, "FORBIDDEN");
+        return u;
+    }
 
     public Optional<AppUser> find() {
         Authentication a = SecurityContextHolder.getContext().getAuthentication();

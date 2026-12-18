@@ -53,6 +53,6 @@ public class WeatherClient {
     }
 
     private static String label(double t, boolean wet) {
-        return Math.round(t) + " °C, " + (wet ? "осадки" : "без осадков");
+        return Math.round(t) + " °C, " + (wet ? "осадки" : "без осадков"); // кэшируется, язык выбирает фронт
     }
 }

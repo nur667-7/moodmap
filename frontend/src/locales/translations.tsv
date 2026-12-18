@@ -1,0 +1,478 @@
+Ошибка	Қате	Error
+Сервер недоступен	Сервер қолжетімсіз	Server unavailable
+Этот email уже зарегистрирован	Бұл email тіркелген	This email is already registered
+Неверный email или пароль	Email немесе құпиясөз қате	Incorrect email or password
+Проверьте введённые данные	Енгізілген деректерді тексеріңіз	Please check the entered data
+Низкая точность GPS. Выйдите на открытое место и повторите попытку	GPS дәлдігі төмен. Ашық жерге шығып, қайталап көріңіз	Low GPS accuracy. Move to an open area and try again
+Вы находитесь дальше 150 м от места. Подойдите ближе	Сіз орыннан 150 м-ден алыссыз. Жақынырақ келіңіз	You are more than 150 m from the place. Move closer
+Визит в это место уже отмечен за последние 24 часа	Бұл орынға келу соңғы 24 сағатта белгіленген	A visit to this place was already recorded in the last 24 hours
+Достигнут дневной лимит: 6 визитов	Күндік шекке жетті: 6 келу	Daily limit reached: 6 visits
+Визит отклонён: слишком быстрое перемещение между местами	Келу қабылданбады: орындар арасындағы қозғалыс тым жылдам	Visit rejected: movement between places is too fast
+Оценка для этого визита уже отправлена	Бұл келуге баға жіберілген	A rating for this visit has already been sent
+Отзыв можно оставить только после отметки визита	Пікірді келуді белгілегеннен кейін ғана қалдыруға болады	You can leave a review only after checking in
+Слишком много сообщений. Повторите позже	Хабарлама тым көп. Кейінірек қайталаңыз	Too many reports. Please try again later
+Ссылка недействительна или устарела. Запросите новую	Сілтеме жарамсыз немесе ескірген. Жаңасын сұраңыз	The link is invalid or expired. Request a new one
+Недостаточно прав	Құқық жеткіліксіз	Insufficient permissions
+Слишком много попыток входа. Повторите через 15 минут	Кіру әрекеттері тым көп. 15 минуттан кейін қайталаңыз	Too many sign-in attempts. Try again in 15 minutes
+Некорректный запрос	Қате сұраным	Invalid request
+Что-то пошло не так	Бірдеңе дұрыс болмады	Something went wrong
+Страница не загрузилась. Обновите её; если ошибка повторится, сообщите нам.	Бет жүктелмеді. Оны жаңартыңыз; қате қайталанса, бізге хабарлаңыз.	The page failed to load. Reload it; if the error persists, let us know.
+Обновить	Жаңарту	Reload
+MoodMap · Алматы	MoodMap · Алматы	MoodMap · Almaty
+Документы	Құжаттар	Documents
+Источники и лицензии	Дереккөздер мен лицензиялар	Sources and licenses
+Конфиденциальность	Құпиялылық	Privacy
+Условия	Шарттар	Terms
+Страница не найдена	Бет табылмады	Page not found
+Такого адреса нет. Возможно, ссылка устарела.	Мұндай мекенжай жоқ. Сілтеме ескірген болуы мүмкін.	This address does not exist. The link may be outdated.
+На главную	Басты бетке	Go to home
+К содержимому	Мазмұнға өту	Skip to content
+Нет подключения к интернету. Показаны сохранённые данные, подбор и маршруты недоступны.	Интернет байланысы жоқ. Сақталған деректер көрсетілген, іріктеу мен бағыттар қолжетімсіз.	No internet connection. Showing saved data; recommendations and routes are unavailable.
+Главная	Басты бет	Home
+Обзор	Шолу	Explore
+Вечер за 2 часа	2 сағаттық кеш	Evening in 2 hours
+Подборки	Топтамалар	Collections
+Сохранённое	Сақталғандар	Saved
+Профиль	Профиль	Profile
+Настройки	Баптаулар	Settings
+Вход	Кіру	Sign in
+Регистрация	Тіркелу	Sign up
+Восстановление пароля	Құпиясөзді қалпына келтіру	Password recovery
+Новый пароль	Жаңа құпиясөз	New password
+Панель управления	Басқару панелі	Admin panel
+Политика конфиденциальности	Құпиялылық саясаты	Privacy policy
+Условия использования	Пайдалану шарттары	Terms of use
+Центр Алматы	Алматы орталығы	Almaty center
+Открыто до {time}	{time} дейін ашық	Open until {time}
+место	орын	place
+места	орын	places
+мест	орын	places
+Парк	Саябақ	Park
+Кофейня	Кофехана	Coffee shop
+Музей	Мұражай	Museum
+Театр	Театр	Theatre
+Виды	Көрініс	Viewpoint
+Рынок	Базар	Market
+Прогулка	Серуен	Walk
+Кино	Кино	Cinema
+Бар	Бар	Bar
+Галерея	Галерея	Gallery
+Библиотека	Кітапхана	Library
+Книжный	Кітап дүкені	Bookshop
+Нет доступа	Қолжетімділік жоқ	Access denied
+Раздел доступен только администраторам.	Бөлім тек әкімшілерге қолжетімді.	This section is available to administrators only.
+Администрирование	Әкімшілік	Administration
+просмотров за 30 дней	30 күндегі қаралым	views in 30 days
+пользователей	пайдаланушы	users
+опубликованных отзывов	жарияланған пікір	published reviews
+открытых сообщений	ашық хабарлама	open reports
+Просмотры по дням	Күндер бойынша қаралымдар	Views by day
+Просмотры страниц за 30 дней	30 күндегі бет қаралымдары	Page views in the last 30 days
+Счётчик без cookies и персональных данных. Запросы с Do Not Track не учитываются.	Cookies және дербес деректерсіз есептегіш. Do Not Track сұранымдары есепке алынбайды.	Counter without cookies or personal data. Do Not Track requests are not counted.
+Популярные страницы	Танымал беттер	Popular pages
+Данных пока нет.	Әзірге деректер жоқ.	No data yet.
+Сообщения о неточностях (	Дәлсіздік туралы хабарламалар (	Inaccuracy reports (
+Сообщений нет.	Хабарлама жоқ.	No reports.
+Дата	Күні	Date
+Место	Орын	Place
+Тип	Түрі	Type
+Комментарий	Түсініктеме	Comment
+Статус	Күйі	Status
+Отмечено как решённое	Шешілді деп белгіленді	Marked as resolved
+Решено	Шешілді	Resolved
+Отзывы	Пікірлер	Reviews
+Отзывов нет.	Пікір жоқ.	No reviews.
+Автор	Авторы	Author
+Оценка	Баға	Rating
+Текст	Мәтін	Text
+Отзыв опубликован	Пікір жарияланды	Review published
+Отзыв скрыт	Пікір жасырылды	Review hidden
+Показать	Көрсету	Show
+Скрыть	Жасыру	Hide
+Часы работы	Жұмыс уақыты	Opening hours
+Закрыто	Жабық	Closed
+Адрес/точка	Мекенжай/нүкте	Address/point
+Цена	Баға	Price
+Фото	Фото	Photo
+Описание	Сипаттама	Description
+Отзыв	Пікір	Review
+Другое	Басқа	Other
+Алматы,	Алматы,	Almaty,
+по настроению.	көңіл-күйге қарай.	by mood.
+Подбор мест с учётом настроения, свободного времени, бюджета и погоды.	Көңіл-күйді, бос уақытты, бюджетті және ауа райын ескеріп орын іріктеу.	Places matched to your mood, free time, budget and the weather.
+Каталог составлен вручную. Без рекламы и платной выдачи.	Каталог қолмен құрастырылған. Жарнамасыз және ақылы орналастырусыз.	The catalogue is curated by hand. No ads and no paid placement.
+Аккаунт нужен для сохранённых мест, визитов и статистики.	Аккаунт сақталған орындар, келулер және статистика үшін қажет.	An account is needed for saved places, visits and statistics.
+Войдите, чтобы открыть сохранённые места и статистику.	Сақталған орындар мен статистиканы ашу үшін кіріңіз.	Sign in to open your saved places and statistics.
+Имя	Аты	Name
+Пароль	Құпиясөз	Password
+Показать пароль	Құпиясөзді көрсету	Show password
+Я принимаю	Мен қабылдаймын:	I accept the
+условия использования	пайдалану шарттарын	terms of use
+и даю согласие на обработку персональных данных согласно	және дербес деректерді өңдеуге келісім беремін, келесіге сәйкес:	and consent to the processing of personal data under the
+политике конфиденциальности	құпиялылық саясаты	privacy policy
+Забыли пароль?	Құпиясөзді ұмыттыңыз ба?	Forgot your password?
+Подождите…	Күте тұрыңыз…	Please wait…
+Создать аккаунт	Аккаунт құру	Create account
+Войти	Кіру	Sign in
+Уже есть аккаунт?	Аккаунтыңыз бар ма?	Already have an account?
+Нет аккаунта?	Аккаунтыңыз жоқ па?	No account?
+Создать	Құру	Create one
+Продолжить без аккаунта	Аккаунтсыз жалғастыру	Continue without an account
+Проверьте почту	Поштаңызды тексеріңіз	Check your email
+Если адрес	Егер	If the address
+зарегистрирован, мы отправили на него ссылку для смены пароля. Ссылка действует 30 минут.	мекенжайы тіркелген болса, оған құпиясөзді өзгерту сілтемесін жібердік. Сілтеме 30 минут жарамды.	is registered, we have sent a password reset link to it. The link is valid for 30 minutes.
+Вернуться ко входу	Кіруге оралу	Back to sign in
+Укажите email, с которым вы регистрировались.	Тіркелген email-ді көрсетіңіз.	Enter the email you registered with.
+Отправляем…	Жіберілуде…	Sending…
+Получить ссылку	Сілтеме алу	Get link
+Пароль изменён. Войдите с новым паролем	Құпиясөз өзгертілді. Жаңа құпиясөзбен кіріңіз	Password changed. Sign in with your new password
+В ссылке нет кода восстановления.	Сілтемеде қалпына келтіру коды жоқ.	The link has no recovery code.
+Запросите новую ссылку	Жаңа сілтеме сұраңыз	Request a new link
+Не короче 8 символов.	Кемінде 8 таңба.	At least 8 characters.
+Сохраняем…	Сақталуда…	Saving…
+Сохранить пароль	Құпиясөзді сақтау	Save password
+по прямой ·	түзу бойынша ·	straight-line ·
+Убрать из сохранённого	Сақталғандардан алып тастау	Remove from saved
+Сохранить	Сақтау	Save
+рейтинг {r}	рейтинг {r}	rating {r}
+Спасибо, сообщение отправлено	Рахмет, хабарлама жіберілді	Thank you, your report has been sent
+Пожаловаться на отзыв	Пікірге шағымдану	Report review
+Сообщить о неточности	Дәлсіздік туралы хабарлау	Report an inaccuracy
+Что не так	Не дұрыс емес	What is wrong
+Причина	Себебі	Reason
+Как правильно (необязательно)	Қалай дұрыс (міндетті емес)	Correct information (optional)
+Например: оскорбления, реклама, не о месте	Мысалы: балағат, жарнама, орын туралы емес	For example: insults, advertising, not about the place
+Например: по понедельникам закрыто	Мысалы: дүйсенбі күндері жабық	For example: closed on Mondays
+Сообщения проверяет редакция. Ваш email не передаётся.	Хабарламаларды редакция тексереді. Сіздің email берілмейді.	Reports are reviewed by the editors. Your email is not shared.
+Отправить	Жіберу	Send
+Отмена	Болдырмау	Cancel
+Отзыв удалён	Пікір жойылды	Review deleted
+Отзывы посетителей	Келушілердің пікірлері	Visitor reviews
+из 5	5-тен	out of 5
+Оценка {n} из 5	Баға: 5-тен {n}	Rating {n} out of 5
+Изменить	Өзгерту	Edit
+Удалить	Жою	Delete
+Пожаловаться	Шағымдану	Report
+Отзывов пока нет.	Әзірге пікір жоқ.	No reviews yet.
+Войдите	Кіріңіз	Sign in
+, чтобы оставить отзыв после посещения.	, барғаннан кейін пікір қалдыру үшін.	to leave a review after your visit.
+Отзыв можно оставить после отметки визита в этом месте.	Пікірді осы орынға келуді белгілегеннен кейін қалдыруға болады.	You can leave a review after checking in at this place.
+Ваша оценка	Сіздің бағаңыз	Your rating
+Что понравилось, что стоит учесть другим посетителям	Не ұнады, басқа келушілер нені ескеруі керек	What you liked and what other visitors should know
+/1000, минимум 10 символов	/1000, кемінде 10 таңба	/1000, at least 10 characters
+Опубликовать	Жариялау	Publish
+Неверные часы работы	Жұмыс уақыты қате	Incorrect opening hours
+Место закрыто навсегда	Орын біржола жабылған	Permanently closed
+Неверный адрес или точка на карте	Мекенжай немесе картадағы нүкте қате	Incorrect address or map point
+Неверная цена	Баға қате	Incorrect price
+Фото не соответствует месту	Фото орынға сәйкес емес	Photo does not match the place
+Неверное описание	Сипаттама қате	Incorrect description
+отзыв	пікір	review
+отзыва	пікір	reviews
+отзывов	пікір	reviews
+Настроение:	Көңіл-күй:	Mood:
+Все места	Барлық орындар	All places
+· от «	· «	· from “
+Настроение	Көңіл-күй	Mood
+Любое	Кез келген	Any
+Открыто сейчас	Қазір ашық	Open now
+На улице	Ашық ауада	Outdoors
+Бесплатно	Тегін	Free
+Пешком от точки	Нүктеден жаяу	Walking distance
+Пешая доступность	Жаяу жетімділік	Walking distance
+Любое расстояние	Кез келген қашықтық	Any distance
+10 мин	10 мин	10 min
+15 мин	15 мин	15 min
+20 мин	20 мин	20 min
+Строим зону доступности…	Жетімділік аймағы құрылуда…	Building the walking area…
+Зона доступности сейчас недоступна	Жетімділік аймағы қазір қолжетімсіз	The walking area is unavailable right now
+Сортировка	Сұрыптау	Sort
+Подборка обновлена	Іріктеу жаңартылды	Recommendations updated
+Подобрать	Іріктеу	Recommend
+Сейчас	Қазір	Now
+Рекомендации	Ұсыныстар	Recommendations
+По заданным условиям ничего не найдено. Измените фильтры.	Берілген шарттар бойынша ештеңе табылмады. Сүзгілерді өзгертіңіз.	Nothing matches these conditions. Change the filters.
+Ещё места	Тағы орындар	More places
+Показать ещё (	Тағы көрсету (	Show more (
+Ничего не найдено	Ештеңе табылмады	Nothing found
+Отключите часть фильтров, чтобы увидеть больше мест.	Көбірек орын көру үшін кейбір сүзгілерді өшіріңіз.	Turn off some filters to see more places.
+Сбросить фильтры	Сүзгілерді тазарту	Reset filters
+Карта	Карта	Map
+Точка на карте	Картадағы нүкте	Point on the map
+Точка отсчёта выбрана	Бастапқы нүкте таңдалды	Starting point selected
+Выберите точку на карте	Картадан нүктені таңдаңыз	Select a point on the map
+Указать точку	Нүктені көрсету	Set a point
+Подходящие	Сәйкестері	Best match
+Ближе	Жақынырақ	Nearest
+Дешевле	Арзанырақ	Cheapest
+Рейтинг	Рейтинг	Rating
+Пеший маршрут	Жаяу бағыт	Walking route
+Из-за погоды маршрут составлен из мест в помещении.	Ауа райына байланысты бағыт жабық орындардан құрылды.	Because of the weather, the route consists of indoor places.
+Прогулка, кафе и культурная или видовая точка.	Серуен, кафе және мәдени немесе көрініс нүктесі.	A walk, a café and a cultural or scenic stop.
+Пешком от точки «	«	On foot from “
+Маршрут не составлен	Бағыт құрылмады	Route not built
+Рядом недостаточно открытых мест. Выберите другую точку отсчёта.	Жақын жерде ашық орындар жеткіліксіз. Басқа бастапқы нүктені таңдаңыз.	Not enough open places nearby. Choose another starting point.
+Сменить точку	Нүктені ауыстыру	Change point
+ч	сағ	h
+всего	барлығы	total
+пешком, по прямой	жаяу, түзу бойынша	on foot, straight-line
+остановки	аялдама	stops
+Старт	Бастау	Start
+мин пешком	мин жаяу	min on foot
+мин	мин	min
+Открыть в 2GIS	2GIS-те ашу	Open in 2GIS
+Другой вариант	Басқа нұсқа	Another option
+Сменить старт	Бастауды ауыстыру	Change start
+Время пешком оценено по прямой (≈15 мин/км). Учитываются часы работы на момент прибытия.	Жаяу жүру уақыты түзу бойынша есептелген (≈15 мин/км). Келген сәттегі жұмыс уақыты ескеріледі.	Walking time is estimated in a straight line (≈15 min/km). Opening hours at the time of arrival are taken into account.
+Алматы	Алматы	Almaty
+Куда сходить в Алматы	Алматыда қайда бару керек	Where to go in Almaty
+Сколько времени	Қанша уақыт	How much time
+Время	Уақыт	Time
+Бюджет	Бюджет	Budget
+Подбираем…	Іріктелуде…	Finding places…
+Подобрать места	Орын іріктеу	Find places
+Отсчёт от точки:	Бастапқы нүкте:	Starting point:
+Маршрут из трёх мест пешком с расписанием и картой.	Кесте мен картасы бар үш орыннан тұратын жаяу бағыт.	A walking route of three places with a schedule and a map.
+Собрать маршрут	Бағыт құру	Build a route
+Эта неделя	Осы апта	This week
+нед. серия	апт. серия	wk streak
+уровень	деңгей	level
+Профиль и задания	Профиль және тапсырмалар	Profile and tasks
+Аккаунт	Аккаунт	Account
+Сохранённые места, история визитов и статистика доступны после регистрации.	Сақталған орындар, келу тарихы және статистика тіркелгеннен кейін қолжетімді.	Saved places, visit history and statistics are available after sign-up.
+Недавно просмотренные	Жуырда қаралғандар	Recently viewed
+Открыто рядом	Жақын маңда ашық	Open nearby
+Спокойные места: парки, музеи, библиотеки	Тыныш орындар: саябақтар, мұражайлар, кітапханалар	Calm places: parks, museums, libraries
+Галереи, театры, выставки	Галереялар, театрлар, көрмелер	Galleries, theatres, exhibitions
+Места для встреч: кафе, кино, рынки	Кездесу орындары: кафе, кино, базарлар	Places to meet: cafés, cinemas, markets
+Активный отдых: горы, видовые точки	Белсенді демалыс: таулар, көрініс нүктелері	Active leisure: mountains, viewpoints
+30 мин	30 мин	30 min
+1 час	1 сағат	1 hour
+2 часа	2 сағат	2 hours
+Весь день	Күні бойы	All day
+до 3 000 ₸	3 000 ₸ дейін	up to 3,000 ₸
+до 7 000 ₸	7 000 ₸ дейін	up to 7,000 ₸
+Любой	Кез келген	Any
+Нужен аккаунт	Аккаунт қажет	Account required
+Войдите, чтобы сохранять места и открывать их с любого устройства.	Орындарды сақтап, кез келген құрылғыдан ашу үшін кіріңіз.	Sign in to save places and open them on any device.
+Список пуст	Тізім бос	The list is empty
+Откройте страницу места и нажмите «Сохранить».	Орын бетін ашып, «Сақтау» түймесін басыңыз.	Open a place page and click “Save”.
+Найти место	Орын табу	Find a place
+Редакция	Редакция	Editors
+Оценка сохранена, +5 XP	Баға сақталды, +5 XP	Rating saved, +5 XP
+Визит засчитан	Келу есептелді	Visit recorded
+Новый уровень:	Жаңа деңгей:	New level:
+Серия	Серия	Streak
+нед.	апт.	wk
+, продлена	, ұзартылды	, extended
+· всего	· барлығы	· total
+Задание выполнено:	Тапсырма орындалды:	Task completed:
+Достижение:	Жетістік:	Achievement:
+Оцените атмосферу места	Орынның атмосферасын бағалаңыз	Rate the atmosphere of the place
+Отправить оценку	Бағаны жіберу	Send rating
+Готово	Дайын	Done
+Место не найдено	Орын табылмады	Place not found
+Возможно, ссылка устарела.	Сілтеме ескірген болуы мүмкін.	The link may be outdated.
+К списку мест	Орындар тізіміне	Back to places
+Войдите, чтобы отмечать визиты	Келуді белгілеу үшін кіріңіз	Sign in to check in
+Разрешите доступ к геолокации в настройках браузера	Браузер баптауларында геолокацияға рұқсат беріңіз	Allow location access in your browser settings
+Не удалось определить местоположение	Орналасқан жерді анықтау мүмкін болмады	Could not determine your location
+Ссылка скопирована	Сілтеме көшірілді	Link copied
+Назад	Артқа	Back
+Фото:	Фото:	Photo:
+В помещении	Жабық үй-жайда	Indoors
+Пешком	Жаяу	On foot
+по маршруту	бағыт бойынша	along the route
+нет	жоқ	n/a
+по прямой	түзу бойынша	straight-line
+обычно	әдетте	usually
+оценка по категории	санат бойынша бағалау	estimated by category
+на человека	бір адамға	per person
+Часы	Уақыты	Hours
+выходной	демалыс күні	day off
+сегодня	бүгін	today
+нет данных	деректер жоқ	no data
+ежедневно	күн сайын	daily
+не указаны	көрсетілмеген	not specified
+О месте	Орын туралы	About
+Примечание:	Ескерту:	Note:
+Время пешком посчитано по пешеходному графу OpenStreetMap.	Жаяу жүру уақыты OpenStreetMap жаяу жол желісі бойынша есептелді.	Walking time is calculated on the OpenStreetMap pedestrian network.
+Маршрут сейчас недоступен, показана оценка по прямой.	Бағыт қазір қолжетімсіз, түзу бойынша бағалау көрсетілді.	The route is unavailable right now; a straight-line estimate is shown.
+Расстояние и время приблизительные.	Қашықтық пен уақыт шамамен берілген.	Distance and time are approximate.
+Точный маршрут с транспортом построит 2GIS.	Көлікпен нақты бағытты 2GIS құрады.	2GIS will build an exact route with public transport.
+Рейтинг, часы и контакты:	Рейтинг, уақыт және байланыстар:	Rating, hours and contacts:
+2ГИС	2ГИС	2GIS
+Данные:	Деректер:	Data:
+(ODbL). Место добавлено автоматически и не проверено редакцией.	(ODbL). Орын автоматты түрде қосылған және редакция тексермеген.	(ODbL). The place was added automatically and has not been verified by the editors.
+Похожее рядом	Жақын маңдағы ұқсас орындар	Similar places nearby
+Сохранено	Сақталды	Saved
+Определяем положение…	Орын анықталуда…	Determining location…
+Отметить визит	Келуді белгілеу	Check in
+Найти в 2GIS	2GIS-тен табу	Find in 2GIS
+Отзывы в 2GIS	2GIS-тегі пікірлер	Reviews on 2GIS
+Поделиться	Бөлісу	Share
+Визит засчитывается в радиусе 150 м от места при точности GPS до 100 м.	Келу орыннан 150 м радиуста, GPS дәлдігі 100 м-ге дейін болса есептеледі.	A visit counts within 150 m of the place with GPS accuracy up to 100 m.
+Визит	Келу	Visit
+Первое посещение	Алғашқы келу	First visit
+Новое настроение	Жаңа көңіл-күй	New mood
+Задание	Тапсырма	Task
+Уровень {n}, {p}% до следующего	{n}-деңгей, келесіге дейін {p}%	Level {n}, {p}% to the next
+Требуется вход	Кіру қажет	Sign-in required
+Статистика визитов, уровень и задания доступны после входа.	Келу статистикасы, деңгей және тапсырмалар кіргеннен кейін қолжетімді.	Visit statistics, level and tasks are available after signing in.
+До уровня	Деңгейге дейін	To level
+осталось	қалды	remaining
+· рекорд	· рекорд	· best
+Визиты по неделям	Апталар бойынша келулер	Visits by week
+Визиты за последние 8 недель	Соңғы 8 аптадағы келулер	Visits in the last 8 weeks
+Задания недели	Апта тапсырмалары	Weekly tasks
+Задания появятся после первого входа.	Тапсырмалар алғаш кіргеннен кейін пайда болады.	Tasks will appear after your first sign-in.
+Достижения	Жетістіктер	Achievements
+Пока нет. Отметьте первый визит.	Әзірге жоқ. Алғашқы келуді белгілеңіз.	None yet. Check in for the first time.
+Последние визиты	Соңғы келулер	Recent visits
+Пока пусто.	Әзірге бос.	Nothing yet.
+Браузер не поддерживает уведомления. На iPhone они работают после добавления сайта на экран «Домой».	Браузер хабарландыруларды қолдамайды. iPhone-да сайтты «Үй» экранына қосқаннан кейін жұмыс істейді.	This browser does not support notifications. On iPhone they work after adding the site to the Home Screen.
+Уведомления запрещены в настройках браузера	Хабарландыруларға браузер баптауларында тыйым салынған	Notifications are blocked in your browser settings
+Уведомления включены	Хабарландырулар қосылды	Notifications enabled
+Не удалось включить уведомления	Хабарландыруларды қосу мүмкін болмады	Could not enable notifications
+Уведомления выключены	Хабарландырулар өшірілді	Notifications disabled
+Не больше двух уведомлений в неделю: новые задания по понедельникам и напоминание о серии в воскресенье.	Аптасына екіден аспайтын хабарландыру: дүйсенбіде жаңа тапсырмалар және жексенбіде серия туралы еске салу.	No more than two notifications a week: new tasks on Mondays and a streak reminder on Sundays.
+Выключить уведомления	Хабарландыруларды өшіру	Turn off notifications
+Включить уведомления	Хабарландыруларды қосу	Turn on notifications
+Тестовое уведомление отправлено	Сынақ хабарландыруы жіберілді	Test notification sent
+Не доставлено	Жеткізілмеді	Not delivered
+Проверить	Тексеру	Test
+Готовим файл с данными…	Деректер файлы дайындалуда…	Preparing your data file…
+Приложение	Қолданба	Application
+Оформление	Безендіру	Appearance
+Тема	Тақырып	Theme
+Как в системе	Жүйедегідей	System
+Светлая	Ашық	Light
+Тёмная	Қараңғы	Dark
+Язык	Тіл	Language
+Русский	Русский	Русский
+Қазақша	Қазақша	Қазақша
+Уведомления	Хабарландырулар	Notifications
+Клавиши	Пернелер	Keyboard
+или	немесе	or
+поиск по местам и разделам	орындар мен бөлімдер бойынша іздеу	search places and sections
+закрыть окно	терезені жабу	close the window
+Приватность	Құпиялылық	Privacy
+Координаты визитов не сохраняются: храним только расстояние до места и точность. Точка отсчёта хранится в вашем браузере. Для пешеходного маршрута сервер отправляет в OSRM (FOSSGIS) точку старта, округлённую примерно до 10 м.	Келу координаттары сақталмайды: тек орынға дейінгі қашықтық пен дәлдік сақталады. Бастапқы нүкте сіздің браузеріңізде сақталады. Жаяу бағыт үшін сервер OSRM (FOSSGIS) жүйесіне шамамен 10 м-ге дейін дөңгелектенген бастау нүктесін жібереді.	Visit coordinates are not stored: only the distance to the place and the accuracy. Your starting point is stored in your browser. For walking routes, the server sends the starting point, rounded to about 10 m, to OSRM (FOSSGIS).
+Скачать мои данные	Деректерімді жүктеу	Download my data
+Выйти	Шығу	Sign out
+Удалить аккаунт	Аккаунтты жою	Delete account
+Аккаунт и все данные будут удалены без возможности восстановления.	Аккаунт пен барлық деректер қалпына келтіру мүмкіндігінсіз жойылады.	Your account and all data will be permanently deleted.
+Удалить навсегда	Біржола жою	Delete permanently
+Источники	Дереккөздер	Sources
+MoodMap 0.3 · Алматы. Карты и часть мест: © OpenStreetMap contributors (ODbL). Маршруты: OSRM / FOSSGIS. Фото: Wikimedia Commons (автор и лицензия на странице места). Погода: Open-Meteo.	MoodMap 0.3 · Алматы. Карталар мен орындардың бір бөлігі: © OpenStreetMap contributors (ODbL). Бағыттар: OSRM / FOSSGIS. Фото: Wikimedia Commons (авторы мен лицензиясы орын бетінде). Ауа райы: Open-Meteo.	MoodMap 0.3 · Almaty. Maps and some places: © OpenStreetMap contributors (ODbL). Routes: OSRM / FOSSGIS. Photos: Wikimedia Commons (author and license on each place page). Weather: Open-Meteo.
+Случайный выбор	Кездейсоқ таңдау	Random pick
+вариантов в радиусе 6 км	6 км радиустағы нұсқа	options within 6 km
+Система выберет случайное открытое место поблизости	Жүйе жақын маңдағы кездейсоқ ашық орынды таңдайды	The system will pick a random open place nearby
+с учётом настроения	көңіл-күйді ескеріп	matching your mood
+Подбор…	Іріктелуде…	Picking…
+Выбрать случайно	Кездейсоқ таңдау	Pick at random
+Мороз: рекомендуем места в помещении.	Аяз: жабық орындарды ұсынамыз.	Frost: we recommend indoor places.
+Осадки: рекомендуем места в помещении.	Жауын-шашын: жабық орындарды ұсынамыз.	Precipitation: we recommend indoor places.
+Места в помещении	Жабық орындар	Indoor places
+До заката {n} мин. Ближайшая видовая точка: «{name}».	Күн батқанға дейін {n} мин. Ең жақын көрініс нүктесі: «{name}».	{n} min until sunset. Nearest viewpoint: “{name}”.
+Открыть	Ашу	Open
+После заката: кино, театр или кафе.	Күн батқаннан кейін: кино, театр немесе кафе.	After sunset: cinema, theatre or a café.
+Осадки	Жауын-шашын	Precipitation
+Без осадков	Жауын-шашынсыз	No precipitation
+закат в {time}	күн батуы {time}	sunset at {time}
+Сервер недоступен. Проверьте подключение и обновите страницу.	Сервер қолжетімсіз. Байланысты тексеріп, бетті жаңартыңыз.	The server is unavailable. Check your connection and reload the page.
+Вы вошли как {name}	Сіз {name} ретінде кірдіңіз	Signed in as {name}
+Вы вышли из аккаунта	Сіз аккаунттан шықтыңыз	You have signed out
+Войдите, чтобы сохранять места	Орындарды сақтау үшін кіріңіз	Sign in to save places
+Удалено из сохранённого	Сақталғандардан жойылды	Removed from saved
+Добавлено в сохранённое	Сақталғандарға қосылды	Added to saved
+Основная навигация	Негізгі навигация	Main navigation
+Уровень {n} · {xp} XP	{n}-деңгей · {xp} XP	Level {n} · {xp} XP
+Сохранённые места и прогресс	Сақталған орындар мен прогресс	Saved places and progress
+Поиск по местам	Орындар бойынша іздеу	Search places
+Поиск мест и разделов	Орындар мен бөлімдерді іздеу	Search places and sections
+Изменить местоположение	Орналасқан жерді өзгерту	Change location
+м	м	m
+Светлая тема	Ашық тақырып	Light theme
+Тёмная тема	Қараңғы тақырып	Dark theme
+Точка отсчёта:	Бастапқы нүкте:	Starting point:
+Вы находитесь за пределами Алматы. Выберите точку в городе.	Сіз Алматыдан тыс жердесіз. Қаладан нүкте таңдаңыз.	You are outside Almaty. Choose a point in the city.
+Доступ к геолокации запрещён. Разрешите его в настройках браузера или выберите точку вручную.	Геолокацияға рұқсат жоқ. Оны браузер баптауларында рұқсат етіңіз немесе нүктені қолмен таңдаңыз.	Location access is blocked. Allow it in your browser settings or choose a point manually.
+Не удалось определить местоположение. Выберите точку вручную.	Орналасқан жерді анықтау мүмкін болмады. Нүктені қолмен таңдаңыз.	Could not determine your location. Choose a point manually.
+Адрес не найден	Мекенжай табылмады	Address not found
+Поиск адреса временно недоступен. Укажите точку на карте.	Мекенжай іздеу уақытша қолжетімсіз. Картадан нүктені көрсетіңіз.	Address search is temporarily unavailable. Set a point on the map.
+Точка отсчёта	Бастапқы нүкте	Starting point
+Закрыть	Жабу	Close
+Точность ±{n} м	Дәлдік ±{n} м	Accuracy ±{n} m
+Уточняем… ±{n} м	Нақтылануда… ±{n} м	Refining… ±{n} m
+Определяем…	Анықталуда…	Locating…
+Определить по GPS	GPS бойынша анықтау	Locate by GPS
+Адрес	Мекенжай	Address
+Адрес, например «Абая 52»	Мекенжай, мысалы «Абай 52»	Address, e.g. “Abay 52”
+Найти	Табу	Find
+Указать на карте	Картадан көрсету	Set on the map
+Центр города	Қала орталығы	City center
+Район	Аудан	District
+Координаты хранятся только в вашем браузере. Сервер получает их при подборе и не сохраняет.	Координаттар тек сіздің браузеріңізде сақталады. Сервер оларды іріктеу кезінде алады және сақтамайды.	Coordinates are stored only in your browser. The server receives them when finding places and does not store them.
+Раздел	Бөлім	Section
+Обзор мест	Орындарға шолу	Explore places
+Переключить тему	Тақырыпты ауыстыру	Toggle theme
+Действие	Әрекет	Action
+Поиск	Іздеу	Search
+Найти место или раздел	Орын немесе бөлім табу	Find a place or section
+Доброе утро	Қайырлы таң	Good morning
+Добрый день	Қайырлы күн	Good afternoon
+Добрый вечер	Қайырлы кеш	Good evening
+Доброй ночи	Қайырлы түн	Good night
+в {time}	{time}-да	at {time}
+завтра в {time}	ертең {time}-да	tomorrow at {time}
+{day} в {time}	{day} {time}-да	{day} at {time}
+Часы не указаны	Жұмыс уақыты көрсетілмеген	Hours not specified
+Закрыто · откроется {when}	Жабық · {when} ашылады	Closed · opens {when}
+Круглосуточно	Тәулік бойы	Open 24 hours
+Открыто до полуночи	Түн ортасына дейін ашық	Open until midnight
+скоро закроется	жақында жабылады	closing soon
+Рейтинг {r}	Рейтинг {r}	Rating {r}
+Рейтинг {r} · {n} оценок	Рейтинг {r} · {n} баға	Rating {r} · {n} ratings
+{k} тыс.	{k} мың	{k}k
+км	км	km
+лучше на транспорте	көлікпен барған жөн	better by transport
+≈ {n} мин пешком	≈ {n} мин жаяу	≈ {n} min on foot
+Городской парк.	Қалалық саябақ.	City park.
+Музей: экспозиции и выставки.	Мұражай: экспозициялар мен көрмелер.	Museum: collections and exhibitions.
+Галерея: выставки современного искусства.	Галерея: заманауи өнер көрмелері.	Gallery: contemporary art exhibitions.
+Обзорная точка с видом на город или горы.	Қалаға немесе тауларға көрінісі бар нүкте.	Viewpoint overlooking the city or the mountains.
+Театр: спектакли и концерты.	Театр: қойылымдар мен концерттер.	Theatre: performances and concerts.
+Кинотеатр.	Кинотеатр.	Cinema.
+Библиотека: читальные залы.	Кітапхана: оқу залдары.	Library: reading rooms.
+Книжный магазин.	Кітап дүкені.	Bookshop.
+Кофейня.	Кофехана.	Coffee shop.
+Рынок.	Базар.	Market.
+Пн	Дс	Mon
+Вт	Сс	Tue
+Ср	Ср	Wed
+Чт	Бс	Thu
+Пт	Жм	Fri
+Сб	Сн	Sat
+Вс	Жс	Sun
+Тихо	Тыныш	Quiet
+Умеренно	Орташа	Moderate
+Шумно	Шулы	Noisy
+Для тишины	Тыныштық үшін	For quiet time
+Парки, музеи и сады с низким уровнем шума.	Шуы аз саябақтар, мұражайлар мен бақтар.	Parks, museums and gardens with low noise levels.
+Парки, скверы, библиотеки и другие места со свободным входом.	Кіруі тегін саябақтар, гүлбақтар, кітапханалар және басқа орындар.	Parks, squares, libraries and other free-entry places.
+На вечер	Кешке	For the evening
+Места, которые работают вечером: кино, театры, кафе, видовые площадки.	Кешке жұмыс істейтін орындар: кино, театрлар, кафе, көрініс алаңдары.	Places open in the evening: cinemas, theatres, cafés, viewpoints.
+Выше города	Қаладан биік	Above the city
+Обзорные площадки и горные локации.	Көрініс алаңдары мен таулы орындар.	Viewpoints and mountain locations.
+Культура	Мәдениет	Culture
+Музеи, театр и кино.	Мұражайлар, театр және кино.	Museums, theatre and cinema.
+На полдня	Жарты күнге	For half a day
+Места, на которые стоит выделить от трёх часов.	Үш сағаттан бастап уақыт бөлуге тұрарлық орындар.	Places worth setting aside three hours or more for.
+Вдохновение	Шабыт	Inspired
+Вместе	Бірге	Together
+Приключение	Шытырман	Adventure
+Не знаю	Білмеймін	Not sure
+Маршрут	Бағыт	Route
+перерыв {t}	үзіліс {t}	break {t}
+Моё местоположение	Менің орналасқан жерім	My location

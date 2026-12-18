@@ -3,4 +3,6 @@ spring:
     url: jdbc:h2:mem:test;MODE=PostgreSQL;DB_CLOSE_DELAY=-1
   jpa:
     hibernate:
-      ddl-auto: create-drop
+      ddl-auto: validate
+
+ADMIN_EMAILS: admin@b.kz

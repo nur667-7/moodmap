@@ -1,10 +1,12 @@
 import { useMemo } from "react";
 import { Icon } from "../icons";
+import { locLabel } from "../geo";
 import { useStore } from "../store";
 import { Btn, Segmented, Skeleton } from "../ui";
 import { distanceM, greeting, minutesOpen } from "../util";
 import { PlaceRow } from "./cards";
 import { NowBanner, Roulette } from "./Widgets";
+import { plural, t } from "../i18n";
 
 const HINT: Record<string, string> = {
   QUIET: "Спокойные места: парки, музеи, библиотеки", INSPIRED: "Галереи, театры, выставки",
@@ -24,66 +26,66 @@ export default function Home() {
   return (
     <div className="page">
       <header className="page-head">
-        <p className="eyebrow">Алматы</p>
-        <h1>{greeting()}.<br /><span className="soft">Куда сходить в Алматы</span></h1>
+        <p className="eyebrow">{t("Алматы")}</p>
+        <h1>{greeting()}.<br /><span className="soft">{t("Куда сходить в Алматы")}</span></h1>
         <NowBanner />
       </header>
 
       <div className="home-grid">
         <section className="panel">
-          <h2>Настроение</h2>
-          <div className="mood-grid" role="radiogroup" aria-label="Настроение">
+          <h2>{t("Настроение")}</h2>
+          <div className="mood-grid" role="radiogroup" aria-label={t("Настроение")}>
             {Object.entries(moods).map(([code, name]) => (
               <button key={code} role="radio" aria-checked={filters.mood === code} className={"mood" + (filters.mood === code ? " on" : "")}
                 onClick={() => setFilters({ mood: filters.mood === code ? null : code })}>
-                <b>{name}</b><small>{HINT[code]}</small>
+                <b>{name}</b><small>{t(HINT[code])}</small>
                 <i className="tick"><Icon name="check" size={14} /></i>
               </button>
             ))}
           </div>
           <div className="controls">
-            <div><label className="lbl">Сколько времени</label><Segmented label="Время" value={filters.time} options={TIMES} onChange={(v) => setFilters({ time: v })} /></div>
-            <div><label className="lbl">Бюджет</label><Segmented label="Бюджет" value={filters.budget} options={BUDGETS} onChange={(v) => setFilters({ budget: v })} /></div>
+            <div><label className="lbl">{t("Сколько времени")}</label><Segmented label={t("Время")} value={filters.time} options={TIMES.map((o) => ({ ...o, t: t(o.t) }))} onChange={(v) => setFilters({ time: v })} /></div>
+            <div><label className="lbl">{t("Бюджет")}</label><Segmented label={t("Бюджет")} value={filters.budget} options={BUDGETS.map((o) => ({ ...o, t: t(o.t) }))} onChange={(v) => setFilters({ budget: v })} /></div>
           </div>
           <div className="cta-row">
-            <Btn onClick={run} disabled={searching} icon="compass">{searching ? "Подбираем…" : "Подобрать места"}</Btn>
-            <span className="muted small">Отсчёт от точки: {loc.label}</span>
+            <Btn onClick={run} disabled={searching} icon="compass">{searching ? t("Подбираем…") : t("Подобрать места")}</Btn>
+            <span className="muted small">{t("Отсчёт от точки:")} {locLabel(loc)}</span>
           </div>
         </section>
 
         <aside className="stack-col">
           <Roulette />
-          <section className="panel plan-promo"><h2>Вечер за 2 часа</h2>
-            <p className="muted">Маршрут из трёх мест пешком с расписанием и картой.</p>
-            <Btn kind="ghost" icon="route" onClick={() => go("/plan")}>Собрать маршрут</Btn></section>
+          <section className="panel plan-promo"><h2>{t("Вечер за 2 часа")}</h2>
+            <p className="muted">{t("Маршрут из трёх мест пешком с расписанием и картой.")}</p>
+            <Btn kind="ghost" icon="route" onClick={() => go("/plan")}>{t("Собрать маршрут")}</Btn></section>
           {user ? (
             <section className="panel">
-              <h2>Эта неделя</h2>
+              <h2>{t("Эта неделя")}</h2>
               <div className="kpis">
-                <div><b>{progress?.streak.current ?? 0}</b><small>нед. серия</small></div>
-                <div><b>{progress?.level ?? 1}</b><small>уровень</small></div>
+                <div><b>{progress?.streak.current ?? 0}</b><small>{t("нед. серия")}</small></div>
+                <div><b>{progress?.level ?? 1}</b><small>{t("уровень")}</small></div>
                 <div><b>{progress?.xp ?? 0}</b><small>XP</small></div>
               </div>
               {active.map((q) => (
                 <div key={q.code} className="quest-line"><span>{q.title}</span><small>{q.progress}/{q.target}</small></div>))}
-              <Btn kind="quiet" onClick={() => go("/me")}>Профиль и задания</Btn>
+              <Btn kind="quiet" onClick={() => go("/me")}>{t("Профиль и задания")}</Btn>
             </section>
           ) : (
             <section className="panel soft-panel">
-              <h2>Аккаунт</h2>
-              <p className="muted">Сохранённые места, история визитов и статистика доступны после регистрации.</p>
-              <Btn kind="ghost" onClick={() => go("/register")}>Создать аккаунт</Btn>
+              <h2>{t("Аккаунт")}</h2>
+              <p className="muted">{t("Сохранённые места, история визитов и статистика доступны после регистрации.")}</p>
+              <Btn kind="ghost" onClick={() => go("/register")}>{t("Создать аккаунт")}</Btn>
             </section>
           )}
           {recents.length > 0 && (
-            <section className="panel"><h2>Недавно просмотренные</h2>
+            <section className="panel"><h2>{t("Недавно просмотренные")}</h2>
               {recents.map((p) => p && <PlaceRow key={p.slug} p={p} />)}</section>
           )}
         </aside>
       </div>
 
       <section className="section">
-        <div className="section-head"><h2>Открыто рядом</h2><Btn kind="quiet" onClick={() => go("/explore")}>Все места</Btn></div>
+        <div className="section-head"><h2>{t("Открыто рядом")}</h2><Btn kind="quiet" onClick={() => go("/explore")}>{t("Все места")}</Btn></div>
         <div className="list-2">
           {loading ? [0, 1, 2, 3].map((k) => <Skeleton key={k} h={96} />) : nearby.map((p) => <PlaceRow key={p.slug} p={p} />)}
         </div>

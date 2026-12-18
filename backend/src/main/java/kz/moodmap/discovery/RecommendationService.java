@@ -9,6 +9,7 @@ import java.util.List;
 import java.util.Set;
 import kz.moodmap.catalog.Place;
 import kz.moodmap.catalog.PlaceCatalog;
+import kz.moodmap.shared.I18n;
 import org.springframework.stereotype.Service;
 
 @Service
@@ -52,12 +53,12 @@ public class RecommendationService {
 
         List<Item> picked = List.of();
         for (int level = 0; level <= 3; level++) {
-            if (level == 1 && radius > 0) { radius *= 2; relaxed.add("Рядом мало вариантов, расширили радиус"); }
+            if (level == 1 && radius > 0) { radius *= 2; relaxed.add(I18n.t("relaxed.radius")); }
             if (level == 2 && budget != null) {
                 int next = nextBudget(budget);
-                if (next != budget) { budget = next < 0 ? null : next; relaxed.add("Подняли бюджет на ступень"); }
+                if (next != budget) { budget = next < 0 ? null : next; relaxed.add(I18n.t("relaxed.budget")); }
             }
-            if (level == 3 && mood != null) { mood = null; relaxed.add("Мест с этим настроением мало, показаны другие"); }
+            if (level == 3 && mood != null) { mood = null; relaxed.add(I18n.t("relaxed.mood")); }
             picked = pick(req, mood, radius, budget, now, weather, visited);
             if (picked.size() >= 3) break;
         }
@@ -107,16 +108,16 @@ public class RecommendationService {
         int dist = (int) Math.round(s.distanceM());
         List<String> reasons = new ArrayList<>();
         if (mood != null && p.moods().getOrDefault(mood, 0.0) >= 1) reasons.add(Moods.label(mood));
-        reasons.add(dist < 1000 ? dist + " м по прямой" : String.format("%.1f км по прямой", dist / 1000.0));
+        reasons.add(dist < 1000 ? I18n.t("reason.m", dist) : I18n.t("reason.km", I18n.num(dist / 1000.0)));
         Integer left = p.minutesOpenAt(now);
-        if (left == null) reasons.add("часы не уточнены");
-        else if (left >= 24 * 60) reasons.add("круглосуточно");
-        else reasons.add("открыто до " + now.plusMinutes(left).toLocalTime().toString().substring(0, 5));
+        if (left == null) reasons.add(I18n.t("reason.hoursUnknown"));
+        else if (left >= 24 * 60) reasons.add(I18n.t("reason.open24"));
+        else reasons.add(I18n.t("reason.openUntil", now.plusMinutes(left).toLocalTime().toString().substring(0, 5)));
         if (p.dgis() != null && p.dgis().rating() != null && p.dgis().rating() >= 4.5
                 && p.dgis().reviewCount() != null && p.dgis().reviewCount() >= 50)
-            reasons.add(String.format("рейтинг %.1f в 2GIS", p.dgis().rating()).replace('.', ','));
-        reasons.add(p.avgCheckKzt() == 0 ? "бесплатно" : "~" + p.avgCheckKzt() + " ₸");
-        if (!visited.contains(p.slug())) reasons.add("новое для вас");
+            reasons.add(I18n.t("reason.rating", I18n.num(p.dgis().rating())));
+        reasons.add(p.avgCheckKzt() == 0 ? I18n.t("reason.free") : "~" + p.avgCheckKzt() + " ₸");
+        if (!visited.contains(p.slug())) reasons.add(I18n.t("reason.new"));
         // 2–4 причины, как в продукте: ограничим до 4 самых информативных
         List<String> shown = reasons.size() > 4 ? reasons.subList(0, 4) : reasons;
         int walk = (int) Math.round(dist / 1000.0 * 15);

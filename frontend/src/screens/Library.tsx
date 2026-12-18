@@ -3,15 +3,16 @@ import { useStore } from "../store";
 import { Btn, Empty } from "../ui";
 import { COLLECTIONS } from "../util";
 import { PlaceRow, PlaceTile } from "./cards";
+import { plural, t } from "../i18n";
 
 export function Saved() {
   const { saved, places, user, go } = useStore();
   const list = saved.map((s) => places.find((p) => p.slug === s)).filter((p) => !!p);
   return (
     <div className="page">
-      <header className="page-head"><p className="eyebrow">Библиотека</p><h1>Сохранённое</h1></header>
-      {!user ? <Empty icon="lock" title="Нужен аккаунт" text="Войдите, чтобы сохранять места и открывать их с любого устройства." action={<Btn onClick={() => go("/login")}>Войти</Btn>} />
-        : list.length === 0 ? <Empty icon="bookmark" title="Список пуст" text="Откройте страницу места и нажмите «Сохранить»." action={<Btn onClick={() => go("/explore")}>Найти место</Btn>} />
+      <header className="page-head"><p className="eyebrow">{t("Библиотека")}</p><h1>{t("Сохранённое")}</h1></header>
+      {!user ? <Empty icon="lock" title={t("Нужен аккаунт")} text={t("Войдите, чтобы сохранять места и открывать их с любого устройства.")} action={<Btn onClick={() => go("/login")}>{t("Войти")}</Btn>} />
+        : list.length === 0 ? <Empty icon="bookmark" title={t("Список пуст")} text={t("Откройте страницу места и нажмите «Сохранить».")} action={<Btn onClick={() => go("/explore")}>{t("Найти место")}</Btn>} />
         : <div className="list-2">{list.map((p) => p && <PlaceRow key={p.slug} p={p} />)}</div>}
     </div>
   );
@@ -23,13 +24,13 @@ export function Collections() {
   const cur = COLLECTIONS.find((c) => c.id === open);
   return (
     <div className="page">
-      <header className="page-head"><p className="eyebrow">Редакция</p><h1>Подборки</h1></header>
+      <header className="page-head"><p className="eyebrow">{t("Редакция")}</p><h1>{t("Подборки")}</h1></header>
       <div className="coll-grid">
         {COLLECTIONS.map((c) => {
           const n = places.filter(c.match).length;
           return (
             <button key={c.id} className={"coll" + (open === c.id ? " on" : "")} aria-pressed={open === c.id} onClick={() => setOpen(open === c.id ? null : c.id)}>
-              <b>{c.title}</b><span>{c.text}</span><small>{n} {n === 1 ? "место" : "мест"}</small>
+              <b>{c.title}</b><span>{c.text}</span><small>{n} {n === 1 ? t("место") : t("мест")}</small>
             </button>);
         })}
       </div>

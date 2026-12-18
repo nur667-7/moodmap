@@ -14,6 +14,25 @@ services:
         value: prod
       - key: JAVA_OPTS
         value: "-XX:MaxRAMPercentage=70 -XX:+UseSerialGC -Xss512k"
+      # задаются в панели Render (sync: false — не хранятся в репозитории)
+      - key: ADMIN_EMAILS
+        sync: false
+      - key: APP_URL
+        sync: false
+      - key: VAPID_PUBLIC_KEY
+        sync: false
+      - key: VAPID_PRIVATE_KEY
+        sync: false
+      - key: SPRING_MAIL_HOST
+        sync: false
+      - key: SPRING_MAIL_PORT
+        sync: false
+      - key: SPRING_MAIL_USERNAME
+        sync: false
+      - key: SPRING_MAIL_PASSWORD
+        sync: false
+      - key: MAIL_FROM
+        sync: false
       - key: DB_HOST
         fromDatabase: { name: moodmap-db, property: host }
       - key: DB_PORT

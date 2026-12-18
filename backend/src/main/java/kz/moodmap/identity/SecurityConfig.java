@@ -48,7 +48,8 @@ public class SecurityConfig {
 
     @Bean
     SecurityFilterChain chain(HttpSecurity http, SecurityContextRepository repo) throws Exception {
-        http.csrf(c -> c.spa())
+        // /api/events: navigator.sendBeacon не умеет слать заголовки; эндпоинт только увеличивает счётчик
+        http.csrf(c -> c.spa().ignoringRequestMatchers("/api/events"))
             .securityContext(c -> c.securityContextRepository(repo))
             .authorizeHttpRequests(a -> a
                 .requestMatchers("/api/me/**", "/api/me", "/api/visits/**").authenticated()
@@ -58,7 +59,9 @@ public class SecurityConfig {
                 .contentSecurityPolicy(c -> c.policyDirectives(CSP))
                 .referrerPolicy(r -> r.policy(ReferrerPolicyHeaderWriter.ReferrerPolicy.STRICT_ORIGIN_WHEN_CROSS_ORIGIN))
                 .addHeaderWriter(new StaticHeadersWriter("Permissions-Policy", "geolocation=(self), camera=(), microphone=(), payment=()"))
-                .frameOptions(f -> f.deny()))
+                .frameOptions(f -> f.deny())
+                // no-store только для личных ответов API (см. PrivateNoStore); HTML и каталог кэшируются браузером
+                .cacheControl(c -> c.disable()))
             .formLogin(f -> f.disable()).httpBasic(b -> b.disable()).logout(l -> l.disable());
         return http.build();
     }

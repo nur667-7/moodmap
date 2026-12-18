@@ -1,4 +1,4 @@
-# Профиль прода: за HTTPS-прокси (Cloudflare/Render). Включается SPRING_PROFILES_ACTIVE=prod.
+# Профиль прода: за HTTPS-прокси (Cloudflare Pages → Render). Включается SPRING_PROFILES_ACTIVE=prod.
 server:
   forward-headers-strategy: framework
   servlet:
@@ -6,9 +6,17 @@ server:
       cookie:
         secure: true
 spring:
+  datasource:
+    # Render отдаёт части адреса базы отдельно; DB_URL, если задан, имеет приоритет
+    url: ${DB_URL:jdbc:postgresql://${DB_HOST}:${DB_PORT:5432}/${DB_NAME}}
+    username: ${DB_USER}
+    password: ${DB_PASSWORD}
+    hikari:
+      maximum-pool-size: 5
   jpa:
     hibernate:
       ddl-auto: update
+    open-in-view: false
 logging:
   level:
     root: INFO

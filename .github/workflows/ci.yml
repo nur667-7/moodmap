@@ -22,3 +22,14 @@ jobs:
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: 21, cache: maven }
       - run: mvn -B verify
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t moodmap .
+      - name: smoke test
+        run: |
+          docker run -d --name mm -p 8080:8080 -e SPRING_PROFILES_ACTIVE=default moodmap
+          for i in $(seq 1 30); do curl -fs localhost:8080/actuator/health && break; sleep 2; done
+          curl -fs localhost:8080/api/moods
+          curl -fs localhost:8080/place/kok-tobe | grep -q '<div id="root">'

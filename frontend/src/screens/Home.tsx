@@ -7,8 +7,8 @@ import { PlaceRow } from "./cards";
 import { NowBanner, Roulette } from "./Widgets";
 
 const HINT: Record<string, string> = {
-  QUIET: "Книга, прогулка, время наедине", INSPIRED: "Галереи, идеи, новые впечатления",
-  CONNECTED: "Где встретиться и поговорить", ADVENTUROUS: "Незнакомый маршрут, больше воздуха",
+  QUIET: "Спокойные места: парки, музеи, библиотеки", INSPIRED: "Галереи, театры, выставки",
+  CONNECTED: "Места для встреч: кафе, кино, рынки", ADVENTUROUS: "Активный отдых: горы, видовые точки",
 };
 const TIMES = [{ v: 30, t: "30 мин" }, { v: 60, t: "1 час" }, { v: 120, t: "2 часа" }, { v: 0, t: "Весь день" }];
 const BUDGETS: { v: number | null; t: string }[] = [{ v: 0, t: "Бесплатно" }, { v: 3000, t: "до 3 000 ₸" }, { v: 7000, t: "до 7 000 ₸" }, { v: null, t: "Любой" }];
@@ -25,7 +25,7 @@ export default function Home() {
     <div className="page">
       <header className="page-head">
         <p className="eyebrow">Алматы</p>
-        <h1>{greeting()}.<br /><span className="soft">Куда пойдём?</span></h1>
+        <h1>{greeting()}.<br /><span className="soft">Куда сходить в Алматы</span></h1>
         <NowBanner />
       </header>
 
@@ -54,7 +54,7 @@ export default function Home() {
         <aside className="stack-col">
           <Roulette />
           <section className="panel plan-promo"><h2>Вечер за 2 часа</h2>
-            <p className="muted">Три точки пешком: прогулка, кофе и вид или культура. С таймлайном и картой.</p>
+            <p className="muted">Маршрут из трёх мест пешком с расписанием и картой.</p>
             <Btn kind="ghost" icon="route" onClick={() => go("/plan")}>Собрать маршрут</Btn></section>
           {user ? (
             <section className="panel">
@@ -66,24 +66,24 @@ export default function Home() {
               </div>
               {active.map((q) => (
                 <div key={q.code} className="quest-line"><span>{q.title}</span><small>{q.progress}/{q.target}</small></div>))}
-              <Btn kind="quiet" onClick={() => go("/me")}>Профиль и квесты</Btn>
+              <Btn kind="quiet" onClick={() => go("/me")}>Профиль и задания</Btn>
             </section>
           ) : (
             <section className="panel soft-panel">
               <h2>Аккаунт</h2>
-              <p className="muted">Сохраняй места, отмечай визиты, получай XP и недельные квесты.</p>
+              <p className="muted">Сохранённые места, история визитов и статистика доступны после регистрации.</p>
               <Btn kind="ghost" onClick={() => go("/register")}>Создать аккаунт</Btn>
             </section>
           )}
           {recents.length > 0 && (
-            <section className="panel"><h2>Недавно смотрел</h2>
+            <section className="panel"><h2>Недавно просмотренные</h2>
               {recents.map((p) => p && <PlaceRow key={p.slug} p={p} />)}</section>
           )}
         </aside>
       </div>
 
       <section className="section">
-        <div className="section-head"><h2>Открыто рядом прямо сейчас</h2><Btn kind="quiet" onClick={() => go("/explore")}>Все места</Btn></div>
+        <div className="section-head"><h2>Открыто рядом</h2><Btn kind="quiet" onClick={() => go("/explore")}>Все места</Btn></div>
         <div className="list-2">
           {loading ? [0, 1, 2, 3].map((k) => <Skeleton key={k} h={96} />) : nearby.map((p) => <PlaceRow key={p.slug} p={p} />)}
         </div>

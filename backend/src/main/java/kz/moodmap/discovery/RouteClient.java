@@ -13,7 +13,7 @@ import org.springframework.web.client.RestClient;
 
 /**
  * Пешеходный маршрут через публичный OSRM FOSSGIS (routing.openstreetmap.de, профиль foot).
- * ponytail: кэш в памяти без вытеснения, ~1000 маршрутов; при росте нагрузки — Caffeine или свой OSRM.
+ * Ограничение: кэш в памяти без вытеснения, ~1000 маршрутов; при росте нагрузки — Caffeine или свой OSRM.
  */
 @Component
 public class RouteClient {

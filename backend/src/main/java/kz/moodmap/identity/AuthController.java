@@ -28,8 +28,8 @@ public class AuthController {
     /** Редакция политики конфиденциальности; меняется вместе с текстом /privacy. */
     public static final String POLICY_VERSION = "2026-12-18";
 
-    public record Register(@NotBlank(message = "Укажи имя") @Size(max = 60) String name,
-                           @NotBlank(message = "Укажи email") @Email(message = "Неверный email") @Size(max = 254) String email,
+    public record Register(@NotBlank(message = "Укажите имя") @Size(max = 60) String name,
+                           @NotBlank(message = "Укажите email") @Email(message = "Неверный email") @Size(max = 254) String email,
                            @NotBlank @Size(min = 8, max = 72, message = "От 8 до 72 символов") String password,
                            @NotNull(message = "Нужно согласие на обработку персональных данных")
                            @AssertTrue(message = "Нужно согласие на обработку персональных данных") Boolean consent) {}

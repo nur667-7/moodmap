@@ -26,7 +26,7 @@ export function Me() {
     return bins;
   }, [progress]);
   if (!user) return <div className="page"><header className="page-head"><h1>Профиль</h1></header>
-    <Empty icon="user" title="Войди в аккаунт" text="Копи XP, продлевай недельную серию и выполняй квесты." action={<Btn onClick={() => go("/login")}>Войти</Btn>} /></div>;
+    <Empty icon="user" title="Требуется вход" text="Статистика визитов, уровень и задания доступны после входа." action={<Btn onClick={() => go("/login")}>Войти</Btn>} /></div>;
   const pr = progress, max = Math.max(...weeks.map((w) => w.n), 1);
   const name = (s: string) => places.find((p) => p.slug === s)?.name ?? s;
   return (
@@ -43,15 +43,15 @@ export function Me() {
           <div className="bars" role="img" aria-label="Визиты за последние 8 недель">
             {weeks.map((w) => <div key={w.t} className="bar"><i style={{ height: `${(w.n / max) * 100}%` }} className={w.n ? "has" : ""} /><small>{w.n || ""}</small></div>)}
           </div></section>
-        <section className="panel"><h2>Квесты недели</h2>
+        <section className="panel"><h2>Задания недели</h2>
           {quests.map((q) => (
             <div key={q.code} className={"quest" + (q.completed ? " done" : "")}>
               <div className="quest-top"><span>{q.title}</span><b>{q.completed ? "Готово" : `+${q.xp} XP`}</b></div>
               <progress value={q.progress} max={q.target} aria-label={q.title} /></div>))}
-          {quests.length === 0 && <p className="muted">Квесты появятся после первого входа.</p>}</section>
+          {quests.length === 0 && <p className="muted">Задания появятся после первого входа.</p>}</section>
         <section className="panel"><h2>Достижения</h2>
           {pr?.achievements.length ? <div className="chips">{pr.achievements.map((a) => <span key={a.code} className="chip static on">{a.title}</span>)}</div>
-            : <p className="muted">Пока нет. Отметься в первом месте.</p>}
+            : <p className="muted">Пока нет. Отметьте первый визит.</p>}
           <h2 style={{ marginTop: 20 }}>Последние визиты</h2>
           {pr?.visited.length ? pr.visited.slice(0, 6).map((v) => (
             <button key={v.slug + v.at} className="line-btn" onClick={() => go("/place/" + v.slug)}><span>{name(v.slug)}</span><small>{new Date(v.at).toLocaleDateString("ru")}</small></button>))
@@ -74,7 +74,7 @@ export function Settings() {
         <dl className="keys"><dt><kbd>Ctrl</kbd> <kbd>K</kbd> или <kbd>/</kbd></dt><dd>поиск по местам и разделам</dd>
           <dt><kbd>Esc</kbd></dt><dd>закрыть окно</dd></dl></section>
       <section className="panel"><h2>Приватность</h2>
-        <p className="muted">Координаты визитов не сохраняются: храним только расстояние до места и точность. Положение для подбора лежит в твоём браузере. Для пешеходного маршрута сервер отправляет в OSRM (FOSSGIS) точку старта, округлённую примерно до 10 м.</p>
+        <p className="muted">Координаты визитов не сохраняются: храним только расстояние до места и точность. Точка отсчёта хранится в вашем браузере. Для пешеходного маршрута сервер отправляет в OSRM (FOSSGIS) точку старта, округлённую примерно до 10 м.</p>
         {user && <Btn kind="ghost" icon="download" onClick={exportData}>Скачать мои данные</Btn>}</section>
       {user ? (
         <section className="panel"><h2>Аккаунт</h2><p className="muted">{user.email}</p>

@@ -110,7 +110,7 @@ export function Sidebar({ route }: { route: string }) {
       <button className={"me-card" + (route.startsWith("/me") ? " on" : "")} onClick={() => go(user ? "/me" : "/login")}>
         <span className="avatar">{user ? user.name.slice(0, 1).toUpperCase() : <Icon name="user" size={18} />}</span>
         <span className="me-text"><b>{user ? user.name : "Войти"}</b>
-          <small>{user ? (progress ? `Уровень ${progress.level} · ${progress.xp} XP` : "Профиль") : "Сохраняй места и копи XP"}</small></span>
+          <small>{user ? (progress ? `Уровень ${progress.level} · ${progress.xp} XP` : "Профиль") : "Сохранённые места и прогресс"}</small></span>
       </button>
       <button className={"side-link" + (route.startsWith("/settings") ? " on" : "")} onClick={() => go("/settings")}><Icon name="settings" />Настройки</button>
     </aside>
@@ -167,27 +167,27 @@ export function LocationDialog() {
     setBusy(true); setMsg(""); setLive(null);
     try {
       const l = await locateExact(setLive);
-      if (!inAlmaty(l.lat, l.lng)) { setMsg("Ты за пределами Алматы. Выбери точку в городе."); return; }
+      if (!inAlmaty(l.lat, l.lng)) { setMsg("Вы находитесь за пределами Алматы. Выберите точку в городе."); return; }
       choose(l);
     } catch (e) {
       setMsg((e as GeolocationPositionError)?.code === 1
-        ? "Доступ к геолокации запрещён. Разреши его в настройках браузера или выбери точку вручную."
-        : "Не удалось определить положение. Выбери точку вручную.");
+        ? "Доступ к геолокации запрещён. Разрешите его в настройках браузера или выберите точку вручную."
+        : "Не удалось определить местоположение. Выберите точку вручную.");
     } finally { setBusy(false); }
   };
   const find = async (e: FormEvent) => {
     e.preventDefault(); if (!q.trim()) return; setMsg("");
     try { const r = await searchAddress(q.trim()); setFound(r); if (!r.length) setMsg("Адрес не найден"); }
-    catch { setMsg("Поиск адреса сейчас недоступен. Укажи точку на карте."); }
+    catch { setMsg("Поиск адреса временно недоступен. Укажите точку на карте."); }
   };
 
   return (
     <dialog ref={ref} className="dialog" onClose={() => setLocOpen(false)} onClick={(e) => { if (e.target === ref.current) setLocOpen(false); }}>
       <div className="dlg-body">
-        <div className="dlg-head"><h2>Откуда идёшь</h2><button className="icon-btn" aria-label="Закрыть" onClick={() => setLocOpen(false)}><Icon name="close" /></button></div>
+        <div className="dlg-head"><h2>Точка отсчёта</h2><button className="icon-btn" aria-label="Закрыть" onClick={() => setLocOpen(false)}><Icon name="close" /></button></div>
         <div className="loc-now"><Icon name="pin" /><div><b>{loc.label}</b>
           <small>{loc.accuracyM ? `Точность ±${loc.accuracyM} м · ` : ""}{loc.lat.toFixed(5)}, {loc.lng.toFixed(5)}</small></div></div>
-        <Btn icon="crosshair" onClick={exact} disabled={busy}>{busy ? (live ? `Уточняем… ±${live} м` : "Определяем…") : "Определить точно по GPS"}</Btn>
+        <Btn icon="crosshair" onClick={exact} disabled={busy}>{busy ? (live ? `Уточняем… ±${live} м` : "Определяем…") : "Определить по GPS"}</Btn>
         <form onSubmit={find} className="search-row">
           <input aria-label="Адрес" placeholder="Адрес, например «Абая 52»" value={q} onChange={(e) => setQ(e.target.value)} />
           <Btn kind="ghost" type="submit">Найти</Btn>
@@ -201,7 +201,7 @@ export function LocationDialog() {
         <div className="chips">{districts.map((d) => (
           <button key={d.id} className="chip" onClick={() => choose({ lat: d.lat, lng: d.lng, source: "district", label: d.name })}>{d.name}</button>))}</div>
         {msg && <p className="note" role="status">{msg}</p>}
-        <p className="muted small">Координаты хранятся только в твоём браузере. Серверу они уходят лишь при подборе и не записываются.</p>
+        <p className="muted small">Координаты хранятся только в вашем браузере. Сервер получает их при подборе и не сохраняет.</p>
       </div>
     </dialog>
   );

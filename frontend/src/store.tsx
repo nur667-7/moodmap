@@ -88,7 +88,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     Promise.all([api.moods().then(setMoods), api.districts().then(setDistricts), api.places().then(setPlaces)])
-      .catch(() => setError("Сервер недоступен. Проверь соединение и обнови страницу."))
+      .catch(() => setError("Сервер недоступен. Проверьте подключение и обновите страницу."))
       .finally(() => setLoading(false));
     api.weather().then(setWeather).catch(() => {});
     api.me().then(async (u) => { setUser(u); await loadUserData(); }).catch(() => setUser(null));
@@ -100,20 +100,20 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     sessionStorage.removeItem("moodmap.pending");
     if (pending?.startsWith("save:")) await api.save(pending.slice(5)).catch(() => {});
     await loadUserData();
-    toast(`С возвращением, ${u.name}`);
+    toast(`Вы вошли как ${u.name}`);
     go(pending?.startsWith("save:") ? "/place/" + pending.slice(5) : "/");
   };
 
   const logout = async () => {
     await api.logout().catch(() => {});
-    setUser(null); setSaved([]); setProgress(null); setQuests([]); go("/"); toast("Ты вышел из аккаунта");
+    setUser(null); setSaved([]); setProgress(null); setQuests([]); go("/"); toast("Вы вышли из аккаунта");
   };
 
   const toggleSaved = async (slug: string) => {
-    if (!user) { sessionStorage.setItem("moodmap.pending", "save:" + slug); toast("Войди, чтобы сохранять места"); go("/login"); return; }
+    if (!user) { sessionStorage.setItem("moodmap.pending", "save:" + slug); toast("Войдите, чтобы сохранять места"); go("/login"); return; }
     const has = saved.includes(slug);
     setSaved(has ? saved.filter((s) => s !== slug) : [slug, ...saved]);
-    try { await (has ? api.unsave(slug) : api.save(slug)); toast(has ? "Убрано из сохранённого" : "Сохранено"); }
+    try { await (has ? api.unsave(slug) : api.save(slug)); toast(has ? "Удалено из сохранённого" : "Добавлено в сохранённое"); }
     catch (e) { setSaved(saved); toast(errText(e)); }
   };
 

@@ -10,8 +10,8 @@ export function Saved() {
   return (
     <div className="page">
       <header className="page-head"><p className="eyebrow">Библиотека</p><h1>Сохранённое</h1></header>
-      {!user ? <Empty icon="lock" title="Нужен аккаунт" text="Войди, чтобы сохранять места и находить их на любом устройстве." action={<Btn onClick={() => go("/login")}>Войти</Btn>} />
-        : list.length === 0 ? <Empty icon="bookmark" title="Пока ничего нет" text="Открой место и нажми «Сохранить». Оно появится здесь." action={<Btn onClick={() => go("/explore")}>Найти место</Btn>} />
+      {!user ? <Empty icon="lock" title="Нужен аккаунт" text="Войдите, чтобы сохранять места и открывать их с любого устройства." action={<Btn onClick={() => go("/login")}>Войти</Btn>} />
+        : list.length === 0 ? <Empty icon="bookmark" title="Список пуст" text="Откройте страницу места и нажмите «Сохранить»." action={<Btn onClick={() => go("/explore")}>Найти место</Btn>} />
         : <div className="list-2">{list.map((p) => p && <PlaceRow key={p.slug} p={p} />)}</div>}
     </div>
   );

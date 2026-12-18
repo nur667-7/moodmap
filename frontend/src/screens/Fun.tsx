@@ -52,10 +52,10 @@ export function Plan() {
 
   return (
     <div className="page">
-      <header className="page-head"><p className="eyebrow">Маршрут-приключение</p><h1>Вечер за 2 часа</h1>
-        <p className="muted">{bad ? "Погода не для прогулок: маршрут под крышей." : "Прогулка, кофе и что-нибудь для души."} Всё пешком от точки «{loc.label}».</p></header>
+      <header className="page-head"><p className="eyebrow">Пеший маршрут</p><h1>Вечер за 2 часа</h1>
+        <p className="muted">{bad ? "Из-за погоды маршрут составлен из мест в помещении." : "Прогулка, кафе и культурная или видовая точка."} Пешком от точки «{loc.label}».</p></header>
       {plan.length === 0 ? (
-        <Empty icon="route" title="Рядом не собрать маршрут" text="Поблизости мало открытых мест. Смени точку отсчёта."
+        <Empty icon="route" title="Маршрут не составлен" text="Рядом недостаточно открытых мест. Выберите другую точку отсчёта."
           action={<Btn onClick={() => setLocOpen(true)}>Сменить точку</Btn>} />
       ) : (
         <div className="plan-grid">

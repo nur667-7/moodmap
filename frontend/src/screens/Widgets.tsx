@@ -34,15 +34,15 @@ export function Roulette() {
 
   return (
     <section className="panel roulette">
-      <div className="section-head"><h2>Не можешь выбрать?</h2><span className="muted small">{pool.length} вариантов рядом</span></div>
+      <div className="section-head"><h2>Случайный выбор</h2><span className="muted small">{pool.length} вариантов в радиусе 6 км</span></div>
       {shown ? (
         <button className={"spin-card" + (spinning ? " spinning" : " landed")} onClick={() => !spinning && go("/place/" + shown.slug)} disabled={spinning}>
           <Glyph p={shown} size="md" />
           <span><b>{shown.name}</b><small>{CATEGORY_NAME[shown.category]} · {fmtDist(distanceM(loc, shown))}{fmtRating(shown) ? " · " + fmtRating(shown) : ""}</small>
             {!spinning && <span className="row-badges"><OpenBadge p={shown} /></span>}</span>
         </button>
-      ) : <p className="muted">Положись на случай: выберем открытое место рядом{filters.mood ? " под твоё настроение" : ""}.</p>}
-      <Btn kind={shown ? "ghost" : "primary"} icon="star" onClick={spin} disabled={spinning || !pool.length}>{spinning ? "Крутим…" : shown ? "Ещё раз" : "Удиви меня"}</Btn>
+      ) : <p className="muted">Система выберет случайное открытое место поблизости{filters.mood ? " с учётом настроения" : ""}.</p>}
+      <Btn kind={shown ? "ghost" : "primary"} icon="star" onClick={spin} disabled={spinning || !pool.length}>{spinning ? "Подбор…" : shown ? "Другой вариант" : "Выбрать случайно"}</Btn>
     </section>
   );
 }
@@ -57,9 +57,9 @@ export function NowBanner() {
   const view = places.filter((p) => p.category === "viewpoint" && (minutesOpen(p) ?? 60) > 30)
     .sort((a, b) => distanceM(loc, a) - distanceM(loc, b))[0];
   let tip: { text: string; act: () => void; label: string } | null = null;
-  if (badWeather(weather)) tip = { text: weather.tempC < -10 ? "На улице мороз. Лучше под крышу." : "Непогода. Лучше под крышу.", label: "Тёплые места", act: () => { setFilters({ outdoor: false, sort: "rating" }); go("/collections?c=culture"); } };
-  else if (toSunset !== null && toSunset > 25 && toSunset < 150 && view) tip = { text: `До заката ${Math.round(toSunset)} мин. Успеешь на «${view.name}».`, label: "Смотреть", act: () => go("/place/" + view.slug) };
-  else if (toSunset !== null && toSunset <= 0) tip = { text: "Уже стемнело. Вечер для кино, театра или кофе.", label: "Вечер за 2 часа", act: () => go("/plan") };
+  if (badWeather(weather)) tip = { text: weather.tempC < -10 ? "Мороз: рекомендуем места в помещении." : "Осадки: рекомендуем места в помещении.", label: "Места в помещении", act: () => { setFilters({ outdoor: false, sort: "rating" }); go("/collections?c=culture"); } };
+  else if (toSunset !== null && toSunset > 25 && toSunset < 150 && view) tip = { text: `До заката ${Math.round(toSunset)} мин. Ближайшая видовая точка: «${view.name}».`, label: "Открыть", act: () => go("/place/" + view.slug) };
+  else if (toSunset !== null && toSunset <= 0) tip = { text: "После заката: кино, театр или кафе.", label: "Вечер за 2 часа", act: () => go("/plan") };
   return (
     <div className="now">
       <div className="now-main"><b>{Math.round(weather.tempC)}°</b>

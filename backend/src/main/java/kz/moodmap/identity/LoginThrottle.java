@@ -11,7 +11,7 @@ import org.springframework.stereotype.Component;
 
 /**
  * Защита от перебора паролей: не больше 5 неудачных попыток на пару (IP, email) за 15 минут.
- * ponytail: память одного экземпляра; при нескольких экземплярах — Redis/Bucket4j.
+ * Ограничение: память одного экземпляра; при нескольких экземплярах — Redis/Bucket4j.
  */
 @Component
 public class LoginThrottle {

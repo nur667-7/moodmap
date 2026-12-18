@@ -57,7 +57,7 @@ public class RecommendationService {
                 int next = nextBudget(budget);
                 if (next != budget) { budget = next < 0 ? null : next; relaxed.add("Подняли бюджет на ступень"); }
             }
-            if (level == 3 && mood != null) { mood = null; relaxed.add("Не нашли под это настроение, показали любые"); }
+            if (level == 3 && mood != null) { mood = null; relaxed.add("Мест с этим настроением мало, показаны другие"); }
             picked = pick(req, mood, radius, budget, now, weather, visited);
             if (picked.size() >= 3) break;
         }
@@ -114,9 +114,9 @@ public class RecommendationService {
         else reasons.add("открыто до " + now.plusMinutes(left).toLocalTime().toString().substring(0, 5));
         if (p.dgis() != null && p.dgis().rating() != null && p.dgis().rating() >= 4.5
                 && p.dgis().reviewCount() != null && p.dgis().reviewCount() >= 50)
-            reasons.add(String.format("★ %.1f в 2GIS", p.dgis().rating()).replace('.', ','));
+            reasons.add(String.format("рейтинг %.1f в 2GIS", p.dgis().rating()).replace('.', ','));
         reasons.add(p.avgCheckKzt() == 0 ? "бесплатно" : "~" + p.avgCheckKzt() + " ₸");
-        if (!visited.contains(p.slug())) reasons.add("ты здесь ещё не был");
+        if (!visited.contains(p.slug())) reasons.add("новое для вас");
         // 2–4 причины, как в продукте: ограничим до 4 самых информативных
         List<String> shown = reasons.size() > 4 ? reasons.subList(0, 4) : reasons;
         int walk = (int) Math.round(dist / 1000.0 * 15);

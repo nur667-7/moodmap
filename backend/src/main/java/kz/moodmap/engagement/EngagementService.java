@@ -33,8 +33,8 @@ public class EngagementService {
                            List<Visited> visited, List<Achievement> achievements) {}
 
     static final Map<String, String> ACHIEVEMENTS = Map.of(
-            "FIRST_STEP", "Первый шаг", "ALL_MOODS", "Все четыре настроения", "FIVE_DISTRICTS", "5 районов",
-            "EARLY_BIRD", "Ранняя пташка", "NIGHT_OWL", "Ночная сова");
+            "FIRST_STEP", "Первый визит", "ALL_MOODS", "Все четыре настроения", "FIVE_DISTRICTS", "Пять районов",
+            "EARLY_BIRD", "Утренний визит", "NIGHT_OWL", "Поздний визит");
 
     private final PlaceCatalog catalog;
     private final Clock clock;

@@ -67,7 +67,7 @@ export function openStatus(p: Place): { state: "open" | "closed" | "unknown"; te
   return { state: "open", text: close === 0 ? "Открыто до полуночи" : `Открыто до ${hhmm(close)}${m <= 60 ? " · скоро закроется" : ""}` };
 }
 export const fmtRating = (p: Place) => p.dgis?.rating
-  ? `★ ${p.dgis.rating.toFixed(1).replace(".", ",")}${p.dgis.reviewCount ? ` · ${p.dgis.reviewCount >= 1000 ? Math.round(p.dgis.reviewCount / 1000) + " тыс." : p.dgis.reviewCount} оценок` : ""}` : null;
+  ? `Рейтинг ${p.dgis.rating.toFixed(1).replace(".", ",")}${p.dgis.reviewCount ? ` · ${p.dgis.reviewCount >= 1000 ? Math.round(p.dgis.reviewCount / 1000) + " тыс." : p.dgis.reviewCount} оценок` : ""}` : null;
 
 export const distanceM = (a: { lat: number; lng: number }, b: { lat: number; lng: number }) => {
   const r = 6371000, rad = Math.PI / 180;
@@ -85,19 +85,19 @@ export const NOISE = ["Тихо", "Умеренно", "Шумно"];
 
 export type Collection = { id: string; title: string; text: string; match: (p: Place) => boolean };
 export const COLLECTIONS: Collection[] = [
-  { id: "quiet", title: "Для тишины", text: "Парки, музеи и сады, где можно остаться наедине с мыслями.", match: (p) => (p.moods.QUIET ?? 0) >= 1 },
-  { id: "free", title: "Бесплатно", text: "Места, куда не нужно тратить ни тенге.", match: (p) => p.avgCheckKzt === 0 },
-  { id: "evening", title: "На вечер", text: "Когда день заканчивается, а уходить домой рано.", match: (p) => p.bestTimes.includes("evening") },
-  { id: "heights", title: "Выше города", text: "Горы, обзорные площадки, воздух.", match: (p) => p.category === "viewpoint" },
+  { id: "quiet", title: "Для тишины", text: "Парки, музеи и сады с низким уровнем шума.", match: (p) => (p.moods.QUIET ?? 0) >= 1 },
+  { id: "free", title: "Бесплатно", text: "Парки, скверы, библиотеки и другие места со свободным входом.", match: (p) => p.avgCheckKzt === 0 },
+  { id: "evening", title: "На вечер", text: "Места, которые работают вечером: кино, театры, кафе, видовые площадки.", match: (p) => p.bestTimes.includes("evening") },
+  { id: "heights", title: "Выше города", text: "Обзорные площадки и горные локации.", match: (p) => p.category === "viewpoint" },
   { id: "culture", title: "Культура", text: "Музеи, театр и кино.", match: (p) => ["museum", "theatre", "cinema"].includes(p.category) },
-  { id: "halfday", title: "На полдня", text: "Планы на три часа и больше.", match: (p) => p.typicalDurationMin >= 180 },
+  { id: "halfday", title: "На полдня", text: "Места, на которые стоит выделить от трёх часов.", match: (p) => p.typicalDurationMin >= 180 },
 ];
 export const weekStart = (d: Date) => { const x = new Date(d); x.setHours(0, 0, 0, 0); x.setDate(x.getDate() - ((x.getDay() + 6) % 7)); return x; };
 
 const ABOUT: Record<string, string> = {
-  park: "Городской парк: аллеи, скамейки, тень.", museum: "Музей: экспозиции и выставки.", gallery: "Галерея: выставки современного искусства.",
+  park: "Городской парк.", museum: "Музей: экспозиции и выставки.", gallery: "Галерея: выставки современного искусства.",
   viewpoint: "Обзорная точка с видом на город или горы.", theatre: "Театр: спектакли и концерты.", cinema: "Кинотеатр.",
-  library: "Библиотека: читальные залы и тишина.", bookshop: "Книжный магазин.", cafe: "Кофейня.", market: "Рынок.",
+  library: "Библиотека: читальные залы.", bookshop: "Книжный магазин.", cafe: "Кофейня.", market: "Рынок.",
 };
 /** Описание из источника, иначе нейтральная строка по категории (без выдуманных деталей). */
 export const describe = (p: Place) => p.description ?? ABOUT[p.category] ?? "";

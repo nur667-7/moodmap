@@ -55,7 +55,7 @@ export default function Explore({ query }: { query: string }) {
     <div className="explore">
       <section className="ex-list">
         <header className="ex-head">
-          <h1>{filters.mood ? "Где-то " + (moods[filters.mood] ?? "").toLowerCase() : "Все места"}</h1>
+          <h1>{filters.mood ? "Настроение: " + (moods[filters.mood] ?? "").toLowerCase() : "Все места"}</h1>
           <p className="muted small">{shown.length} {shown.length === 1 ? "место" : "мест"} · от «{loc.label}»</p>
         </header>
         <div className="ex-filters">
@@ -75,14 +75,14 @@ export default function Explore({ query }: { query: string }) {
 
         <div className="ex-scroll">
           {loading && [0, 1, 2, 3].map((k) => <Skeleton key={k} h={92} />)}
-          {result && result.items.length > 0 && <h2 className="grp">Подобрано для тебя</h2>}
+          {result && result.items.length > 0 && <h2 className="grp">Рекомендации</h2>}
           {result?.items.map((it, i) => <PlaceRow key={it.place.slug} p={it.place} rank={i + 1} reasons={it.reasons} active={hover === it.place.slug} onHover={setHover} />)}
-          {result && result.items.length === 0 && <p className="note">Под эти условия ничего не нашлось. Смягчи фильтры.</p>}
+          {result && result.items.length === 0 && <p className="note">По заданным условиям ничего не найдено. Измените фильтры.</p>}
           {result && rest.length > 0 && <h2 className="grp">Ещё места</h2>}
           {rest.slice(0, limit).map((p) => <PlaceRow key={p.slug} p={p} active={hover === p.slug} onHover={setHover} />)}
           {rest.length > limit && <Btn kind="ghost" onClick={() => setLimit(limit + 40)}>Показать ещё ({rest.length - limit})</Btn>}
           {!loading && shown.length === 0 && (
-            <Empty icon="filter" title="Ничего не найдено" text="Сними часть фильтров, чтобы увидеть больше мест."
+            <Empty icon="filter" title="Ничего не найдено" text="Отключите часть фильтров, чтобы увидеть больше мест."
               action={<Btn kind="ghost" onClick={() => setFilters({ mood: null, budget: null, openNow: false, outdoor: false })}>Сбросить фильтры</Btn>} />)}
         </div>
       </section>
@@ -103,7 +103,7 @@ export default function Explore({ query }: { query: string }) {
           })}
         </MapContainer>
         <Btn kind={pick ? "primary" : "ghost"} className="map-pick" icon="pin" onClick={() => setPick(!pick)} aria-pressed={pick}>
-          {pick ? "Нажми на карту" : "Указать точку"}
+          {pick ? "Выберите точку на карте" : "Указать точку"}
         </Btn>
       </section>
     </div>

@@ -37,7 +37,7 @@ export function PlaceTile({ p }: { p: Place }) {
     <button className="tile" onClick={() => go("/place/" + p.slug)}>
       <Glyph p={p} size="lg" />
       <b>{p.name}</b>
-      <small>{CATEGORY_NAME[p.category]} · {fmtDist(d)}{p.dgis?.rating ? ` · ★ ${p.dgis.rating.toFixed(1).replace(".", ",")}` : ""}</small>
+      <small>{CATEGORY_NAME[p.category]} · {fmtDist(d)}{p.dgis?.rating ? ` · рейтинг ${p.dgis.rating.toFixed(1).replace(".", ",")}` : ""}</small>
       <OpenBadge p={p} />
     </button>
   );

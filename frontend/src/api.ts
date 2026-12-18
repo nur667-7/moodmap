@@ -71,14 +71,14 @@ export const dgisReviews = (p: Place) => p.dgis?.firmId ? `https://2gis.kz/almat
 export const ERRORS: Record<string, string> = {
   EMAIL_TAKEN: "Этот email уже зарегистрирован",
   BAD_CREDENTIALS: "Неверный email или пароль",
-  VALIDATION: "Проверь введённые данные",
-  LOW_ACCURACY: "Слишком низкая точность GPS. Выйди на открытое место и попробуй ещё раз",
-  TOO_FAR: "Ты слишком далеко от места. Подойди ближе (до 150 м)",
-  ALREADY_CHECKED_IN: "Ты уже отмечался здесь за последние 24 часа",
-  DAILY_LIMIT: "Сегодня уже 6 визитов, это максимум",
-  IMPOSSIBLE_SPEED: "Слишком быстрое перемещение между местами",
-  ALREADY_VOTED: "Ты уже оценил это место",
-  TOO_MANY_ATTEMPTS: "Слишком много попыток входа. Подожди 15 минут",
+  VALIDATION: "Проверьте введённые данные",
+  LOW_ACCURACY: "Низкая точность GPS. Выйдите на открытое место и повторите попытку",
+  TOO_FAR: "Вы находитесь дальше 150 м от места. Подойдите ближе",
+  ALREADY_CHECKED_IN: "Визит в это место уже отмечен за последние 24 часа",
+  DAILY_LIMIT: "Достигнут дневной лимит: 6 визитов",
+  IMPOSSIBLE_SPEED: "Визит отклонён: слишком быстрое перемещение между местами",
+  ALREADY_VOTED: "Оценка для этого визита уже отправлена",
+  TOO_MANY_ATTEMPTS: "Слишком много попыток входа. Повторите через 15 минут",
   BAD_REQUEST_BODY: "Некорректный запрос",
 };
 export const errText = (e: unknown) => e instanceof ApiError ? (ERRORS[e.code] ?? "Ошибка " + e.status) : "Сервер недоступен";

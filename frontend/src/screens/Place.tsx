@@ -16,14 +16,14 @@ function FitRoute({ line }: { line: [number, number][] }) {
   useEffect(() => { if (line.length > 1) map.fitBounds(line, { padding: [18, 18] }); }, [line, map]);
   return null;
 }
-const XP_LABEL: Record<string, string> = { VISIT: "Визит", FIRST_PLACE: "Первый раз здесь", FIRST_MOOD: "Новое настроение", QUEST: "Квест", VOTE: "Голос" };
+const XP_LABEL: Record<string, string> = { VISIT: "Визит", FIRST_PLACE: "Первое посещение", FIRST_MOOD: "Новое настроение", QUEST: "Задание", VOTE: "Оценка" };
 
 function Celebration({ r, name, onClose }: { r: VisitResult; name: string; onClose: () => void }) {
   const { moods, toast } = useStore();
   const [picked, setPicked] = useState<string[]>([]);
   const [voted, setVoted] = useState(false);
   const gained = r.xp.reduce((s, x) => s + x.amount, 0);
-  const vote = async () => { try { await api.vote(r.visitId, picked); setVoted(true); toast("Голос принят, +5 XP"); } catch (e) { toast(errText(e)); } };
+  const vote = async () => { try { await api.vote(r.visitId, picked); setVoted(true); toast("Оценка сохранена, +5 XP"); } catch (e) { toast(errText(e)); } };
   return (
     <div className="modal" role="dialog" aria-modal="true" aria-label="Визит засчитан">
       <div className="sheet">
@@ -33,14 +33,14 @@ function Celebration({ r, name, onClose }: { r: VisitResult; name: string; onClo
         <ul className="plain">{r.xp.map((x, n) => <li key={n}><span>{XP_LABEL[x.type] ?? x.type}</span><b>+{x.amount}</b></li>)}</ul>
         {r.levelUp && <p className="note">Новый уровень: {r.level}</p>}
         <p className="muted">Серия {r.streak.current} нед.{r.streak.extended ? ", продлена" : ""} · всего {r.totalXp} XP</p>
-        {r.completedQuests.map((q) => <p key={q.code} className="note">Квест выполнен: {q.title} (+{q.xp})</p>)}
+        {r.completedQuests.map((q) => <p key={q.code} className="note">Задание выполнено: {q.title} (+{q.xp})</p>)}
         {r.newAchievements.map((a) => <p key={a.code} className="note">Достижение: {a.title}</p>)}
         {!voted && (<>
-          <h3>Какое здесь настроение?</h3>
+          <h3>Оцените атмосферу места</h3>
           <div className="chips">{Object.entries(moods).map(([c, n]) => (
             <button key={c} className={"chip" + (picked.includes(c) ? " on" : "")} aria-pressed={picked.includes(c)}
               onClick={() => setPicked(picked.includes(c) ? picked.filter((x) => x !== c) : [...picked, c])}>{n}</button>))}</div>
-          <Btn kind="ghost" disabled={!picked.length} onClick={vote}>Отправить голос</Btn>
+          <Btn kind="ghost" disabled={!picked.length} onClick={vote}>Отправить оценку</Btn>
         </>)}
         <Btn onClick={onClose}>Готово</Btn>
       </div>
@@ -73,15 +73,15 @@ export default function PlacePage({ slug }: { slug: string }) {
   const similar = places.filter((x) => x.slug !== p.slug && x.category === p.category || (x.slug !== p.slug && x.district === p.district)).slice(0, 3);
 
   const checkIn = async () => {
-    if (!user) { toast("Войди, чтобы отмечать визиты"); go("/login"); return; }
+    if (!user) { toast("Войдите, чтобы отмечать визиты"); go("/login"); return; }
     setBusy(true);
     try {
       const l = await locateExact();
       setRes(await api.visit({ slug: p.slug, lat: l.lat, lng: l.lng, accuracyM: l.accuracyM ?? 0 }));
       await refreshProgress();
     } catch (e) {
-      toast((e as GeolocationPositionError)?.code === 1 ? "Разреши доступ к геолокации в браузере"
-        : e instanceof Error && !("status" in e) ? "Не удалось определить положение" : errText(e));
+      toast((e as GeolocationPositionError)?.code === 1 ? "Разрешите доступ к геолокации в настройках браузера"
+        : e instanceof Error && !("status" in e) ? "Не удалось определить местоположение" : errText(e));
     } finally { setBusy(false); }
   };
   const share = async () => {
@@ -99,15 +99,15 @@ export default function PlacePage({ slug }: { slug: string }) {
           <div className="title-row">
             <div><p className="eyebrow">{CATEGORY_NAME[p.category]} · {p.address}</p><h1>{p.name}</h1></div>
           </div>
-          <div className="row-badges"><OpenBadge p={p} />{fmtRating(p) && <Badge tone="accent">{fmtRating(p)} в 2GIS</Badge>}<Badge>{p.outdoor ? "На улице" : "В помещении"}</Badge><Badge>{NOISE[p.noiseLevel - 1]}</Badge></div>
+          <div className="row-badges"><OpenBadge p={p} />{fmtRating(p) && <Badge tone="accent">{fmtRating(p)} (2GIS)</Badge>}<Badge>{p.outdoor ? "На улице" : "В помещении"}</Badge><Badge>{NOISE[p.noiseLevel - 1]}</Badge></div>
           <dl className="facts">
             <div><dt>Пешком</dt>
               {route ? <><dd>{route.durationMin} мин</dd><small>{fmtDist(route.distanceM)} по маршруту</small></>
-                : <><dd>{routeState === "loading" ? "…" : d > 4000 ? "—" : `≈ ${walkMin(d)} мин`}</dd><small>{fmtDist(d)} по прямой</small></>}</div>
+                : <><dd>{routeState === "loading" ? "…" : d > 4000 ? "нет" : `≈ ${walkMin(d)} мин`}</dd><small>{fmtDist(d)} по прямой</small></>}</div>
             <div><dt>Время</dt><dd>{fmtDuration(p.typicalDurationMin)}</dd><small>обычно</small></div>
             <div><dt>Цена</dt><dd>{fmtMoney(p.avgCheckKzt)}</dd><small>{p.priceEstimated ? "оценка по категории" : "на человека"}</small></div>
             <div><dt>Часы</dt>{p.dgis?.schedule ? <><dd>{(p.dgis.schedule[DAYS[almatyClock().day]] ?? []).map(([f, t]) => `${f}–${t}`).join(", ") || "выходной"}</dd><small>сегодня</small></>
-                : <><dd>{p.opens ? (p.opens === p.closes ? "24/7" : `${p.opens}–${p.closes}`) : "—"}</dd><small>{p.opens ? "ежедневно" : "не указаны"}</small></>}</div>
+                : <><dd>{p.opens ? (p.opens === p.closes ? "24/7" : `${p.opens}–${p.closes}`) : "нет данных"}</dd><small>{p.opens ? "ежедневно" : "не указаны"}</small></>}</div>
           </dl>
           <h2>О месте</h2>
           <p className="lead-p">{describe(p)}</p>
@@ -130,7 +130,7 @@ export default function PlacePage({ slug }: { slug: string }) {
         <aside className="place-side">
           <div className="panel sticky">
             <Btn icon="bookmark" onClick={() => toggleSaved(p.slug)}>{isSaved ? "Сохранено" : "Сохранить"}</Btn>
-            <Btn kind="ghost" icon="crosshair" onClick={checkIn} disabled={busy}>{busy ? "Определяем положение…" : "Я здесь: отметить визит"}</Btn>
+            <Btn kind="ghost" icon="crosshair" onClick={checkIn} disabled={busy}>{busy ? "Определяем положение…" : "Отметить визит"}</Btn>
             <a className="btn ghost" href={dgis(p)} target="_blank" rel="noreferrer"><Icon name="route" size={18} />{p.dgis ? "Открыть в 2GIS" : "Найти в 2GIS"}</a>
             {dgisReviews(p) && <a className="btn quiet" href={dgisReviews(p)!} target="_blank" rel="noreferrer"><Icon name="star" size={18} />Отзывы в 2GIS{p.dgis?.reviewCount ? ` (${p.dgis.reviewCount.toLocaleString("ru")})` : ""}</a>}
             <Btn kind="quiet" icon="share" onClick={share}>Поделиться</Btn>
@@ -142,7 +142,7 @@ export default function PlacePage({ slug }: { slug: string }) {
                   <Marker position={[loc.lat, loc.lng]} icon={meIcon} /><FitRoute line={route.line} /></>}
               </MapContainer>
             </div>
-            <p className="muted small">Визит засчитывается, если ты в пределах 150 м и GPS точнее 100 м.</p>
+            <p className="muted small">Визит засчитывается в радиусе 150 м от места при точности GPS до 100 м.</p>
           </div>
         </aside>
       </div>

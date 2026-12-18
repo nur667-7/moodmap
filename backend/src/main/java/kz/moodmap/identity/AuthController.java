@@ -45,11 +45,13 @@ public class AuthController {
     private final kz.moodmap.community.CommunityService community;
     private final PasswordReset passwordReset;
     private final kz.moodmap.notify.Push push;
+    private final kz.moodmap.community.Feedback feedback;
 
     public AuthController(UserRepo users, PasswordEncoder encoder, AuthenticationManager auth,
                           SecurityContextRepository contextRepo, CurrentUser current, EngagementService engagement, LoginThrottle throttle,
                           kz.moodmap.community.CommunityService community, PasswordReset passwordReset,
-                          kz.moodmap.notify.Push push) {
+                          kz.moodmap.notify.Push push, kz.moodmap.community.Feedback feedback) {
+        this.feedback = feedback;
         this.push = push;
         this.community = community;
         this.passwordReset = passwordReset;
@@ -121,6 +123,7 @@ public class AuthController {
         community.purge(u.id);
         passwordReset.purge(u.id);
         push.purge(u.id);
+        feedback.purge(u.id);
         engagement.purge(u);
         logout(req);
     }

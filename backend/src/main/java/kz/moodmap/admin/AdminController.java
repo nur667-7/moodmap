@@ -18,8 +18,11 @@ public class AdminController {
     private final CommunityService community;
     private final Stats stats;
     private final UserRepo users;
+    private final kz.moodmap.community.Feedback feedback;
 
-    public AdminController(CurrentUser current, CommunityService community, Stats stats, UserRepo users) {
+    public AdminController(CurrentUser current, CommunityService community, Stats stats, UserRepo users,
+                           kz.moodmap.community.Feedback feedback) {
+        this.feedback = feedback;
         this.current = current; this.community = community; this.stats = stats; this.users = users;
     }
 
@@ -29,6 +32,7 @@ public class AdminController {
         Map<String, Object> out = new LinkedHashMap<>();
         out.put("users", users.count());
         out.putAll(community.counts());
+        out.put("openFeedback", feedback.open());
         out.put("traffic", stats.last(Math.min(Math.max(days, 1), 90)));
         return out;
     }
@@ -41,6 +45,12 @@ public class AdminController {
 
     @PostMapping("/reviews/{id}/show") @ResponseStatus(HttpStatus.NO_CONTENT)
     void show(@PathVariable Long id) { current.admin(); community.setHidden(id, false); }
+
+    @GetMapping("/feedback")
+    List<kz.moodmap.community.Feedback.Dto> feedback() { current.admin(); return feedback.list(); }
+
+    @PostMapping("/feedback/{id}/resolve") @ResponseStatus(HttpStatus.NO_CONTENT)
+    void resolveFeedback(@PathVariable Long id) { current.admin(); feedback.resolve(id); }
 
     @GetMapping("/reports")
     List<CommunityService.AdminReport> reports() { current.admin(); return community.adminReports(); }

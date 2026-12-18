@@ -222,6 +222,7 @@ export function Palette() {
       { t: t("Главная"), s: t("Раздел"), run: () => go("/") }, { t: t("Обзор мест"), s: t("Раздел"), run: () => go("/explore") },
       { t: t("Подборки"), s: t("Раздел"), run: () => go("/collections") }, { t: t("Сохранённое"), s: t("Раздел"), run: () => go("/saved") },
       { t: t("Профиль"), s: t("Раздел"), run: () => go("/me") }, { t: t("Настройки"), s: t("Раздел"), run: () => go("/settings") },
+      { t: t("Вопросы и ответы"), s: t("Раздел"), run: () => go("/help") }, { t: t("О сервисе"), s: t("Раздел"), run: () => go("/welcome") },
       { t: t("Переключить тему"), s: t("Действие"), run: () => setTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark") },
     ];
     const n = q.trim().toLowerCase();

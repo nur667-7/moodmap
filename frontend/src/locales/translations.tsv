@@ -476,3 +476,82 @@ MoodMap 0.3 · Алматы. Карты и часть мест: © OpenStreetMap
 Маршрут	Бағыт	Route
 перерыв {t}	үзіліс {t}	break {t}
 Моё местоположение	Менің орналасқан жерім	My location
+Email для ответа (необязательно)	Жауап үшін email (міндетті емес)	Email for a reply (optional)
+Email используется только для ответа на это сообщение.	Email тек осы хабарламаға жауап беру үшін пайдаланылады.	Your email is used only to reply to this message.
+MoodMap подбирает места по настроению, свободному времени, бюджету и погоде. Открытые сейчас, рядом с вами и с понятным объяснением выбора.	MoodMap орындарды көңіл-күйге, бос уақытқа, бюджет пен ауа райына қарай іріктейді. Қазір ашық, сізге жақын және таңдаудың түсінікті себебімен.	MoodMap finds places by mood, free time, budget and weather. Open now, close to you, with a clear explanation of each choice.
+{n} мест	{n} орын	{n} places
+«Вечер за 2 часа»: три места с расписанием	«2 сағаттық кеш»: кестесі бар үш орын	“Evening in 2 hours”: three places with a schedule
+Алматы · бесплатно и без рекламы	Алматы · тегін және жарнамасыз	Almaty · free and ad-free
+Без рекламы и трекеров. Координаты не сохраняются, данные можно выгрузить или удалить в один клик.	Жарнамасыз және трекерсіз. Координаттар сақталмайды, деректерді бір рет басып жүктеуге немесе жоюға болады.	No ads and no trackers. Coordinates are not stored; you can export or delete your data in one click.
+Возможности	Мүмкіндіктер	Features
+Вопрос	Сұрақ	Question
+Вопросы	Сұрақтар	FAQ
+Вопросы и ответы	Сұрақтар мен жауаптар	Questions and answers
+Всё, чтобы решить, куда пойти, за минуту	Қайда баратыныңызды бір минутта шешуге қажеттінің бәрі	Everything you need to decide where to go in a minute
+Вы храните мою геолокацию?	Менің геолокациямды сақтайсыз ба?	Do you store my location?
+Выберите настроение	Көңіл-күйді таңдаңыз	Choose a mood
+Главный экран MoodMap: выбор настроения, времени и бюджета	MoodMap басты экраны: көңіл-күй, уақыт және бюджет таңдау	MoodMap home screen: choosing mood, time and budget
+Готовые идеи на любой случай	Кез келген жағдайға дайын идеялар	Ready-made ideas for any occasion
+Готовый маршрут из трёх мест с расписанием: прогулка, кафе и культурная или видовая точка.	Кестесі бар үш орыннан тұратын дайын бағыт: серуен, кафе және мәдени немесе көрініс нүктесі.	A ready-made route of three places with a schedule: a walk, a café and a cultural or scenic stop.
+Да. MoodMap бесплатен, в нём нет рекламы и платного продвижения мест.	Иә. MoodMap тегін, онда жарнама және орындарды ақылы жылжыту жоқ.	Yes. MoodMap is free, with no ads and no paid promotion of places.
+Данные	Деректер	Data
+Данные о месте	Орын туралы деректер	Place data
+Если потребуется ответ, мы напишем на указанный email.	Жауап қажет болса, көрсетілген email-ге жазамыз.	If a reply is needed, we will write to the email you provided.
+Зона «пешком за 10, 15 или 20 минут» строится по реальной сети улиц, а не по кругу на карте.	«10, 15 немесе 20 минутта жаяу» аймағы картадағы шеңбер бойынша емес, нақты көшелер желісі бойынша құрылады.	The “10, 15 or 20 minutes on foot” area follows the real street network, not a circle on the map.
+Изменить пароль	Құпиясөзді өзгерту	Change password
+Имя сохранено	Аты сақталды	Name saved
+Как засчитывается визит?	Келу қалай есептеледі?	How is a visit counted?
+Как это работает	Бұл қалай жұмыс істейді	How it works
+Каталог собран вручную и дополнен открытыми данными OpenStreetMap и Wikimedia Commons. Рейтинги и расписание части мест сверены с 2ГИС. Если видите ошибку, сообщите о ней на странице места.	Каталог қолмен құрастырылып, OpenStreetMap және Wikimedia Commons ашық деректерімен толықтырылған. Кейбір орындардың рейтингі мен кестесі 2ГИС-пен салыстырылған. Қате көрсеңіз, орын бетінде хабарлаңыз.	The catalogue is curated by hand and complemented with open data from OpenStreetMap and Wikimedia Commons. Ratings and hours for some places are checked against 2GIS. If you spot an error, report it on the place page.
+Куда сходить в Алматы прямо сейчас	Алматыда дәл қазір қайда бару керек	Where to go in Almaty right now
+Маршрут «Вечер за 2 часа» с расписанием и картой	Кестесі мен картасы бар «2 сағаттық кеш» бағыты	“Evening in 2 hours” route with a schedule and a map
+Мы прочитаем его в ближайшее время.	Біз оны жақын арада оқимыз.	We will read it shortly.
+На каких языках работает сервис?	Сервис қай тілдерде жұмыс істейді?	Which languages are supported?
+На месте отметьте визит: появятся отзывы, задания недели и статистика.	Орында келуді белгілеңіз: пікірлер, апта тапсырмалары және статистика қолжетімді болады.	Check in on site to unlock reviews, weekly tasks and statistics.
+На русском, казахском и английском. Язык можно сменить в настройках или в подвале сайта.	Орыс, қазақ және ағылшын тілдерінде. Тілді баптауларда немесе сайттың төменгі бөлігінде ауыстыруға болады.	Russian, Kazakh and English. You can switch the language in settings or in the site footer.
+Нажмите «Отметить визит» на странице места. Визит засчитывается, если вы находитесь не дальше 150 м от места, а точность GPS не хуже 100 м.	Орын бетінде «Келуді белгілеу» түймесін басыңыз. Сіз орыннан 150 м-ден алыс болмасаңыз және GPS дәлдігі 100 м-ден нашар болмаса, келу есептеледі.	Tap “Check in” on the place page. A visit counts if you are within 150 m of the place and GPS accuracy is 100 m or better.
+Напишите нам	Бізге жазыңыз	Write to us
+Не нашли ответ?	Жауап таппадыңыз ба?	Didn't find an answer?
+Нет. Координаты используются только для подбора и проверки визита и не записываются. Сохраняется лишь расстояние до места и точность GPS.	Жоқ. Координаттар тек іріктеу мен келуді тексеру үшін пайдаланылады және жазылмайды. Тек орынға дейінгі қашықтық пен GPS дәлдігі сақталады.	No. Coordinates are used only to find places and verify visits and are not recorded. Only the distance to the place and GPS accuracy are stored.
+Нет. Подбор, карта, маршруты и подборки доступны без аккаунта. Аккаунт нужен, чтобы сохранять места, отмечать визиты и оставлять отзывы.	Жоқ. Іріктеу, карта, бағыттар мен топтамалар аккаунтсыз қолжетімді. Аккаунт орындарды сақтау, келуді белгілеу және пікір қалдыру үшін қажет.	No. Recommendations, the map, routes and collections work without an account. An account is needed to save places, check in and leave reviews.
+Нужна ли регистрация?	Тіркелу қажет пе?	Do I need to sign up?
+О сервисе	Сервис туралы	About
+Обратная связь	Кері байланыс	Feedback
+Опишите вопрос или предложение	Сұрағыңызды немесе ұсынысыңызды сипаттаңыз	Describe your question or suggestion
+Оставить отзыв можно только после отметки визита на месте. Так отзывы пишут те, кто там действительно был.	Пікірді орында келуді белгілегеннен кейін ғана қалдыруға болады. Осылайша пікірді шынымен барғандар жазады.	Reviews can be left only after checking in on site, so they come from people who were actually there.
+Отзывы после визита	Келуден кейінгі пікірлер	Reviews after a visit
+Открыть приложение	Қолданбаны ашу	Open the app
+Откуда берутся места и часы работы?	Орындар мен жұмыс уақыты қайдан алынады?	Where do places and opening hours come from?
+Отметьте визит	Келуді белгілеңіз	Check in
+Отправить ещё	Тағы жіберу	Send another
+Ошибка в работе	Жұмыстағы қате	Bug report
+Пароль изменён	Құпиясөз өзгертілді	Password changed
+Подбор мест в Алматы по настроению, времени, бюджету и погоде.	Алматыда көңіл-күйге, уақытқа, бюджет пен ауа райына қарай орын іріктеу.	Places in Almaty matched to your mood, time, budget and the weather.
+Подбор по настроению	Көңіл-күйге қарай іріктеу	Mood-based picks
+Подобрать место	Орын іріктеу	Find a place
+Получите подборку	Іріктеуді алыңыз	Get recommendations
+Помощь	Көмек	Help
+Попробуйте прямо сейчас	Дәл қазір көріңіз	Try it now
+Предложение	Ұсыныс	Suggestion
+Продукт	Өнім	Product
+Разделы страницы	Бет бөлімдері	Page sections
+Регистрация не нужна: откройте приложение и выберите настроение.	Тіркелу қажет емес: қолданбаны ашып, көңіл-күйді таңдаңыз.	No sign-up needed: open the app and choose a mood.
+Сервис бесплатный?	Сервис тегін бе?	Is the service free?
+Смена пароля	Құпиясөзді ауыстыру	Change password
+Сообщение	Хабарлама	Message
+Спасибо, сообщение получено.	Рахмет, хабарлама алынды.	Thank you, your message has been received.
+Страница места: фото, часы работы, маршрут и отзывы	Орын беті: фото, жұмыс уақыты, бағыт және пікірлер	Place page: photo, opening hours, route and reviews
+Страница места: часы работы, маршрут пешком, отзывы	Орын беті: жұмыс уақыты, жаяу бағыт, пікірлер	Place page: opening hours, walking route, reviews
+Текущий пароль	Ағымдағы құпиясөз	Current password
+Тихо, вдохновение, встреча с друзьями или активный отдых, а также время и бюджет.	Тыныштық, шабыт, достармен кездесу немесе белсенді демалыс, сондай-ақ уақыт пен бюджет.	Quiet, inspiration, meeting friends or active leisure, plus time and budget.
+Точные часы и погода	Нақты уақыт және ауа райы	Accurate hours and weather
+Три вопроса: настроение, время и бюджет. В ответ три места разных категорий с объяснением, почему выбраны именно они.	Үш сұрақ: көңіл-күй, уақыт және бюджет. Жауабында неге таңдалғаны түсіндірілген әртүрлі санаттағы үш орын.	Three questions: mood, time and budget. In return you get three places from different categories with an explanation of why they were chosen.
+Три места рядом с объяснением выбора, часами работы и временем пешком.	Таңдау себебі, жұмыс уақыты және жаяу жүру уақыты көрсетілген жақын маңдағы үш орын.	Three places nearby with the reason for each choice, opening hours and walking time.
+Три шага от вопроса до места	Сұрақтан орынға дейін үш қадам	Three steps from question to place
+Учитываются перерывы, выходные и работа после полуночи. В мороз и дождь подбор предлагает места в помещении.	Үзілістер, демалыс күндері және түн ортасынан кейінгі жұмыс ескеріледі. Аяз бен жаңбырда жабық орындар ұсынылады.	Breaks, days off and after-midnight hours are taken into account. In frost or rain, indoor places are suggested.
+Частые вопросы	Жиі қойылатын сұрақтар	Frequently asked questions
+мест в каталоге	каталогтағы орын	places in the catalogue
+с фотографиями	фотосы бар	with photos
+стоимость	құны	cost
+участники	қатысушылары	contributors
+языка интерфейса	интерфейс тілі	interface languages

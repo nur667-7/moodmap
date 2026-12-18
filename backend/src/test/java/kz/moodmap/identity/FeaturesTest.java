@@ -24,6 +24,16 @@ class FeaturesTest {
 
     MockMvc mvc() { return MockMvcBuilders.webAppContextSetup(ctx).apply(springSecurity()).build(); }
 
+    /** Админ общий для нескольких тестов: регистрируем или входим, если уже есть. */
+    MockHttpSession admin(MockMvc m) throws Exception {
+        MockHttpSession s = new MockHttpSession();
+        int code = m.perform(post("/api/auth/register").with(csrf()).session(s).contentType(MediaType.APPLICATION_JSON)
+                .content("{\"name\":\"Admin\",\"email\":\"admin@b.kz\",\"password\":\"password1\",\"consent\":true}")).andReturn().getResponse().getStatus();
+        if (code == 409) m.perform(post("/api/auth/login").with(csrf()).session(s).contentType(MediaType.APPLICATION_JSON)
+                .content("{\"email\":\"admin@b.kz\",\"password\":\"password1\"}")).andExpect(status().isOk());
+        return s;
+    }
+
     MockHttpSession register(MockMvc m, String email) throws Exception {
         MockHttpSession s = new MockHttpSession();
         m.perform(post("/api/auth/register").with(csrf()).session(s).contentType(MediaType.APPLICATION_JSON)
@@ -55,7 +65,7 @@ class FeaturesTest {
         MockMvc m = mvc();
         MockHttpSession user = register(m, "u2@b.kz");
         m.perform(get("/api/admin/stats").session(user)).andExpect(status().isForbidden());
-        MockHttpSession admin = register(m, "admin@b.kz");
+        MockHttpSession admin = admin(m);
         m.perform(get("/api/me").session(admin)).andExpect(jsonPath("$.admin").value(true));
         m.perform(get("/api/admin/stats").session(admin)).andExpect(status().isOk()).andExpect(jsonPath("$.traffic.byDay", hasSize(30)));
         m.perform(get("/api/admin/reports").session(admin)).andExpect(status().isOk());
@@ -110,5 +120,32 @@ class FeaturesTest {
                 .content("{\"endpoint\":\"https://fcm.googleapis.com/fcm/send/abc\",\"keys\":{\"p256dh\":\"a\",\"auth\":\"b\"}}")).andExpect(status().isNoContent());
         m.perform(get("/api/me/push").session(s)).andExpect(jsonPath("$.subscribed").value(true));
         m.perform(delete("/api/me").with(csrf()).session(s)).andExpect(status().isNoContent()); // удаление аккаунта чистит подписки
+    }
+
+    @Test void feedbackFromGuestAndAdminList() throws Exception {
+        MockMvc m = mvc();
+        m.perform(post("/api/feedback").with(csrf()).contentType(MediaType.APPLICATION_JSON)
+                .content("{\"topic\":\"IDEA\",\"message\":\"Добавьте фильтр по парковке\",\"email\":\"guest@b.kz\"}")).andExpect(status().isNoContent());
+        m.perform(post("/api/feedback").with(csrf()).contentType(MediaType.APPLICATION_JSON)
+                .content("{\"topic\":\"SPAM\",\"message\":\"Добавьте фильтр по парковке\"}")).andExpect(status().isBadRequest());
+        m.perform(post("/api/feedback").with(csrf()).contentType(MediaType.APPLICATION_JSON)
+                .content("{\"topic\":\"BUG\",\"message\":\"коротко\"}")).andExpect(status().isBadRequest());
+        MockHttpSession admin = admin(m);
+        m.perform(get("/api/admin/feedback").session(admin)).andExpect(status().isOk()).andExpect(jsonPath("$[0].topic").value("IDEA"));
+    }
+
+    @Test void changeNameAndPassword() throws Exception {
+        MockMvc m = mvc();
+        MockHttpSession s = register(m, "acc@b.kz");
+        m.perform(put("/api/me/profile").with(csrf()).session(s).contentType(MediaType.APPLICATION_JSON).content("{\"name\":\"Аружан\"}"))
+                .andExpect(status().isNoContent());
+        m.perform(get("/api/me").session(s)).andExpect(jsonPath("$.name").value("Аружан"));
+        m.perform(put("/api/me/password").with(csrf()).session(s).contentType(MediaType.APPLICATION_JSON)
+                .content("{\"current\":\"wrong-one\",\"next\":\"brand-new-pass\"}"))
+                .andExpect(status().isBadRequest()).andExpect(jsonPath("$.code").value("WRONG_PASSWORD"));
+        m.perform(put("/api/me/password").with(csrf()).session(s).contentType(MediaType.APPLICATION_JSON)
+                .content("{\"current\":\"password1\",\"next\":\"brand-new-pass\"}")).andExpect(status().isNoContent());
+        m.perform(post("/api/auth/login").with(csrf()).contentType(MediaType.APPLICATION_JSON)
+                .content("{\"email\":\"acc@b.kz\",\"password\":\"brand-new-pass\"}")).andExpect(status().isOk());
     }
 }

@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { Circle, MapContainer, Marker, Polygon, TileLayer, useMap, useMapEvents } from "react-leaflet";
 import L from "leaflet";
-import { api } from "../api";
+import { api, type Place } from "../api";
 import { navigate, locLabel } from "../geo";
 import { Icon } from "../icons";
 import { useStore } from "../store";
@@ -24,6 +24,38 @@ function Picker({ on, onPick }: { on: boolean; onPick: (lat: number, lng: number
   useEffect(() => { map.getContainer().style.cursor = on ? "crosshair" : ""; }, [on, map]);
   useMapEvents({ click: (e) => { if (on) onPick(e.latlng.lat, e.latlng.lng); } });
   return null;
+}
+
+/** Группировка меток: на мелком масштабе близкие места объединяются в кружок с числом (сетка 56 px). */
+function Clusters({ list, pinned, hover, setHover, icon }: {
+  list: Place[]; pinned: Set<string>; hover: string | null; setHover: (s: string | null) => void;
+  icon: (p: Place) => L.DivIcon;
+}) {
+  const map = useMap();
+  const [, setTick] = useState(0);
+  useMapEvents({ zoomend: () => setTick((x) => x + 1), moveend: () => setTick((x) => x + 1) });
+  const zoom = map.getZoom();
+  const single = (p: Place) => (
+    <Marker key={p.slug} position={[p.lat, p.lng]} title={p.name} alt={p.name} icon={icon(p)} zIndexOffset={pinned.has(p.slug) ? 500 : hover === p.slug ? 900 : 0}
+      eventHandlers={{ click: () => navigate("/place/" + p.slug), mouseover: () => setHover(p.slug), mouseout: () => setHover(null) }} />
+  );
+  if (zoom >= 15) return <>{list.map(single)}</>;
+  const cells = new Map<string, Place[]>();
+  const loose: Place[] = [];
+  for (const p of list) {
+    if (pinned.has(p.slug) || hover === p.slug) { loose.push(p); continue; }
+    const pt = map.project([p.lat, p.lng], zoom);
+    const k = Math.floor(pt.x / 56) + ":" + Math.floor(pt.y / 56);
+    cells.set(k, [...(cells.get(k) ?? []), p]);
+  }
+  return <>
+    {[...cells.values()].map((g) => g.length === 1 ? single(g[0]) : (
+      <Marker key={g[0].slug + "+" + g.length} position={[g.reduce((a, p) => a + p.lat, 0) / g.length, g.reduce((a, p) => a + p.lng, 0) / g.length]}
+        title={t("{n} мест", { n: g.length })} alt={t("{n} мест", { n: g.length })}
+        icon={L.divIcon({ className: "", iconSize: [36, 36], iconAnchor: [18, 18], html: `<div class="cluster">${g.length}</div>` })}
+        eventHandlers={{ click: (e) => map.setView(e.latlng, Math.min(zoom + 2, 17)) }} />))}
+    {loose.map(single)}
+  </>;
 }
 
 /** Точка внутри многоугольника (луч вправо). */
@@ -122,12 +154,8 @@ export default function Explore({ query }: { query: string }) {
           {zone && <Polygon positions={zone} pathOptions={{ color: "#a44b37", weight: 1.5, fillOpacity: 0.07, dashArray: "4 4" }} />}
           <Marker position={[loc.lat, loc.lng]} icon={me} interactive={false} keyboard={false} />
           {loc.accuracyM ? <Circle center={[loc.lat, loc.lng]} radius={loc.accuracyM} pathOptions={{ color: "#a44b37", weight: 1, fillOpacity: 0.08 }} /> : null}
-          {places.map((p) => {
-            const r = ranked.get(p.slug);
-            return <Marker key={p.slug} position={[p.lat, p.lng]} title={p.name} alt={p.name} zIndexOffset={r ? 500 : hover === p.slug ? 900 : 0}
-              icon={pin(r ? String(r.rank) : "", hover === p.slug ? "on" : r ? "rank" : "dot")}
-              eventHandlers={{ click: () => navigate("/place/" + p.slug), mouseover: () => setHover(p.slug), mouseout: () => setHover(null) }} />;
-          })}
+          <Clusters list={places} pinned={new Set(ranked.keys())} hover={hover} setHover={setHover}
+            icon={(p) => { const r = ranked.get(p.slug); return pin(r ? String(r.rank) : "", hover === p.slug ? "on" : r ? "rank" : "dot"); }} />
         </MapContainer>
         <Btn kind={pick ? "primary" : "ghost"} className="map-pick" icon="pin" onClick={() => setPick(!pick)} aria-pressed={pick}>
           {pick ? t("Выберите точку на карте") : t("Указать точку")}

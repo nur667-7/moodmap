@@ -3,7 +3,7 @@ import react from "@vitejs/plugin-react";
 import { writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 
-const PUBLIC_PAGES = ["/", "/explore", "/plan", "/collections", "/about", "/privacy", "/terms"];
+const PUBLIC_PAGES = ["/welcome", "/", "/help", "/explore", "/plan", "/collections", "/about", "/privacy", "/terms"];
 
 /** sitemap.xml и robots.txt со ссылкой на него; SITE_URL задаётся при сборке на хостинге. */
 function sitemap(site: string | undefined, outDir: string): Plugin {

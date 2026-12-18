@@ -1,8 +1,11 @@
-"""Собирает frontend/src/locales/{kk,en}.json из translations.tsv (ru<TAB>kk<TAB>en) и сверяет с ключами t("...") в коде."""
+"""Собирает frontend/src/locales/{kk,en}.json из translations.tsv (ru<TAB>kk<TAB>en) и проверяет, что переведены все строки интерфейса."""
 import json, re, sys
 from pathlib import Path
 
 SRC = Path(__file__).resolve().parent.parent / "frontend/src"
+# файлы с таблицами текстов, которые переводятся при показе: t(title), t(q) и т. п.
+CONST_FILES = {"faq.ts", "Landing.tsx", "Help.tsx"}
+
 kk, en = {}, {}
 for n, line in enumerate((SRC / "locales/translations.tsv").read_text(encoding="utf-8").splitlines(), 1):
     if not line.strip():
@@ -18,7 +21,12 @@ used = set()
 for f in SRC.rglob("*.ts*"):
     if f.name == "Legal.tsx":
         continue
-    used |= {m.strip() for m in re.findall(r'\bt\("([^"]*)"', f.read_text(encoding="utf-8"))}
+    text = f.read_text(encoding="utf-8")
+    used |= {m.strip() for m in re.findall(r'\bt\("([^"]*)"', text)}
+    if f.name in CONST_FILES:
+        used |= {m.strip() for m in re.findall(r'"([^"\n]*[А-Яа-яЁё][^"\n]*)"', text)}
 missing = sorted(k for k in used if k and k not in en)
-print(f"переводов: {len(en)}; без перевода: {missing or 'нет'}")
+print(f"translations: {len(en)}; missing: {len(missing)}")
+for k in missing:
+    print(k)
 sys.exit(1 if missing else 0)

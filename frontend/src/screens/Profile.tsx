@@ -1,5 +1,5 @@
-import { useEffect, useMemo, useState } from "react";
-import { api } from "../api";
+import { useEffect, useMemo, useState, type FormEvent } from "react";
+import { api, errText } from "../api";
 import { Icon } from "../icons";
 import { useStore, type Lang, type Theme } from "../store";
 import { Btn, Empty, Link, Segmented } from "../ui";
@@ -99,6 +99,37 @@ function PushToggle() {
   </>);
 }
 
+/** Смена имени и пароля. */
+function AccountForm() {
+  const { user, toast, refreshUser } = useStore();
+  const [name, setName] = useState(user?.name ?? "");
+  const [cur, setCur] = useState("");
+  const [next, setNext] = useState("");
+  const [busy, setBusy] = useState(false);
+  const saveName = async (e: FormEvent) => {
+    e.preventDefault(); setBusy(true);
+    try { await api.updateProfile(name); await refreshUser(); toast(t("Имя сохранено")); } catch (x) { toast(errText(x)); } finally { setBusy(false); }
+  };
+  const savePw = async (e: FormEvent) => {
+    e.preventDefault(); setBusy(true);
+    try { await api.changePassword(cur, next); setCur(""); setNext(""); toast(t("Пароль изменён")); } catch (x) { toast(errText(x)); } finally { setBusy(false); }
+  };
+  return (<>
+    <form className="inline-form" onSubmit={saveName}>
+      <label className="field"><span>{t("Имя")}</span><input value={name} maxLength={60} onChange={(e) => setName(e.target.value)} autoComplete="name" /></label>
+      <Btn kind="ghost" type="submit" disabled={busy || !name.trim() || name.trim() === user?.name}>{t("Сохранить")}</Btn>
+    </form>
+    <form className="pw-form" onSubmit={savePw}>
+      <h3>{t("Смена пароля")}</h3>
+      <div className="two">
+        <label className="field"><span>{t("Текущий пароль")}</span><input type="password" value={cur} onChange={(e) => setCur(e.target.value)} autoComplete="current-password" /></label>
+        <label className="field"><span>{t("Новый пароль")}</span><input type="password" value={next} onChange={(e) => setNext(e.target.value)} autoComplete="new-password" minLength={8} /></label>
+      </div>
+      <Btn kind="ghost" type="submit" disabled={busy || !cur || next.length < 8}>{t("Изменить пароль")}</Btn>
+    </form>
+  </>);
+}
+
 export function Settings() {
   const { theme, setTheme, user, logout, toast, go, lang, setLang } = useStore();
   const [confirm, setConfirm] = useState(false);
@@ -119,6 +150,7 @@ export function Settings() {
         {user && <Btn kind="ghost" icon="download" onClick={exportData}>{t("Скачать мои данные")}</Btn>}</section>
       {user ? (
         <section className="panel"><h2>{t("Аккаунт")}</h2><p className="muted">{user.email}</p>
+          <AccountForm />
           <Btn kind="ghost" onClick={logout}>{t("Выйти")}</Btn>
           {!confirm ? <Btn kind="quiet" icon="trash" onClick={() => setConfirm(true)}>{t("Удалить аккаунт")}</Btn>
             : <div className="note danger"><p>{t("Аккаунт и все данные будут удалены без возможности восстановления.")}</p>

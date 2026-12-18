@@ -39,7 +39,7 @@ interface PageViewRepo extends JpaRepository<PageView, Long> {
 @Service
 class AnalyticsService {
     /** Только пути приложения; всё остальное (включая подбор произвольных строк) отбрасываем. */
-    static final Pattern ALLOWED = Pattern.compile("^/(|explore|plan|collections|saved|me|settings|login|register|forgot|reset|privacy|terms|about|admin|place/[a-z0-9-]{1,80})$");
+    static final Pattern ALLOWED = Pattern.compile("^/(|welcome|help|explore|plan|collections|saved|me|settings|login|register|forgot|reset|privacy|terms|about|admin|place/[a-z0-9-]{1,80})$");
     static final Pattern BOT = Pattern.compile("(?i)bot|crawl|spider|slurp|headless|lighthouse|preview");
 
     private final PageViewRepo repo;

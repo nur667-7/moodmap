@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { api, errText, type AdminReport, type AdminReview, type AdminStats } from "../api";
+import { api, errText, type AdminReport, type AdminReview, type AdminStats, type FeedbackItem } from "../api";
 import { useStore } from "../store";
 import { Btn, Empty, Link } from "../ui";
 import { plural, t } from "../i18n";
@@ -12,8 +12,9 @@ export default function Admin() {
   const [stats, setStats] = useState<AdminStats | null>(null);
   const [reports, setReports] = useState<AdminReport[]>([]);
   const [reviews, setReviews] = useState<AdminReview[]>([]);
+  const [feedback, setFeedback] = useState<FeedbackItem[]>([]);
   const [err, setErr] = useState("");
-  const load = () => Promise.all([api.adminStats().then(setStats), api.adminReports().then(setReports), api.adminReviews().then(setReviews)])
+  const load = () => Promise.all([api.adminStats().then(setStats), api.adminReports().then(setReports), api.adminReviews().then(setReviews), api.adminFeedback().then(setFeedback)])
     .catch((e) => setErr(errText(e)));
   useEffect(() => { if (user?.admin) load(); }, [user?.admin]); // eslint-disable-line
 
@@ -30,7 +31,7 @@ export default function Admin() {
           <div><b>{stats.traffic.total}</b><small>{t("просмотров за 30 дней")}</small></div>
           <div><b>{stats.users}</b><small>{t("пользователей")}</small></div>
           <div><b>{stats.reviews}</b><small>{t("опубликованных отзывов")}</small></div>
-          <div><b>{stats.openReports}</b><small>{t("открытых сообщений")}</small></div>
+          <div><b>{stats.openReports + stats.openFeedback}</b><small>{t("открытых сообщений")}</small></div>
         </div>
         <div className="profile-grid">
           <section className="panel"><h2>{t("Просмотры по дням")}</h2>
@@ -51,6 +52,16 @@ export default function Admin() {
                 <td>{new Date(r.date).toLocaleDateString("ru")}</td><td><Link to={"/place/" + r.slug}>{r.slug}</Link></td>
                 <td>{TYPE[r.type] ? t(TYPE[r.type]) : r.type}{r.reviewId ? ` #${r.reviewId}` : ""}</td><td>{r.comment || "—"}</td>
                 <td>{r.status === "OPEN" ? <Btn kind="quiet" onClick={async () => { await api.adminResolve(r.id); toast(t("Отмечено как решённое")); load(); }}>{t("Решено")}</Btn> : t("Решено")}</td>
+              </tr>))}</tbody></table>)}
+      </section>
+      <section className="section"><div className="section-head"><h2>{t("Обратная связь")} ({feedback.filter((f) => f.status === "OPEN").length})</h2></div>
+        {feedback.length === 0 ? <p className="muted">{t("Сообщений нет.")}</p> : (
+          <table className="table"><thead><tr><th>{t("Дата")}</th><th>{t("Тема")}</th><th>{t("Сообщение")}</th><th>Email</th><th>{t("Статус")}</th></tr></thead>
+            <tbody>{feedback.map((f) => (
+              <tr key={f.id} className={f.status === "OPEN" ? "" : "done"}>
+                <td>{new Date(f.date).toLocaleDateString()}</td><td>{f.topic}</td><td className="clip">{f.message}</td>
+                <td>{f.email ? <a href={"mailto:" + f.email}>{f.email}</a> : "—"}</td>
+                <td>{f.status === "OPEN" ? <Btn kind="quiet" onClick={async () => { await api.adminResolveFeedback(f.id); load(); }}>{t("Решено")}</Btn> : t("Решено")}</td>
               </tr>))}</tbody></table>)}
       </section>
       <section className="section"><div className="section-head"><h2>{t("Отзывы")}</h2></div>

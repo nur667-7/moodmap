@@ -28,9 +28,10 @@ export type Progress = {
 
 export type Review = { id: number; author: string; rating: number; text: string; date: string; mine: boolean };
 export type Reviews = { average: number; count: number; items: Review[]; canReview: boolean };
-export type AdminStats = { users: number; reviews: number; openReports: number;
+export type AdminStats = { users: number; reviews: number; openReports: number; openFeedback: number;
   traffic: { total: number; byDay: { day: string; views: number }[]; top: { path: string; views: number }[] } };
 export type AdminReview = { id: number; slug: string; author: string; rating: number; text: string; date: string; hidden: boolean };
+export type FeedbackItem = { id: number; topic: string; message: string; email: string | null; status: string; date: string };
 export type AdminReport = { id: number; slug: string; reviewId: number | null; type: string; comment: string | null; status: string; date: string };
 
 /** Язык интерфейса передаётся серверу, чтобы причины подбора, задания и настроения пришли на нём же. */
@@ -73,6 +74,11 @@ export const api = {
   adminStats: () => get<AdminStats>("/api/admin/stats"),
   adminReviews: () => get<AdminReview[]>("/api/admin/reviews"),
   adminSetHidden: (id: number, hidden: boolean) => call<void>("POST", `/api/admin/reviews/${id}/${hidden ? "hide" : "show"}`),
+  feedback: (topic: string, message: string, email?: string) => call<void>("POST", "/api/feedback", { topic, message, email: email || undefined }),
+  updateProfile: (name: string) => call<void>("PUT", "/api/me/profile", { name }),
+  changePassword: (current: string, next: string) => call<void>("PUT", "/api/me/password", { current, next }),
+  adminFeedback: () => get<FeedbackItem[]>("/api/admin/feedback"),
+  adminResolveFeedback: (id: number) => call<void>("POST", `/api/admin/feedback/${id}/resolve`),
   adminReports: () => get<AdminReport[]>("/api/admin/reports"),
   adminResolve: (id: number) => call<void>("POST", `/api/admin/reports/${id}/resolve`),
   districts: () => get<District[]>("/api/districts"),
@@ -113,6 +119,7 @@ export const ERRORS: Record<string, string> = {
   TOO_MANY_REPORTS: "Слишком много сообщений. Повторите позже",
   RESET_INVALID: "Ссылка недействительна или устарела. Запросите новую",
   FORBIDDEN: "Недостаточно прав",
+  WRONG_PASSWORD: "Текущий пароль указан неверно",
   TOO_MANY_ATTEMPTS: "Слишком много попыток входа. Повторите через 15 минут",
   BAD_REQUEST_BODY: "Некорректный запрос",
 };

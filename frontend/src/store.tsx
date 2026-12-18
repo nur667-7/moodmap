@@ -20,7 +20,7 @@ type Store = {
   filters: Filters; setFilters: (f: Partial<Filters>) => void;
   result: Result | null; searching: boolean; search: () => Promise<boolean>;
   toggleSaved: (slug: string) => Promise<void>;
-  afterAuth: (u: User) => Promise<void>; logout: () => Promise<void>; refreshProgress: () => Promise<void>;
+  afterAuth: (u: User) => Promise<void>; logout: () => Promise<void>; refreshProgress: () => Promise<void>; refreshUser: () => Promise<void>;
   go: (path: string) => void;
   theme: Theme; setTheme: (t: Theme) => void;
   lang: Lang; setLang: (l: Lang) => void;
@@ -105,6 +105,8 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     api.session().then(async ({ user: u }) => { setUser(u); if (u) await loadUserData(); }).catch(() => setUser(null));
   }, [loadUserData]);
 
+  const refreshUser = async () => { const s = await api.session(); setUser(s.user); };
+
   const afterAuth = async (u: User) => {
     setUser(u);
     const pending = sessionStorage.getItem("moodmap.pending"); // действие гостя, прерванное входом
@@ -139,7 +141,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
 
   const value = useMemo<Store>(() => ({
     user, moods, districts, places, saved, progress, quests, loc, setLoc, filters, setFilters, result, searching, search,
-    toggleSaved, afterAuth, logout, refreshProgress, go, theme, setTheme, lang, setLang, recent, pushRecent, toasts, toast,
+    toggleSaved, afterAuth, logout, refreshProgress, refreshUser, go, theme, setTheme, lang, setLang, recent, pushRecent, toasts, toast,
     palette, setPalette, locOpen, setLocOpen, loading, error, weather,
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }), [user, moods, districts, places, saved, progress, quests, loc, filters, result, searching, theme, lang, recent, toasts, palette, locOpen, loading, error, weather]);

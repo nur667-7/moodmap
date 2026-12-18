@@ -1,6 +1,7 @@
 import { Component, lazy, Suspense, useCallback, useEffect, useState, type ReactNode } from "react";
 import "leaflet/dist/leaflet.css";
-import { useRoute } from "./geo";
+import Footer from "./Footer";
+import { navigate, useRoute } from "./geo";
 import Auth, { Forgot, Reset } from "./screens/Auth";
 import Home from "./screens/Home";
 import { About, Privacy, Terms } from "./screens/Legal";
@@ -14,12 +15,14 @@ import { plural, t } from "./i18n";
 const Explore = lazy(() => import("./screens/Explore"));
 const PlacePage = lazy(() => import("./screens/Place"));
 const Admin = lazy(() => import("./screens/Admin"));
+const Landing = lazy(() => import("./screens/Landing"));
+const Help = lazy(() => import("./screens/Help"));
 const Plan = lazy(() => import("./screens/Fun").then((m) => ({ default: m.Plan })));
 
 const TITLES: Record<string, string> = {
   "/": "Главная", "/explore": "Обзор", "/plan": "Вечер за 2 часа", "/collections": "Подборки", "/saved": "Сохранённое",
   "/me": "Профиль", "/settings": "Настройки", "/login": "Вход", "/register": "Регистрация",
-  "/forgot": "Восстановление пароля", "/reset": "Новый пароль", "/admin": "Панель управления",
+  "/welcome": "Куда сходить в Алматы", "/help": "Вопросы и ответы", "/forgot": "Восстановление пароля", "/reset": "Новый пароль", "/admin": "Панель управления",
   "/privacy": "Политика конфиденциальности", "/terms": "Условия использования", "/about": "Источники и лицензии",
 };
 
@@ -44,20 +47,11 @@ function useOnline() {
   return on;
 }
 
-function Footer() {
-  return (
-    <footer className="foot">
-      <span>© {new Date().getFullYear()} {t("MoodMap · Алматы")}</span>
-      <nav aria-label={t("Документы")}><Link to="/about">{t("Источники и лицензии")}</Link><Link to="/privacy">{t("Конфиденциальность")}</Link><Link to="/terms">{t("Условия")}</Link>
-        <a href="https://github.com/nur667-7/moodmap" target="_blank" rel="noreferrer">GitHub</a></nav>
-    </footer>
-  );
-}
 
 function Router() {
   const [url, setUrl] = useState("/");
   useRoute(useCallback((u: string) => setUrl(u), []));
-  const { error, setPalette, go, palette } = useStore();
+  const { error, setPalette, go, palette, user } = useStore();
   const online = useOnline();
   const [path, query = ""] = url.split("?");
 
@@ -82,6 +76,9 @@ function Router() {
     addEventListener("keydown", k); return () => removeEventListener("keydown", k);
   }, [palette, setPalette]);
 
+  // первый визит гостя: сначала ознакомительная страница
+  if (path === "/" && user === null && !localStorage.getItem("moodmap.seen")) { navigate("/welcome", true); return null; }
+  if (path === "/welcome") return <><Suspense fallback={null}><Landing /></Suspense><LocationDialog /><Palette /><Toasts /></>;
   if (path === "/forgot") return <><Forgot /><Toasts /></>;
   if (path === "/reset") return <><Reset /><Toasts /></>;
   if (path === "/login" || path === "/register") return <><Auth mode={path === "/login" ? "login" : "register"} /><Toasts /></>;
@@ -96,6 +93,7 @@ function Router() {
   else if (path === "/me") view = <Me />;
   else if (path === "/settings") view = <Settings />;
   else if (path === "/admin") view = <Admin />;
+  else if (path === "/help") view = <Help />;
   else if (path === "/privacy") view = <Privacy />;
   else if (path === "/terms") view = <Terms />;
   else if (path === "/about") view = <About />;

@@ -33,3 +33,5 @@ jobs:
           for i in $(seq 1 30); do curl -fs localhost:8080/actuator/health && break; sleep 2; done
           curl -fs localhost:8080/api/moods
           curl -fs localhost:8080/place/kok-tobe | grep -q '<div id="root">'
+      - if: failure()
+        run: docker logs mm 2>&1 | tail -60

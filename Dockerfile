@@ -16,7 +16,7 @@ COPY --from=web /web/dist ./src/main/resources/static
 RUN mvn -q -B -DskipTests package
 
 FROM eclipse-temurin:21-jre-alpine
-RUN addgroup -S app && adduser -S app -G app
+RUN addgroup -S app && adduser -S app -G app && mkdir -p /app/data && chown app:app /app/data
 WORKDIR /app
 COPY --from=api /api/target/moodmap-*.jar app.jar
 USER app

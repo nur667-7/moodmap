@@ -148,4 +148,18 @@ class FeaturesTest {
         m.perform(post("/api/auth/login").with(csrf()).contentType(MediaType.APPLICATION_JSON)
                 .content("{\"email\":\"acc@b.kz\",\"password\":\"brand-new-pass\"}")).andExpect(status().isOk());
     }
+
+    @Test void clientErrorsAcceptedWithoutCsrf() throws Exception {
+        mvc().perform(post("/api/client-errors").contentType(MediaType.APPLICATION_JSON)
+                .content("{\"message\":\"TypeError: x is undefined\",\"stack\":\"at a\\nat b\",\"path\":\"/explore\"}"))
+                .andExpect(status().isNoContent());
+    }
+
+    @Test void externalProxyIsRateLimited() throws Exception {
+        MockMvc m = MockMvcBuilders.webAppContextSetup(ctx).addFilters(ctx.getBean(kz.moodmap.shared.ApiRateLimit.class)).apply(springSecurity()).build();
+        // 61-й запрос за минуту с одного адреса получает 429 до обращения к внешнему сервису
+        for (int i = 0; i < 60; i++) m.perform(get("/api/isochrone").param("lat", "10").param("lng", "10")).andReturn();
+        m.perform(get("/api/isochrone").param("lat", "43.2").param("lng", "76.9"))
+                .andExpect(status().isTooManyRequests()).andExpect(jsonPath("$.code").value("RATE_LIMITED"));
+    }
 }

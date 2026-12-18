@@ -1,14 +1,22 @@
-// Локализация интерфейса. Ключ — исходная русская строка: код остаётся читаемым, перевод — в словарях kk/en.
-import kk from "./locales/kk.json";
-import en from "./locales/en.json";
-
+// Локализация интерфейса. Ключ — исходная русская строка; словари kk/en подгружаются только при выборе языка.
 type Dict = Record<string, string>;
-const DICTS: Record<string, Dict> = { kk, en };
+const DICTS: Record<string, Dict> = {};
 let lang = "ru";
+
+const loaders: Record<string, () => Promise<{ default: Dict }>> = {
+  kk: () => import("./locales/kk.json"),
+  en: () => import("./locales/en.json"),
+};
+
+/** Загрузить словарь языка (один раз) и сделать язык текущим. */
+export async function loadLang(l: string): Promise<void> {
+  if (l !== "ru" && !DICTS[l] && loaders[l]) DICTS[l] = (await loaders[l]()).default;
+  setI18nLang(l);
+}
 
 export function setI18nLang(l: string) {
   lang = l;
-  document.documentElement.lang = l === "kk" ? "kk" : l;
+  document.documentElement.lang = l;
 }
 export const getLang = () => lang;
 

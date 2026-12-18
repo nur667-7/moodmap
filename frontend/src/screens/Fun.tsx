@@ -52,13 +52,21 @@ function Fit({ pts }: { pts: [number, number][] }) {
 }
 
 export function Plan() {
-  const { places, loc, weather, go, setLocOpen } = useStore();
-  const [seed, setSeed] = useState(() => Date.now() % 233280);
+  const { places, loc, weather, go, setLocOpen, toast } = useStore();
+  const qs = new URLSearchParams(location.search);
+  const shared = qs.get("seed") ? { seed: +qs.get("seed")!, lat: +(qs.get("lat") ?? NaN), lng: +(qs.get("lng") ?? NaN) } : null;
+  const [seed, setSeed] = useState(() => shared?.seed || Date.now() % 233280);
+  // маршрут из ссылки строится от той же точки старта, что у отправителя
+  const start = shared && Number.isFinite(shared.lat) && Number.isFinite(shared.lng) ? { ...loc, lat: shared.lat, lng: shared.lng, source: "map" as const, label: "" } : loc;
   const bad = badWeather(weather);
-  const plan = useMemo(() => buildPlan(places, loc, bad, seed), [places, loc, bad, seed]);
-  const pts = useMemo<[number, number][]>(() => [[loc.lat, loc.lng], ...plan.map((s) => [s.p.lat, s.p.lng] as [number, number])], [plan, loc]);
+  const share = async () => {
+    const url = `${location.origin}/plan?seed=${seed}&lat=${start.lat.toFixed(5)}&lng=${start.lng.toFixed(5)}`;
+    try { if (navigator.share) await navigator.share({ title: t("Вечер за 2 часа"), url }); else { await navigator.clipboard.writeText(url); toast(t("Ссылка скопирована")); } } catch { /* отмена */ }
+  };
+  const plan = useMemo(() => buildPlan(places, start, bad, seed), [places, start.lat, start.lng, bad, seed]);
+  const pts = useMemo<[number, number][]>(() => [[start.lat, start.lng], ...plan.map((s) => [s.p.lat, s.p.lng] as [number, number])], [plan, start.lat, start.lng]);
   const total = plan.length ? plan[plan.length - 1].arrive + plan[plan.length - 1].stay - (almatyNow() + 5) : 0;
-  const km = plan.reduce((s, x, i) => s + distanceM(i ? plan[i - 1].p : loc, x.p), 0);
+  const km = plan.reduce((s, x, i) => s + distanceM(i ? plan[i - 1].p : start, x.p), 0);
 
   return (
     <div className="page">
@@ -88,14 +96,15 @@ export function Plan() {
                 </li>))}
             </ol>
             <div className="two"><Btn icon="compass" onClick={() => setSeed((s) => (s + 7919) % 233280)}>{t("Другой вариант")}</Btn><Btn kind="ghost" icon="pin" onClick={() => setLocOpen(true)}>{t("Сменить старт")}</Btn></div>
+            <Btn kind="quiet" icon="share" onClick={share}>{t("Поделиться маршрутом")}</Btn>
             <p className="muted small" style={{ marginTop: 12 }}>{t("Время пешком оценено по прямой (≈15 мин/км). Учитываются часы работы на момент прибытия.")}</p>
           </div>
           <div className="plan-map">
-            <MapContainer center={[loc.lat, loc.lng]} zoom={14} className="map">
+            <MapContainer center={[start.lat, start.lng]} zoom={14} className="map">
               <TileLayer attribution="&copy; OpenStreetMap" url="https://tile.openstreetmap.org/{z}/{x}/{y}.png" />
               <Fit pts={pts} />
               <Polyline positions={pts} pathOptions={{ color: "#a44b37", weight: 3, dashArray: "6 8" }} />
-              <Marker position={[loc.lat, loc.lng]} icon={meIcon} interactive={false} keyboard={false} />
+              <Marker position={[start.lat, start.lng]} icon={meIcon} interactive={false} keyboard={false} />
               {plan.map((s, i) => <Marker key={s.p.slug} position={[s.p.lat, s.p.lng]} icon={num(i + 1)} title={s.p.name} alt={s.p.name} interactive={false} keyboard={false} />)}
             </MapContainer>
           </div>

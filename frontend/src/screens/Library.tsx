@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useStore } from "../store";
-import { Btn, Empty } from "../ui";
+import { Btn, Empty, Glyph } from "../ui";
 import { COLLECTIONS } from "../util";
 import { PlaceRow, PlaceTile } from "./cards";
 import { plural, t } from "../i18n";
@@ -30,12 +30,13 @@ export function Collections() {
           const n = places.filter(c.match).length;
           return (
             <button key={c.id} className={"coll" + (open === c.id ? " on" : "")} aria-pressed={open === c.id} onClick={() => setOpen(open === c.id ? null : c.id)}>
-              <b>{c.title}</b><span>{c.text}</span><small>{n} {n === 1 ? t("место") : t("мест")}</small>
+              <span className="coll-pics" aria-hidden>{places.filter(c.match).sort((a, b) => Number(!!b.photoUrl) - Number(!!a.photoUrl)).slice(0, 3).map((p) => <Glyph key={p.slug} p={p} size="sm" />)}</span>
+              <b>{t(c.title)}</b><span>{t(c.text)}</span><small>{n} {plural(n, ["место", "места", "мест"])}</small>
             </button>);
         })}
       </div>
       {cur && (
-        <section className="section"><div className="section-head"><h2>{cur.title}</h2></div>
+        <section className="section"><div className="section-head"><h2>{t(cur.title)}</h2></div>
           <div className="tile-grid">{places.filter(cur.match).map((p) => <PlaceTile key={p.slug} p={p} />)}</div></section>
       )}
     </div>

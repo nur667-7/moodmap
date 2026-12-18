@@ -66,11 +66,19 @@ function MapThumb({ p }: { p: Place }) {
   );
 }
 
+/** Превью Wikimedia: …/thumb/…/960px-Name.jpg. Разрешены только стандартные ширины (120, 250, 330, 500, 960, 1280). */
+const WM = /(\/thumb\/.+\/)(\d+)px-/;
+const sized = (url: string, w: number) => (WM.test(url) ? url.replace(WM, `$1${w}px-`) : url);
+const srcset = (url: string) => (WM.test(url) ? [250, 500, 960].map((w) => `${sized(url, w)} ${w}w`).join(", ") : undefined);
+
 export function Glyph({ p, size = "md" }: { p: Place; size?: "sm" | "md" | "lg" }) {
   const h = TINT[p.category] ?? 150;
   return (
     <div className={"glyph media " + size} style={{ ["--h" as string]: h }} role="img" aria-label={catName(p.category) + ": " + p.name}>
-      {p.photoUrl ? <img className="ph" src={p.photoUrl} alt="" loading="lazy" decoding="async" referrerPolicy="no-referrer" onError={(e) => { e.currentTarget.style.visibility = "hidden"; }} /> : <MapThumb p={p} />}
+      {p.photoUrl ? <img className="ph" src={sized(p.photoUrl, size === "lg" ? 960 : 250)} srcSet={srcset(p.photoUrl)}
+        sizes={size === "lg" ? "(max-width: 900px) 100vw, 680px" : "96px"} alt="" loading={size === "lg" ? "eager" : "lazy"}
+        {...(size === "lg" ? { fetchPriority: "high" as const } : {})} decoding="async" referrerPolicy="no-referrer"
+        onError={(e) => { e.currentTarget.style.visibility = "hidden"; }} /> : <MapThumb p={p} />}
       <span className="cat"><Icon name={CATEGORY_ICON[p.category] ?? "pin"} size={size === "lg" ? 18 : 13} /></span>
       {p.logoUrl && <img className="logo-badge" src={p.logoUrl} alt="" loading="lazy" referrerPolicy="no-referrer" onError={(e) => { e.currentTarget.style.display = "none"; }} />}
     </div>

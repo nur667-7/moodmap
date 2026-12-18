@@ -358,3 +358,10 @@ textarea:focus { border-color: var(--accent); outline: none; box-shadow: 0 0 0 3
 .l-h2 { color: var(--ink); font-weight: 600; } .l-faq .eyebrow { margin-bottom: 6px; }
 .l-actions .short { display: none; }
 @media (max-width: 640px) { .l-actions .long { display: none; } .l-actions .short { display: inline; } }
+.ex-search { display: flex; align-items: center; gap: 8px; padding: 0 12px; border: 1px solid var(--line-2); border-radius: 10px; background: var(--surface); color: var(--soft); }
+.ex-search:focus-within { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); } .ex-search input { border: 0; box-shadow: none; padding: 0; min-height: 42px; background: none; }
+.ex-search input:focus { box-shadow: none; }
+.coll-pics { display: flex; gap: 6px; margin-bottom: 4px; } .coll-pics .glyph.sm { width: 52px; height: 52px; border-radius: 10px; } .coll-pics .glyph.media .cat, .coll-pics .glyph.media .logo-badge { display: none; }
+
+/* подвал не прыгает при загрузке содержимого (CLS) */
+main#main { min-height: calc(100dvh - 64px); }

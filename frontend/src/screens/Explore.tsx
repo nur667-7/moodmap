@@ -3,7 +3,7 @@ import { Circle, MapContainer, Marker, Polygon, TileLayer, useMap, useMapEvents 
 import L from "leaflet";
 import { api, type Place } from "../api";
 import { navigate, locLabel } from "../geo";
-import { Icon } from "../icons";
+import { catName, Icon } from "../icons";
 import { useStore } from "../store";
 import { Btn, Empty, Segmented, Skeleton } from "../ui";
 import { distanceM, minutesOpen } from "../util";
@@ -75,6 +75,7 @@ export default function Explore({ query }: { query: string }) {
   const [hover, setHover] = useState<string | null>(null);
   const [pick, setPick] = useState(query.includes("pick"));
   const [limit, setLimit] = useState(40);
+  const [q, setQ] = useState("");
   const [walk, setWalk] = useState<number | null>(null); // минуты пешком; null — зона выключена
   const [zone, setZone] = useState<[number, number][] | null>(null);
   const [zoneState, setZoneState] = useState<"idle" | "loading" | "fail">("idle");
@@ -92,12 +93,14 @@ export default function Explore({ query }: { query: string }) {
     if (filters.openNow) l = l.filter((p) => (minutesOpen(p) ?? 1) > 0);
     if (filters.outdoor) l = l.filter((p) => p.outdoor);
     if (zone) l = l.filter((p) => inside(p.lat, p.lng, zone));
+    const needle = q.trim().toLowerCase();
+    if (needle) l = l.filter((p) => (p.name + " " + p.address + " " + catName(p.category)).toLowerCase().includes(needle));
     const d = (p: typeof l[number]) => distanceM(loc, p);
     return l.sort((a, b) => filters.sort === "near" ? d(a) - d(b)
       : filters.sort === "cheap" ? a.avgCheckKzt - b.avgCheckKzt || d(a) - d(b)
       : filters.sort === "rating" ? (b.dgis?.rating ?? 0) - (a.dgis?.rating ?? 0) || (b.dgis?.reviewCount ?? 0) - (a.dgis?.reviewCount ?? 0)
       : (b.moods[filters.mood ?? ""] ?? 0) - (a.moods[filters.mood ?? ""] ?? 0) || d(a) - d(b));
-  }, [places, ranked, filters, loc, zone]);
+  }, [places, ranked, filters, loc, zone, q]);
 
   const shown = [...(result?.items.map((i) => i.place) ?? []), ...rest];
   const pts = useMemo<[number, number][]>(() => zone ?? [[loc.lat, loc.lng], ...shown.slice(0, 8).map((p) => [p.lat, p.lng] as [number, number])],
@@ -112,6 +115,8 @@ export default function Explore({ query }: { query: string }) {
           <p className="muted small">{shown.length} {shown.length === 1 ? t("место") : t("мест")} {t("· от «")}{locLabel(loc)}»</p>
         </header>
         <div className="ex-filters">
+          <label className="ex-search"><Icon name="search" size={18} />
+            <input type="search" value={q} onChange={(e) => { setQ(e.target.value); setLimit(40); }} placeholder={t("Название, адрес или категория")} aria-label={t("Поиск в списке")} /></label>
           <Segmented label={t("Настроение")} value={filters.mood} onChange={(v) => setFilters({ mood: v })}
             options={[{ v: null, t: t("Любое") }, ...Object.entries(moods).map(([v, t]) => ({ v: v as string | null, t }))]} />
           <div className="chips">

@@ -49,7 +49,7 @@ public class SecurityConfig {
     @Bean
     SecurityFilterChain chain(HttpSecurity http, SecurityContextRepository repo) throws Exception {
         // /api/events: navigator.sendBeacon не умеет слать заголовки; эндпоинт только увеличивает счётчик
-        http.csrf(c -> c.spa().ignoringRequestMatchers("/api/events"))
+        http.csrf(c -> c.spa().ignoringRequestMatchers("/api/events", "/api/client-errors"))
             .securityContext(c -> c.securityContextRepository(repo))
             .authorizeHttpRequests(a -> a
                 .requestMatchers("/api/me/**", "/api/me", "/api/visits/**").authenticated()

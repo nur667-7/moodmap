@@ -19,3 +19,4 @@ tools/cache/
 .idea/
 .vscode/
 *.iml
+frontend/.tmp/

@@ -8,7 +8,7 @@ import java.io.IOException;
 import org.springframework.stereotype.Component;
 import org.springframework.web.filter.OncePerRequestFilter;
 
-/** Ответы с личными данными не кэшируются нигде; остальные страницы могут попадать в back/forward cache браузера. */
+/** Политика кэширования: личные ответы API не кэшируются, файлы сборки с хешем кэшируются навсегда. */
 @Component
 public class PrivateNoStore extends OncePerRequestFilter {
     @Override
@@ -17,6 +17,10 @@ public class PrivateNoStore extends OncePerRequestFilter {
         if (p.startsWith("/api/me") || p.startsWith("/api/admin") || p.startsWith("/api/auth") || p.startsWith("/api/session")
                 || p.startsWith("/api/visits") || p.startsWith("/api/recommendations"))
             res.setHeader("Cache-Control", "no-store");
+        else if (p.startsWith("/assets/"))
+            res.setHeader("Cache-Control", "public, max-age=31536000, immutable"); // имена файлов содержат хеш
+        else if (p.startsWith("/landing/") || p.endsWith(".png") || p.endsWith(".svg"))
+            res.setHeader("Cache-Control", "public, max-age=86400");
         chain.doFilter(req, res);
     }
 }

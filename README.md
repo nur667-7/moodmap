@@ -50,6 +50,8 @@ cd ../backend && mvn package && java -jar target/moodmap-0.1.0.jar
 Тесты: `mvn test`. Docker: `docker build -t moodmap . && docker run -p 8080:8080 moodmap`.
 
 ## Деплой
+Подробная инструкция и сравнение платформ: [DEPLOY.md](DEPLOY.md).
+
 - **Фронт** (Cloudflare Pages): корень `frontend`, команда `npm ci && OUT_DIR=dist npm run build`, каталог `dist`, переменные `SITE_URL` и `BACKEND_URL`.
   `/api/*` проксируется Pages Function на бэкенд: один origin, cookie сессии и CSRF работают без CORS.
 - **Бэк** (любой хостинг Docker) : `Dockerfile`, профиль `prod`, база PostgreSQL через `DB_URL`, `DB_USER`, `DB_PASSWORD` (см. `.env.example`).

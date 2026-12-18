@@ -1,7 +1,7 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
 import { api, errText, setApiLang, type District, type Place, type Progress, type Quest, type Result, type User, type Weather } from "./api";
 import { type Loc, loadLoc, navigate, saveLoc } from "./geo";
-import { setI18nLang, plural, t } from "./i18n";
+import { loadLang, t } from "./i18n";
 
 export type Filters = {
   mood: string | null; time: number; budget: number | null;
@@ -23,7 +23,7 @@ type Store = {
   afterAuth: (u: User) => Promise<void>; logout: () => Promise<void>; refreshProgress: () => Promise<void>; refreshUser: () => Promise<void>;
   go: (path: string) => void;
   theme: Theme; setTheme: (t: Theme) => void;
-  lang: Lang; setLang: (l: Lang) => void;
+  lang: Lang; setLang: (l: Lang) => Promise<void>;
   recent: string[]; pushRecent: (slug: string) => void;
   toasts: Toast[]; toast: (text: string) => void;
   palette: boolean; setPalette: (v: boolean) => void;
@@ -49,9 +49,10 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   const [result, setResult] = useState<Result | null>(null);
   const [searching, setSearching] = useState(false);
   const [theme, setThemeState] = useState<Theme>(() => ls<Theme>("moodmap.theme", "system"));
-  const [lang, setLangState] = useState<Lang>(() => { const l = initialLang(); setApiLang(l); setI18nLang(l); return l; });
-  const setLang = (l: Lang) => {
-    localStorage.setItem("moodmap.lang", l); setApiLang(l); setI18nLang(l); setLangState(l);
+  const [lang, setLangState] = useState<Lang>(() => { const l = initialLang(); setApiLang(l); return l; });
+  const setLang = async (l: Lang) => {
+    localStorage.setItem("moodmap.lang", l); setApiLang(l);
+    await loadLang(l); setLangState(l);
     // справочники и подбор зависят от языка
     api.moods().then(setMoods).catch(() => {}); setResult(null);
     if (user) refreshProgress().catch(() => {});

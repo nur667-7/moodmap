@@ -1,0 +1,8 @@
+# Cloudflare Pages: статический фронт + Pages Functions (functions/api — прокси на бэкенд).
+name = "moodmap"
+pages_build_output_dir = "dist"
+compatibility_date = "2026-12-01"
+
+[vars]
+# адрес Spring Boot бэкенда (Render / Cloudflare Containers); задаётся в настройках проекта Pages
+BACKEND_URL = ""

@@ -1,0 +1,8 @@
+**/node_modules
+backend/target
+backend/data
+frontend/dist
+tools/cache
+tools/.dgis_key
+.git
+*.log

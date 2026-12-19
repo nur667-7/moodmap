@@ -9,6 +9,11 @@
 | --- | --- | --- |
 | ![](docs/screenshots/place.png) | ![](docs/screenshots/plan.png) | ![](docs/screenshots/explore.png) |
 
+## Дизайн
+[Макет в Figma](https://www.figma.com/design/rZxsoPkJPQ6g1Vaed1YWmM/MoodMap?node-id=7-423) · [кликабельный прототип](https://www.figma.com/proto/rZxsoPkJPQ6g1Vaed1YWmM/MoodMap?node-id=7-423&starting-point-node-id=7%3A423&page-id=7%3A422) · экраны и обзор: [design/](design/README.md)
+
+![Макет в Figma](design/overview.png)
+
 ## Возможности
 - **Подбор** по настроению (Тихо, Вдохновение, Вместе, Приключение), времени и бюджету. Скоринг учитывает близость, часы работы (с перерывами и работой после полуночи), погоду, время суток, новизну и рейтинг; на карточке: причины выбора.
 - **Точное местоположение**: GPS с точностью ±м, точка на карте, поиск адреса, район.
@@ -39,6 +44,7 @@ backend/    Spring Boot: catalog, discovery (подбор, погода, мар�
 frontend/   React SPA; functions/api: прокси Cloudflare Pages на бэкенд
 tools/      импорт данных: OpenStreetMap, Wikimedia, 2GIS (офлайн)
 docs/       продукт, экраны, архитектура, 100 пунктов зрелости
+design/     макет из Figma: обзор, экраны в SVG, прототип
 ```
 
 ## Запуск локально
